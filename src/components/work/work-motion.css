@@ -1,0 +1,214 @@
+/* Animasi halaman Work. Ukuran dan layout tetap di pages/Work.css */
+
+/* ===== GARIS ===== */
+/* Garis bawaan diganti komponen DrawLine, tebalnya sama (1px) */
+.work-page .work-hero,
+.work-page .work-index,
+.work-page .work-card__info {
+  border-bottom: 0;
+}
+
+.work-page .work-cta {
+  border-top: 0;
+}
+
+.work-line {
+  height: 1px;
+  background: var(--black);
+  transform-origin: left;
+}
+
+/* ===== JUDUL "WORK" ===== */
+.work-title {
+  position: relative;
+  padding-right: 0.05em; /* supaya ujung huruf k tidak terpotong */
+}
+
+.work-title > span {
+  display: block;
+}
+
+/* Foto kedua project di dalam huruf: IoT di "Wo", desa wisata di "rk" */
+.work-title__photo {
+  position: absolute;
+  inset: 0;
+  background-image: url('/image/IoT_Dashboard.webp'), url('/image/desa-wisata.webp');
+  background-position: left center, right center;
+  background-size: 60% 100%, 60% 100%;
+  background-repeat: no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.work-title > .work-title__photo--intro {
+  animation:
+    work-rise 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both,
+    work-hide 0.2s linear 3.6s forwards;
+}
+
+@keyframes work-rise {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(55%);
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+    transform: none;
+  }
+}
+
+@keyframes work-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Tinta hitam: permukaannya bergelombang, naik dari bawah huruf */
+.work-title__ink {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 400' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q50 -8 100 12 T200 12 V400 H0Z'/%3E%3C/svg%3E")
+    0% -66% / 50% 260% repeat-x;
+  animation: work-ink 2s cubic-bezier(0.45, 0, 0.3, 1) 1.5s both;
+}
+
+@keyframes work-ink {
+  from {
+    mask-position: 0% -66%;
+  }
+  to {
+    mask-position: 250% 14%;
+  }
+}
+
+/* ===== FOTO LAPTOP ===== */
+.laptop {
+  position: relative;
+}
+
+.laptop__frame {
+  position: relative;
+  overflow: hidden;
+  background: #05070f;
+}
+
+.laptop__scene {
+  position: relative;
+}
+
+.laptop__night,
+.laptop__glow,
+.laptop .laptop__screen {
+  position: absolute;
+  inset: 0;
+}
+
+.laptop__night {
+  background: rgb(4 6 14 / 0.93);
+}
+
+/* Cahaya kebiruan dari layar */
+.laptop__glow {
+  background: radial-gradient(
+    ellipse 52% 62% at var(--x) var(--y),
+    rgb(112 160 255 / 0.5),
+    rgb(90 130 255 / 0.16) 55%,
+    transparent
+  );
+  mix-blend-mode: screen;
+}
+
+.laptop .laptop__screen {
+  background: none;
+}
+
+.laptop__command {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: max(9px, calc(12 * var(--u)));
+  color: #b7f141;
+  rotate: -2deg;
+  white-space: pre;
+}
+
+/* Kursor kotak yang berkedip */
+.laptop__command::after {
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 0.2em;
+  vertical-align: -0.2em;
+  background: currentColor;
+  animation: work-blink 0.5s steps(1) infinite;
+}
+
+@keyframes work-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Lingkaran merah yang mengikuti kursor */
+.laptop__badge {
+  position: absolute;
+  z-index: 2;
+  left: calc(-52 * var(--u));
+  top: calc(-52 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(104 * var(--u));
+  height: calc(104 * var(--u));
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  font-size: max(11px, calc(14 * var(--u)));
+  font-weight: 500;
+  pointer-events: none;
+}
+
+/* Saat satu foto di-hover, card lainnya meredup */
+.work-card {
+  transition: opacity 0.6s;
+}
+
+.work-grid:has(.laptop:hover) .work-card:not(:hover) {
+  opacity: 0.3;
+}
+
+/* ===== TEKS ===== */
+.work-page .work-card__link {
+  display: block;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.work-page .work-card__link:hover {
+  color: var(--red);
+}
+
+/* ===== SAY HELLO ===== */
+.work-page .work-cta__arrow {
+  transform-origin: left;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-cta a:hover .work-cta__arrow {
+  width: calc(190 * var(--u));
+}
+
+@media (hover: none) {
+  .laptop__badge {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-title > .work-title__photo--intro {
+    display: none;
+  }
+
+  .work-title__ink {
+    mask: none;
+    animation: none;
+  }
+}

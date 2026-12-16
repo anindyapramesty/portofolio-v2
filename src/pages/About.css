@@ -1,0 +1,848 @@
+/* =====================================================
+   KOLASE (bagian atas halaman)
+   --u = 1px di desain 1440px. Semua ukuran kolase dikali --u,
+   jadi susunannya selalu sama di semua lebar layar desktop.
+   ===================================================== */
+.about-board {
+  --u: calc(100vw / 1440);
+  position: relative;
+  height: calc(1969 * var(--u));
+  overflow: clip;
+}
+
+.about-board > * {
+  position: absolute;
+}
+
+/* Garis vertikal tipis di belakang */
+.about-board__lines {
+  inset: 0 22% 0 22%;
+  border-right: 1px solid #f0efe9;
+  background: linear-gradient(90deg, #f0efe9 1px, transparent 1px) 0 0 / 25% 100%;
+}
+
+/* ----- Judul ----- */
+.about-head {
+  left: var(--pad);
+  top: calc(18 * var(--u));
+}
+
+.about-head__label {
+  margin-bottom: calc(-9 * var(--u));
+  font-size: calc(11 * var(--u));
+}
+
+.about-head__title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: calc(126 * var(--u));
+  line-height: 0.952;
+  /* Gradasi abu-abu, paling gelap di tengah */
+  background: radial-gradient(
+    circle at 72% 44%,
+    #57524d 0%,
+    #6b6661 25%,
+    #a8a39d 62%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  /* ruang supaya ekor huruf "p" tidak terpotong */
+  padding-bottom: 0.2em;
+}
+
+/* ----- Tombol keyboard ----- */
+.about-keys {
+  left: calc(441 * var(--u));
+  top: calc(427 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  font-family: var(--mono);
+  font-size: calc(14 * var(--u));
+}
+
+.about-key {
+  display: grid;
+  place-items: center;
+  height: calc(46 * var(--u));
+  background: var(--white);
+  border: 1px solid var(--black);
+  border-radius: calc(7 * var(--u));
+  box-shadow: calc(3 * var(--u)) calc(4 * var(--u)) 0 var(--black);
+}
+
+.about-key--ctrl {
+  width: calc(72 * var(--u));
+  rotate: -8deg;
+  translate: 0 calc(8 * var(--u));
+}
+
+.about-key--s {
+  width: calc(46 * var(--u));
+  rotate: 2deg;
+  translate: 0 calc(-4 * var(--u));
+}
+
+/* ----- Foto ----- */
+.about-photos {
+  left: calc(587 * var(--u));
+  top: calc(183 * var(--u));
+  width: calc(560 * var(--u));
+  height: calc(580 * var(--u));
+}
+
+.about-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Foto diperbesar lalu digeser supaya wajah pas di dalam bingkai */
+.about-photo img {
+  position: absolute;
+  max-width: none;
+}
+
+.about-photo--main {
+  position: absolute;
+  right: calc(31 * var(--u));
+  top: 0;
+  width: calc(397 * var(--u));
+  height: calc(431 * var(--u));
+}
+
+.about-photo--main img {
+  width: 315%;
+  left: -114%;
+  top: -236%;
+  filter: grayscale(1);
+}
+
+.about-photo--small {
+  position: absolute;
+  left: 0;
+  top: calc(311 * var(--u));
+  width: calc(254 * var(--u));
+  height: calc(269 * var(--u));
+  box-shadow: 0 calc(16 * var(--u)) calc(30 * var(--u)) calc(-12 * var(--u))
+    rgba(0, 0, 0, 0.35);
+}
+
+.about-photo--small img {
+  width: 547%;
+  left: -235%;
+  top: -435%;
+}
+
+.about-badge {
+  position: absolute;
+  left: calc(401 * var(--u));
+  top: calc(443 * var(--u));
+  width: calc(151 * var(--u));
+  padding: calc(8 * var(--u)) 0 calc(9 * var(--u));
+  rotate: 7deg;
+  border-radius: calc(8 * var(--u));
+  background: #ce2c20;
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: calc(17 * var(--u));
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 calc(10 * var(--u)) calc(18 * var(--u)) calc(-8 * var(--u))
+    rgba(0, 0, 0, 0.4);
+}
+
+.about-badge span {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: calc(10 * var(--u));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-since {
+  left: calc(840 * var(--u));
+  top: calc(809 * var(--u));
+  font-size: calc(20 * var(--u));
+  font-weight: 500;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+
+.about-since small {
+  display: block;
+  margin-top: calc(6 * var(--u));
+  font-family: var(--mono);
+  font-size: calc(9 * var(--u));
+}
+
+/* ----- Daftar kata di kiri ----- */
+.about-intro {
+  left: calc(65 * var(--u));
+  top: calc(683 * var(--u));
+  width: calc(244 * var(--u));
+}
+
+.about-words {
+  font-family: var(--serif);
+  font-size: calc(22 * var(--u));
+  line-height: calc(24 * var(--u));
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.about-words .is-bold {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: calc(22 * var(--u));
+  letter-spacing: -0.01em;
+}
+
+.about-intro__text {
+  margin-block: calc(16 * var(--u));
+  font-size: calc(10 * var(--u));
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+/* ----- Nama vertikal di kanan ----- */
+.about-side {
+  right: calc(var(--pad) - 4 * var(--u));
+  top: calc(145 * var(--u));
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  font-size: calc(27 * var(--u));
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.about-side span {
+  font-family: var(--mono);
+  font-size: calc(10 * var(--u));
+  font-weight: 400;
+  letter-spacing: 0.3em;
+}
+
+/* ----- Catatan "Hello, I'm Anindya" ----- */
+.about-note {
+  left: calc(116 * var(--u));
+  top: calc(1114 * var(--u));
+  width: calc(576 * var(--u));
+  min-height: calc(573 * var(--u));
+  padding: calc(44 * var(--u)) calc(48 * var(--u));
+  rotate: 0.6deg;
+  background: #fbf9f5;
+  box-shadow: 0 calc(26 * var(--u)) calc(44 * var(--u)) calc(-22 * var(--u))
+    rgba(0, 0, 0, 0.28);
+  font-size: calc(14.8 * var(--u));
+  line-height: 1.7;
+}
+
+/* Kertas kedua di belakang catatan */
+.about-note::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  rotate: -1.2deg;
+  background: #fbf9f5;
+  box-shadow: 0 0 calc(24 * var(--u)) rgba(0, 0, 0, 0.06);
+}
+
+.about-note > p + p {
+  padding-right: calc(4 * var(--u));
+  margin-top: calc(17 * var(--u));
+}
+
+.about-note__head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: calc(10 * var(--u));
+  border-bottom: 1px solid var(--black);
+  font-family: var(--mono);
+  font-size: calc(11 * var(--u));
+  color: var(--gray);
+}
+
+.about-note__title {
+  margin-block: calc(24 * var(--u)) calc(16 * var(--u));
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: calc(50 * var(--u));
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.about-note__first {
+  padding-right: calc(10 * var(--u));
+}
+
+/* Huruf pertama besar */
+.about-note__first::first-letter {
+  float: left;
+  font-family: var(--serif);
+  font-size: calc(62 * var(--u));
+  line-height: 0.85;
+  padding-right: calc(8 * var(--u));
+}
+
+.about-note__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: calc(6 * var(--u));
+}
+
+.about-note__sign {
+  margin-left: calc(-4 * var(--u));
+  font-family: 'Mrs Saint Delafield', var(--script);
+  font-size: calc(64 * var(--u));
+  line-height: 1.2;
+  color: var(--red);
+}
+
+.about-note__name {
+  padding-bottom: calc(16 * var(--u));
+  font-family: var(--mono);
+  font-size: calc(10 * var(--u));
+  color: var(--gray);
+  white-space: nowrap;
+}
+
+/* ----- Polaroid & sticky note ----- */
+.about-pins {
+  left: calc(816 * var(--u));
+  top: calc(1049 * var(--u));
+  width: calc(480 * var(--u));
+  height: calc(540 * var(--u));
+}
+
+.about-pins > * {
+  position: absolute;
+}
+
+.about-polaroid {
+  left: calc(3 * var(--u));
+  top: calc(25 * var(--u));
+  width: calc(244 * var(--u));
+  padding: calc(10 * var(--u));
+  rotate: 3deg;
+  background: var(--white);
+  box-shadow: 0 calc(14 * var(--u)) calc(30 * var(--u)) calc(-8 * var(--u))
+    rgba(0, 0, 0, 0.28);
+}
+
+.about-photo--polaroid {
+  aspect-ratio: 1;
+}
+
+ .about-photo--polaroid img {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%; /* kiri-kanan, atas-bawah */
+}
+
+.about-polaroid figcaption {
+  padding-block: calc(13 * var(--u)) calc(12 * var(--u));
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  line-height: 1.2;
+  text-align: center;
+}
+
+.about-polaroid__pin {
+  position: absolute;
+  z-index: 1;
+  left: calc(71 * var(--u));
+  top: calc(-24 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
+  border-radius: 50%;
+  background: #b7f141;
+  font-family: var(--sans);
+  font-size: calc(17 * var(--u));
+}
+
+.about-sticky {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(142 * var(--u));
+  aspect-ratio: 1;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: calc(25 * var(--u));
+  line-height: 1;
+  box-shadow: 0 calc(12 * var(--u)) calc(20 * var(--u)) calc(-10 * var(--u))
+    rgba(0, 0, 0, 0.3);
+}
+
+.about-sticky--yellow {
+  left: calc(220 * var(--u));
+  top: calc(105 * var(--u));
+  rotate: -3deg;
+  background: #f9e67d;
+}
+
+.about-sticky--pink {
+  left: calc(335 * var(--u));
+  top: calc(235 * var(--u));
+  rotate: 2deg;
+  background: #f6b3c5;
+}
+
+.about-sticky--blue {
+  left: calc(74 * var(--u));
+  top: calc(350 * var(--u));
+  width: calc(150 * var(--u));
+  rotate: 1deg;
+  background: #d0e3f6;
+}
+
+.about-sticky--green {
+  left: calc(265 * var(--u));
+  top: calc(377 * var(--u));
+  width: calc(150 * var(--u));
+  rotate: -3.5deg;
+  background: #d9f1c2;
+}
+
+/* ----- Pengalaman & pendidikan ----- */
+.about-cv {
+  left: calc(887 * var(--u));
+  top: calc(1583 * var(--u));
+  width: calc(375 * var(--u));
+  padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(25 * var(--u)) calc(26 * var(--u));
+  rotate: 0.8deg;
+  background: var(--white);
+  box-shadow: 0 calc(18 * var(--u)) calc(34 * var(--u)) calc(-14 * var(--u))
+    rgba(0, 0, 0, 0.3);
+}
+
+.about-cv section + section {
+  margin-top: calc(12 * var(--u));
+  padding-top: calc(14 * var(--u));
+  border-top: 1px solid #eeeeee;
+}
+
+.about-cv__label {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: calc(10 * var(--u));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.about-cv__row {
+  display: grid;
+  grid-template-columns: calc(72 * var(--u)) 1fr;
+  gap: calc(14 * var(--u));
+  margin-top: calc(18 * var(--u));
+}
+
+.about-cv__date {
+  padding-top: calc(5 * var(--u));
+  font-family: var(--mono);
+  font-size: calc(11 * var(--u));
+  line-height: 1.25;
+}
+
+.about-cv__name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: calc(19.5 * var(--u));
+  line-height: 1.2;
+}
+
+.about-cv__name em {
+  font-size: calc(14 * var(--u));
+  font-weight: 400;
+  color: var(--gray);
+}
+
+.about-cv__role {
+  margin-top: calc(5 * var(--u));
+  font-size: calc(11 * var(--u));
+  color: #8a8a8a;
+}
+
+.about-cv__major {
+  margin-top: calc(3 * var(--u));
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: calc(15 * var(--u));
+  line-height: 1.35;
+  color: #555555;
+}
+
+/* =====================================================
+   SECTION BAWAH: timeline, how I build, CTA
+   ===================================================== */
+.about-section {
+  margin-inline: var(--pad);
+  border-top: 1px solid var(--black);
+}
+
+/* ----- Timeline ----- */
+.about-timeline {
+  margin-top: calc(40 * var(--u));
+  padding-block: calc(28 * var(--u)) calc(118 * var(--u));
+}
+
+.about-timeline__head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--gray);
+}
+
+.about-timeline__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: calc(56 * var(--u));
+  margin-top: calc(48 * var(--u));
+}
+
+.about-timeline__list li + li {
+  margin-left: calc(-29 * var(--u));
+  padding-left: calc(28 * var(--u));
+  border-left: 1px solid #eeeeee;
+}
+
+.about-timeline__list h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: calc(93.6 * var(--u));
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.about-timeline__list p {
+  margin-top: calc(20 * var(--u));
+  font-size: max(11px, calc(15 * var(--u)));
+  line-height: 1.55;
+}
+
+.about-timeline__list .is-current h3 {
+  font-style: italic;
+  color: var(--red);
+}
+
+/* ----- How I build ----- */
+.about-build {
+  padding-block: calc(66 * var(--u)) calc(110 * var(--u));
+}
+
+.about-build__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: calc(24 * var(--u));
+}
+
+.about-build__head h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: calc(99.4 * var(--u));
+  line-height: 1.25;
+}
+
+.about-build__head em {
+  color: var(--red);
+}
+
+.about-build__head .mono {
+  padding-bottom: calc(22 * var(--u));
+  white-space: nowrap;
+}
+
+.about-build__list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(49 * var(--u));
+  width: 94.4%;
+  margin: calc(48 * var(--u)) auto 0;
+}
+
+.about-step {
+  display: grid;
+  grid-template-columns: 14.6% 26.8% 1fr;
+  align-items: center;
+  min-height: calc(151 * var(--u));
+  padding: calc(40 * var(--u)) 5%;
+  background: #faf9f5;
+  box-shadow: 0 calc(26 * var(--u)) calc(30 * var(--u)) calc(-24 * var(--u)) rgba(0, 0, 0, 0.18);
+}
+
+.about-step__num {
+  font-family: var(--serif);
+  font-size: calc(70.6 * var(--u));
+  line-height: 1;
+  color: var(--red);
+}
+
+.about-step__title {
+  display: flex;
+  flex-direction: column;
+  font-size: calc(40.3 * var(--u));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.about-step__desc {
+  max-width: calc(610 * var(--u));
+  font-size: max(11px, calc(15 * var(--u)));
+  line-height: 1.55;
+  color: var(--gray);
+}
+
+/* ----- Say hello ----- */
+.about-cta {
+  padding-block: calc(112 * var(--u)) calc(76 * var(--u));
+}
+
+.about-cta p {
+  font-size: max(11px, calc(13 * var(--u)));
+  color: var(--gray);
+}
+
+.about-cta a {
+  display: inline-flex;
+  align-items: center;
+  margin-top: calc(8 * var(--u));
+  font-family: var(--serif);
+  font-size: calc(108 * var(--u));
+  line-height: 1.3;
+  white-space: pre;
+}
+
+.about-cta em {
+  color: var(--red);
+}
+
+.about-cta__arrow {
+  position: relative;
+  width: calc(108 * var(--u));
+  height: 1px;
+  margin-left: calc(54 * var(--u));
+  background: var(--black);
+}
+
+.about-cta__arrow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: calc(-7 * var(--u));
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  border-top: 1px solid var(--black);
+  border-right: 1px solid var(--black);
+  rotate: 45deg;
+}
+
+/* =====================================================
+   TABLET & HP: kolase disusun ke bawah
+   ===================================================== */
+@media (max-width: 900px) {
+  .about-board {
+    --u: 1px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    padding: 18px var(--pad) 72px;
+  }
+
+  .about-board > * {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+  }
+
+  .about-board__lines {
+    position: absolute;
+    inset: 0 22%;
+  }
+
+  .about-side {
+    display: none;
+  }
+
+  .about-head {
+    align-self: flex-start;
+  }
+
+  .about-head__title {
+    font-size: clamp(64px, 17vw, 142px);
+  }
+
+  .about-keys {
+    margin-top: -24px;
+  }
+
+  .about-photos {
+    /* 560px = lebar kumpulan foto di desain */
+    --u: min(1px, calc((100vw - 2 * var(--pad)) / 560));
+  }
+
+  .about-badge {
+    font-size: max(12px, calc(17 * var(--u)));
+  }
+
+  .about-badge span {
+    font-size: 8px;
+  }
+
+  .about-since {
+    text-align: center;
+  }
+
+  .about-note {
+    width: 100%;
+    max-width: 576px;
+    min-height: 0;
+    padding: clamp(24px, 6vw, 44px) clamp(22px, 6vw, 48px);
+  }
+
+  .about-note__title {
+    font-size: clamp(32px, 9vw, 54px);
+    white-space: normal;
+  }
+
+  .about-pins {
+    /* 480px = lebar kumpulan sticky note di desain */
+    --u: min(1px, calc((100vw - 2 * var(--pad)) / 480));
+  }
+
+  .about-cv {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .about-timeline__list {
+    column-gap: 40px;
+  }
+
+  .about-timeline__list li + li {
+    margin-left: -20px;
+    padding-left: 19px;
+  }
+
+  .about-timeline__list h3 {
+    font-size: clamp(44px, 8vw, 64px);
+  }
+
+  .about-timeline__list p,
+  .about-step__desc {
+    font-size: 14px;
+  }
+
+  .about-build__head h2 {
+    font-size: 64px;
+  }
+
+  .about-step__num {
+    font-size: 56px;
+  }
+
+  .about-step__title {
+    font-size: 24px;
+  }
+
+  .about-cta a {
+    font-size: clamp(64px, 14vw, 108px);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-timeline {
+    margin-top: 0;
+    padding-bottom: 72px;
+  }
+
+  .about-timeline__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 0;
+  }
+
+  .about-timeline__list li {
+    padding-right: 16px;
+  }
+
+  .about-timeline__list li + li {
+    margin-left: 0;
+    padding-left: 16px;
+  }
+
+  /* Kolom kiri tidak perlu garis pemisah */
+  .about-timeline__list li:nth-child(odd) {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .about-build {
+    padding-block: 48px 72px;
+  }
+
+  .about-note__sign {
+    font-size: 46px;
+  }
+
+  .about-build__head h2 {
+    font-size: clamp(40px, 12.5vw, 56px);
+    white-space: nowrap;
+  }
+
+  .about-build__head .mono {
+    padding-bottom: 12px;
+  }
+
+  .about-build__list {
+    gap: 28px;
+    width: 100%;
+    margin-top: 28px;
+  }
+
+  .about-step {
+    grid-template-columns: 88px 1fr;
+    gap: 16px 0;
+    min-height: 0;
+    padding: 28px 24px;
+  }
+
+  .about-step__title {
+    font-size: 28px;
+  }
+
+  .about-step__desc {
+    grid-column: 1 / -1;
+  }
+
+  .about-cta {
+    padding-block: 64px 48px;
+  }
+
+  .about-cta__arrow {
+    display: none;
+  }
+}

@@ -1,0 +1,100 @@
+:root {
+  --black: #111111;
+  --white: #ffffff;
+  --cream: #f8f6f1;
+  --red: #ca281d;
+  --gray: #6b6b6b;
+  --line: #d4d4d4;
+
+  --serif: 'Bodoni Moda', 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --mono: 'Space Mono', monospace;
+  --script: 'Pinyon Script', cursive;
+
+  /* --u = 1px di desain (lebar desain 1440px). Semua ukuran dikali --u,
+     jadi perbandingan teks dan layout sama dengan desain di semua layar. */
+  --u: calc(100vw / 1440);
+  --pad: calc(32 * var(--u));
+  --nav-h: calc(70 * var(--u)); /* tinggi navbar, dipakai juga oleh hero */
+}
+
+/* Tablet & HP: ukuran tetap, layout diatur di masing-masing file */
+@media (max-width: 900px) {
+  :root {
+    --u: 1px;
+    --pad: 20px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--black);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  /* Kotak abu-abu selama gambar belum ada */
+  background: #e7e4dd;
+  /* Sembunyikan teks alt saat gambar gagal dimuat */
+  color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* ===== Utilitas ===== */
+.container {
+  padding-inline: var(--pad);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: max(9px, calc(10 * var(--u)));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.text-red {
+  color: var(--red);
+}
+
+.text-right {
+  text-align: right;
+}
+
+.link-underline {
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+}

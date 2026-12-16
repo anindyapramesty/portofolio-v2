@@ -1,0 +1,7 @@
+.cover-sheet {
+  /* Naik 1 layar ke atas, sehingga lembaran ini bergeser menutupi hero yang sedang menempel */
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+  background: var(--white);
+}

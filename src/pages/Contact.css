@@ -1,0 +1,375 @@
+/* Semua ukuran memakai --u (1px di desain 1440px), lihat index.css */
+.contact-page {
+  padding-inline: var(--pad);
+  overflow-x: clip; /* judul masuk dari luar layar */
+}
+
+/* ===== JUDUL ===== */
+.contact-hero {
+  padding-top: calc(17 * var(--u));
+}
+
+.contact-hero__labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.contact-hero__labels.mono {
+  font-size: max(9px, calc(10.4 * var(--u)));
+}
+
+.contact-hero__row {
+  position: relative;
+  padding-block: calc(36 * var(--u)) calc(1 * var(--u));
+}
+
+.contact-hero__title {
+  width: fit-content;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: calc(245 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.contact-title__half,
+.contact-title__letter {
+  display: inline-block;
+}
+
+/* Tulisan tangan "Say hello" */
+.contact-hero__script {
+  position: absolute;
+  z-index: 1;
+  left: calc(959 * var(--u));
+  bottom: calc(1 * var(--u));
+  width: calc(384 * var(--u));
+  overflow: visible;
+  rotate: -5.5deg;
+}
+
+.contact-hero__script text {
+  font-family: 'Mrs Saint Delafield', var(--script);
+  font-size: 300px; /* satuan di dalam SVG, ikut mengecil dengan lebar SVG */
+  fill: var(--red);
+}
+
+/* Garis dan percikan */
+.contact-hero__line {
+  position: relative;
+  height: 1px;
+}
+
+.contact-hero__line-ink {
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+  transform-origin: 29.7% 50%;
+}
+
+.contact-hero__spark {
+  position: absolute;
+  top: calc(-4 * var(--u));
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  margin-left: calc(-4.5 * var(--u));
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 calc(18 * var(--u)) calc(3 * var(--u)) rgb(202 40 29 / 0.45);
+}
+
+/* ===== ISI ===== */
+.contact-main {
+  display: grid;
+  grid-template-columns: calc(443 * var(--u)) calc(813 * var(--u));
+  justify-content: space-between;
+  align-items: start;
+  padding-block: calc(70 * var(--u)) calc(120 * var(--u));
+}
+
+.contact-intro__lead {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: calc(30.7 * var(--u));
+  letter-spacing: -0.011em;
+  line-height: calc(38 * var(--u));
+}
+
+/* Ruang kecil supaya ekor huruf j tidak terpotong masker */
+.contact-intro__lead .reveal-mask {
+  padding-left: 0.12em;
+  margin-left: -0.12em;
+}
+
+.contact-intro__text {
+  margin-top: calc(22 * var(--u));
+  font-size: max(11px, calc(15 * var(--u)));
+  line-height: 1.6;
+  color: var(--gray);
+}
+
+.contact-status {
+  margin-top: calc(25 * var(--u));
+}
+
+.contact-status.mono {
+  font-size: max(9px, calc(10.5 * var(--u)));
+}
+
+.contact-status li {
+  position: relative;
+  padding-left: calc(18 * var(--u));
+  line-height: calc(25 * var(--u));
+}
+
+.contact-status li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(50% - 4 * var(--u));
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  border: 1px solid var(--black);
+  border-radius: 50%;
+}
+
+.contact-status .contact-status__now::before {
+  border: 0;
+  background: var(--red);
+  animation: contact-ping 2s ease-out infinite;
+}
+
+/* Titik merah berdenyut seperti sinyal */
+@keyframes contact-ping {
+  from {
+    box-shadow: 0 0 0 0 rgb(202 40 29 / 0.5);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 calc(9 * var(--u)) rgb(202 40 29 / 0);
+  }
+}
+
+/* ===== FOTO ===== */
+.contact-photo {
+  position: relative;
+  height: calc(332 * var(--u));
+  margin-top: calc(29 * var(--u));
+  overflow: hidden;
+}
+
+.contact-photo img {
+  position: absolute;
+  top: -2.4%;
+  width: 100%;
+  height: 105%;
+  object-fit: cover;
+  background: none;
+}
+
+.contact-photo__slat {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.contact-photo__slat img {
+  max-width: none;
+}
+
+.contact-photo__beam {
+  position: absolute;
+  inset: -10%;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgb(255 244 220 / 0.55) 46%,
+    transparent 52%,
+    rgb(255 244 220 / 0.4) 60%,
+    transparent 72%
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* ===== DAFTAR KONTAK ===== */
+.contact-rows {
+  align-self: center; /* di tengah secara vertikal terhadap kolom kiri */
+  border-top: 1px solid var(--black);
+}
+
+.contact-row {
+  position: relative;
+}
+
+.contact-row__inner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: calc(160 * var(--u)) 1fr auto;
+  align-items: baseline;
+  height: calc(107 * var(--u));
+  padding-top: calc(25 * var(--u));
+  padding-right: calc(26 * var(--u));
+  background: var(--white);
+}
+
+.contact-row__label {
+  color: var(--gray);
+}
+
+.contact-row__label.mono {
+  font-size: max(9px, calc(10.5 * var(--u)));
+}
+
+.contact-row__value {
+  font-family: var(--serif);
+  font-size: calc(41 * var(--u));
+  letter-spacing: -0.011em;
+  line-height: 1.33;
+  white-space: nowrap;
+}
+
+/* Di desain, label baris terakhir sedikit lebih tinggi */
+.contact-row:last-child .contact-row__label {
+  translate: 0 calc(-26 * var(--u));
+}
+
+.contact-row:last-child .contact-row__inner {
+  height: calc(105 * var(--u));
+}
+
+.contact-row__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #e2e2e2;
+  transform-origin: left;
+}
+
+.contact-row:last-child .contact-row__line {
+  background: var(--black);
+}
+
+/* Panah: yang pertama terbang keluar, yang kedua masuk menggantikan */
+.contact-row__arrow {
+  position: relative;
+  align-self: center;
+  margin-bottom: calc(23 * var(--u));
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  overflow: hidden;
+}
+
+.contact-row__arrow svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-row__arrow svg:last-child {
+  transform: translate(-110%, 110%);
+}
+
+/* Isian hover. mode "difference" membalik warna tepat di batas isian */
+.contact-row__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.contact-row__label,
+.contact-row__value {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  a.contact-row__inner:hover .contact-row__label,
+  a.contact-row__inner:hover .contact-row__value {
+    transform: translateX(calc(20 * var(--u)));
+  }
+
+  a.contact-row__inner:hover .contact-row__arrow svg:first-child {
+    transform: translate(110%, -110%);
+  }
+
+  a.contact-row__inner:hover .contact-row__arrow svg:last-child {
+    transform: none;
+  }
+}
+
+/* ===== TABLET & HP ===== */
+@media (max-width: 900px) {
+  .contact-hero__title {
+    font-size: min(27.5vw, 240px);
+  }
+
+  .contact-hero__script {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    display: block;
+    width: min(62vw, 392px);
+    margin: 0 0 -14px auto;
+  }
+
+  .contact-main {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    padding-block: 48px 80px;
+  }
+
+  .contact-intro__lead {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .contact-photo {
+    height: auto;
+    aspect-ratio: 443 / 332;
+  }
+
+  .contact-row__inner {
+    grid-template-columns: 1fr auto;
+    height: auto;
+    padding-block: 18px 16px;
+    padding-right: 4px;
+  }
+
+  .contact-row:last-child .contact-row__inner {
+    height: auto;
+  }
+
+  .contact-row__label {
+    grid-column: 1 / -1;
+  }
+
+  .contact-row:last-child .contact-row__label {
+    translate: none;
+  }
+
+  .contact-row__value {
+    font-size: min(5.5vw, 41px);
+  }
+
+  .contact-row__arrow {
+    margin-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-status .contact-status__now::before {
+    animation: none;
+  }
+}
