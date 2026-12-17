@@ -10,10 +10,10 @@ export const details = {
       'A room temperature and humidity monitoring dashboard that receives sensor data in real time via MQTT.',
 
     // Isi dengan alamat website dan GitHub project ini
-    liveUrl: '',
-    codeUrl: '',
+    liveUrl: 'https://anindyapramesty.github.io/IoT_Dashboard/',
+    codeUrl: 'https://github.com/anindyapramesty/IoT_Dashboard',
 
-    role: 'Dashboard interface, MQTT integration & data visualization',
+    role: 'Dashboard interface, MQTT integration &\ndata\nvisualization',
     tech: ['HTML', 'CSS', 'JavaScript', 'Chart.js', 'MQTT'],
     hardware: 'ESP32 · temperature & humidity sensors',
 
