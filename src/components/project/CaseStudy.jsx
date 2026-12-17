@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import SensorNumber from './SensorNumber'
 import CaseContents from './CaseContents'
+import ScanPhoto from './ScanPhoto'
 
 const contents = [
   { id: 'overview', label: 'Overview' },
@@ -80,10 +81,11 @@ export default function CaseStudy({ project, detail, next, total }) {
         </div>
       </header>
 
-      <img
+      <ScanPhoto
         src={project.image}
         alt={project.title}
-        className="mt-33 aspect-3/2 w-full object-cover max-lg:mt-20"
+        className="mt-33 aspect-3/2 max-lg:mt-20"
+        delay={0.7}
       />
 
       {/* ===== INFO SINGKAT ===== */}
@@ -196,11 +198,11 @@ export default function CaseStudy({ project, detail, next, total }) {
       {/* ===== GAMBAR ===== */}
       <div className="mt-97 grid grid-cols-[--spacing(792)_--spacing(559)] items-start justify-between max-lg:mt-64 max-lg:grid-cols-[1.4fr_1fr] max-lg:gap-20 max-sm:grid-cols-1">
         <figure>
-          <img
+          <ScanPhoto
             src={project.image}
             alt={`${project.title}, desktop view`}
-            className="aspect-4/3 w-full object-cover"
-          />
+            className="aspect-4/3"
+/>
           <figcaption className="mt-8 flex justify-between mono fs-[8.8]/9">
             <span>(A) {detail.desktopCaption}</span>
             <span>01</span>
@@ -235,7 +237,7 @@ export default function CaseStudy({ project, detail, next, total }) {
       {/* ===== PROJECT BERIKUTNYA ===== */}
       <Link
         to={`/work/${next.slug}`}
-        className="mx-[calc(var(--pad)_*_-1)] block bg-sand px-(--pad) pt-47 pb-54"
+        className="group mx-[calc(var(--pad)_*_-1)] block bg-sand px-(--pad) pt-47 pb-54"
       >
         <div className="flex justify-between mono fs-10.5/9 font-normal text-gray">
           <span>Next project — No. {next.number}</span>
@@ -245,10 +247,10 @@ export default function CaseStudy({ project, detail, next, total }) {
           <p className="max-w-900 font-serif fs-92 leading-87.75 tracking-[-0.02em] max-lg:text-[length:min(11vw,80px)] max-lg:leading-none">
             {rich(detail.nextTitle)}
           </p>
-          <img
+          <ScanPhoto
             src={next.image}
             alt=""
-            className="aspect-260/175 w-260 object-cover max-sm:w-full"
+            className="aspect-260/175 w-260 flex-none origin-top-right transition-[scale] duration-700 ease-smooth group-hover:scale-108 max-sm:w-full"
           />
         </div>
       </Link>
