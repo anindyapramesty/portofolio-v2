@@ -7,6 +7,7 @@ import SignalTitle from './SignalTitle'
 import PhoneSignal from './PhoneSignal'
 import SignalLine from './SignalLine'
 import RevealLines from '../shared/RevealLines'
+import ShadowTitle from './ShadowTitle'
 
 const contents = [
   { id: 'overview', label: 'Overview' },
@@ -41,6 +42,9 @@ function ExternalLink({ href, className, children }) {
 }
 
 export default function CaseStudy({ project, detail, next, total }) {
+  const hasSensor = Boolean(detail.hardware) // true = project IoT
+  const mobileCaption = detail.mobileCaption ?? 'Mobile view'
+
   return (
     <article className="px-(--pad)">
       {/* ===== JUDUL ===== */}
@@ -61,7 +65,11 @@ export default function CaseStudy({ project, detail, next, total }) {
         </RevealLines>
 
         <div className="flex items-end justify-between pb-24.5 max-lg:flex-col max-lg:items-start max-lg:gap-28 max-lg:pb-28">
-          <SignalTitle lines={detail.title} />
+          {hasSensor ? (
+            <SignalTitle lines={detail.title} />
+          ) : (
+         <ShadowTitle lines={detail.title} />
+          )}
 
           <div className="mb-10 w-443 fs-16/11 leading-25 max-lg:w-full max-lg:max-w-443">
             <p>{detail.intro}</p>
@@ -92,10 +100,12 @@ export default function CaseStudy({ project, detail, next, total }) {
       />
 
       {/* ===== INFO SINGKAT ===== */}
-      <dl className="grid min-h-117 grid-cols-4 gap-x-24 border-b border-transparent pt-19 fs-15/11 leading-18 max-lg:grid-cols-2 max-lg:gap-20 max-lg:pb-24">
+      <dl
+        className={`grid grid-cols-4 gap-x-24 border-b border-transparent pt-19 fs-15/11 leading-18 max-lg:grid-cols-2 max-lg:gap-20 max-lg:pb-24 ${hasSensor ? 'min-h-117' : 'pb-20'}`}
+      >
         <div>
           <dt className="mono fs-10.5/9 font-normal text-gray">Category</dt>
-          <dd className="mt-5">{project.category}</dd>
+          <dd className="mt-5">{detail.category ?? project.category}</dd>
         </div>
         <div>
           <dt className="mono fs-10.5/9 font-normal text-gray">Role</dt>
@@ -122,7 +132,9 @@ export default function CaseStudy({ project, detail, next, total }) {
         <SignalLine />
       </div>
 
-      <div className="grid grid-cols-[--spacing(387)_--spacing(909)] justify-between pt-81 max-lg:grid-cols-1 max-lg:gap-48 max-lg:pt-48">
+      <div
+        className={`grid grid-cols-[--spacing(387)_--spacing(909)] justify-between max-lg:grid-cols-1 max-lg:gap-48 max-lg:pt-48 ${hasSensor ? 'pt-81' : 'pt-101'}`}
+      >
         {/* ===== KOLOM KIRI ===== */}
         <aside className="lg:sticky lg:top-90 lg:self-start">
           <p className="mono fs-10.5/9 font-normal text-gray">Tech</p>
@@ -134,8 +146,12 @@ export default function CaseStudy({ project, detail, next, total }) {
             ))}
           </ul>
 
-          <p className="mono fs-10.5/9 font-normal text-gray">Hardware</p>
-          <p className="mx-0 mt-8 mb-26.5 fs-14/11 leading-[1.5]">{detail.hardware}</p>
+          <p className="mono fs-10.5/9 font-normal text-gray">
+            {hasSensor ? 'Hardware' : 'Deployment'}
+          </p>
+          <p className="mx-0 mt-8 mb-26.5 max-w-300 fs-14/11 leading-[1.5]">
+            {detail.hardware ?? detail.deployment}
+          </p>
 
           <p className="mono fs-10.5/9 font-normal text-gray">Contents</p>
           <CaseContents items={contents} />
@@ -202,7 +218,7 @@ export default function CaseStudy({ project, detail, next, total }) {
               <h3 className="mt-16.5 fs-18/12 leading-[1.4] font-medium uppercase">
                 {feature.title}
               </h3>
-              <p className="mt-6 max-w-290 fs-13/11 leading-20 text-gray">{feature.text}</p>
+              <p className="mt-6 max-w-300 fs-13/11 leading-20 text-gray">{feature.text}</p>
             </li>
           ))}
         </ol>
@@ -222,9 +238,12 @@ export default function CaseStudy({ project, detail, next, total }) {
           </figcaption>
         </figure>
         <figure>
-          <PhoneSignal src={project.mobileImage} alt={`${project.title}, mobile view`} />
+          <PhoneSignal
+            src={detail.mobileImage ?? project.mobileImage}
+            alt={`${project.title}, ${mobileCaption}`}
+          />
           <figcaption className="mt-8 flex justify-between mono fs-[8.8]/8">
-            <span>(B) Mobile view</span>
+            <span>(B) {mobileCaption}</span>
             <span>02</span>
           </figcaption>
         </figure>
@@ -253,7 +272,7 @@ export default function CaseStudy({ project, detail, next, total }) {
           <span>Next project — No. {next.number}</span>
           <span>{next.work.label}</span>
         </div>
-        <div className="mt-26 flex items-start justify-between gap-24 max-sm:flex-col">
+        <div className="mt-26 flex items-center justify-between gap-24 max-sm:flex-col max-sm:items-start">
           <p className="max-w-900 font-serif fs-92 leading-87.75 tracking-[-0.02em] max-lg:text-[length:min(11vw,80px)] max-lg:leading-none">
             {rich(detail.nextTitle)}
           </p>

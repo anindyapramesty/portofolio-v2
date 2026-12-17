@@ -46,4 +46,51 @@ export const details = {
 
     nextTitle: 'Tourist Village *Profile Website*',
   },
+
+  'desa-wisata-prambanan': {
+    eyebrow: 'a profile for Prambanan',
+    title: ['Tourist Village', 'Profile Website'],
+    label: 'Prambanan, Yogyakarta / 2025',
+    intro:
+      'A tourism village profile website that introduces the history, culture, and beauty of the Prambanan Temple area.',
+
+    liveUrl: 'https://anindyapramesty.github.io/desa-wisata/',
+    codeUrl: 'https://github.com/anindyapramesty/desa-wisata',
+
+    category: 'Tourism Village Profile Website',
+    role: 'User interface, page components, navigation & pop-up features',
+    tech: ['React', 'Vite', 'React Router', 'CSS'],
+    deployment: 'GitHub Pages — deployed automatically whenever the code is updated',
+
+    overview:
+      'A tourism village profile website that showcases the history, culture, and beauty of the Prambanan Temple area. Built using React and Vite, it employs React Router to manage page navigation.',
+    overviewText:
+      'Switching between menus feels instantaneous without requiring a browser reload. Each cultural card is interactive — clicking it opens a pop-up with a detailed explanation — and the entire layout is fully responsive, adapting seamlessly from mobile screens to desktops. The website is automatically deployed to GitHub Pages whenever the code is updated.',
+
+    background: {
+      title: 'The problem',
+      text: 'Information regarding the history, culture, and tourism potential of the Prambanan area is scattered across various sources. There is a need for a digital platform that can present tourism information in a structured, engaging, and easily accessible manner for visitors.',
+    },
+    myRole: {
+      title: 'What I built',
+      text: 'Developed a profile website for a tourism village using React. Responsibilities included building the user interface, structuring page components, implementing inter-page navigation, creating pop-up features for cultural information, and ensuring a responsive design.',
+    },
+    decisions:
+      '*React* is used to build component-based interfaces, resulting in code that is more structured and easier to develop. *Vite* serves as the build tool, utilizing a default React template configuration, while *React Router* is implemented to manage navigation between pages without requiring a browser reload.',
+
+    features: [
+      { title: 'Instant navigation', text: 'React Router switches pages without a browser reload.' },
+      { title: 'Cultural pop-ups', text: 'Each cultural card opens a pop-up with a detailed explanation.' },
+      { title: 'Fully responsive', text: 'Adapts seamlessly from mobile screens to desktops.' },
+      { title: 'Auto deploy', text: 'Deployed to GitHub Pages whenever the code is updated.' },
+    ],
+
+    desktopCaption: 'Home — Desktop',
+    mobileCaption: 'Culture pop-up',
+    mobileImage: '/image/projects/desa-wisata-popup.webp',
+    result:
+      'Successfully developed a tourism village profile website that presents information on the history, culture, and tourism potential of Prambanan. *The website features inter-page navigation, pop-up information on cultural cards, and a responsive design* accessible via both desktop and mobile devices.',
+
+    nextTitle: 'IoT *Dashboard*',
+  },
 }
