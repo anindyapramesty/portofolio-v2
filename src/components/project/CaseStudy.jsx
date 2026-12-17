@@ -4,6 +4,8 @@ import CaseContents from './CaseContents'
 import ScanPhoto from './ScanPhoto'
 import ReadText from './ReadText'
 import SignalTitle from './SignalTitle'
+import PhoneSignal from './PhoneSignal'
+import SignalLine from './SignalLine'
 import RevealLines from '../shared/RevealLines'
 
 const contents = [
@@ -42,7 +44,7 @@ export default function CaseStudy({ project, detail, next, total }) {
   return (
     <article className="px-(--pad)">
       {/* ===== JUDUL ===== */}
-      <header className="border-b border-black pt-17">
+      <header className="relative border-b border-transparent pt-17">
         <div className="flex justify-between mono fs-[10.4]/9">
           <Link to="/work">← All work</Link>
           <span>
@@ -79,6 +81,7 @@ export default function CaseStudy({ project, detail, next, total }) {
             </div>
           </div>
         </div>
+        <SignalLine position="bottom" delay={0.6} />
       </header>
 
       <ScanPhoto
@@ -89,7 +92,7 @@ export default function CaseStudy({ project, detail, next, total }) {
       />
 
       {/* ===== INFO SINGKAT ===== */}
-      <dl className="grid min-h-117 grid-cols-4 gap-x-24 border-b border-black pt-19 fs-15/11 leading-18 max-lg:grid-cols-2 max-lg:gap-20 max-lg:pb-24">
+      <dl className="grid min-h-117 grid-cols-4 gap-x-24 border-b border-transparent pt-19 fs-15/11 leading-18 max-lg:grid-cols-2 max-lg:gap-20 max-lg:pb-24">
         <div>
           <dt className="mono fs-10.5/9 font-normal text-gray">Category</dt>
           <dd className="mt-5">{project.category}</dd>
@@ -115,6 +118,9 @@ export default function CaseStudy({ project, detail, next, total }) {
           </dd>
         </div>
       </dl>
+      <div className="relative">
+        <SignalLine />
+      </div>
 
       <div className="grid grid-cols-[--spacing(387)_--spacing(909)] justify-between pt-81 max-lg:grid-cols-1 max-lg:gap-48 max-lg:pt-48">
         {/* ===== KOLOM KIRI ===== */}
@@ -148,7 +154,8 @@ export default function CaseStudy({ project, detail, next, total }) {
             </p>
           </section>
 
-          <div className="mt-73 grid grid-cols-2 gap-40 border-t border-black pt-28 max-lg:mt-48 max-sm:grid-cols-1">
+          <div className="relative mt-73 grid grid-cols-2 gap-40 border-t border-transparent pt-28 max-lg:mt-48 max-sm:grid-cols-1">
+            <SignalLine />
             <section id="background" className="scroll-mt-94">
               <h2 className="mono fs-10.5/9 font-normal text-gray">(B) Background</h2>
               <h3 className="mt-20 font-serif fs-[32.9] leading-[1.2] font-normal tracking-[-0.011em]">
@@ -165,7 +172,11 @@ export default function CaseStudy({ project, detail, next, total }) {
             </section>
           </div>
 
-          <section id="decisions" className="scroll-mt-94 mt-69 border-t border-black pt-28 max-lg:mt-48">
+          <section
+            id="decisions"
+            className="relative mt-69 scroll-mt-94 border-t border-transparent pt-28 max-lg:mt-48"
+          >
+            <SignalLine />
             <h2 className="mono fs-10.5/9 font-normal text-gray">(D) Technical decisions</h2>
             <p className="mt-14 font-serif fs-[26.6] leading-36.25 tracking-[-0.011em] max-lg:fs-25 max-lg:leading-32">
               {rich(detail.decisions)}
@@ -176,9 +187,10 @@ export default function CaseStudy({ project, detail, next, total }) {
 
       {/* ===== FITUR ===== */}
       <section id="features" className="scroll-mt-94 mt-119 max-lg:mt-64">
-        <div className="flex justify-between border-b border-black pb-13.5 mono fs-10.5/9 font-normal text-gray">
+        <div className="relative flex justify-between border-b border-transparent pb-13.5 mono fs-10.5/9 font-normal text-gray">
           <h2 className="font-normal">(E) Key features</h2>
           <span>{twoDigits(detail.features.length)}</span>
+          <SignalLine position="bottom" />
         </div>
         <ol className="grid grid-cols-4 gap-x-50 max-lg:grid-cols-2 max-sm:grid-cols-1">
           {detail.features.map((feature, i) => (
@@ -210,13 +222,7 @@ export default function CaseStudy({ project, detail, next, total }) {
           </figcaption>
         </figure>
         <figure>
-          <div className="grid aspect-3/4 place-items-center bg-sand">
-            <img
-              src={project.mobileImage}
-              alt={`${project.title}, mobile view`}
-              className="h-620 w-auto rounded-[--spacing(24)] max-lg:h-auto max-lg:w-[50%]"
-            />
-          </div>
+          <PhoneSignal src={project.mobileImage} alt={`${project.title}, mobile view`} />
           <figcaption className="mt-8 flex justify-between mono fs-[8.8]/8">
             <span>(B) Mobile view</span>
             <span>02</span>
@@ -227,8 +233,9 @@ export default function CaseStudy({ project, detail, next, total }) {
       {/* ===== HASIL ===== */}
       <section
         id="result"
-        className="scroll-mt-94 mt-119 grid grid-cols-[--spacing(387)_--spacing(909)] justify-between border-t border-black pt-28 pb-108 max-lg:mt-64 max-lg:grid-cols-1 max-lg:gap-20 max-lg:pt-24 max-lg:pb-64"
+        className="relative mt-119 grid scroll-mt-94 grid-cols-[--spacing(387)_--spacing(909)] justify-between border-t border-transparent pt-28 pb-108 max-lg:mt-64 max-lg:grid-cols-1 max-lg:gap-20 max-lg:pt-24 max-lg:pb-64"
       >
+        <SignalLine />
         <h2 className="mono fs-10.5/9 font-normal text-gray">(F) Result</h2>
         <ReadText
           text={detail.result}
