@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import SensorNumber from './SensorNumber'
+import CaseContents from './CaseContents'
 
 const contents = [
   { id: 'overview', label: 'Overview' },
@@ -114,7 +116,7 @@ export default function CaseStudy({ project, detail, next, total }) {
 
       <div className="grid grid-cols-[--spacing(387)_--spacing(909)] justify-between pt-81 max-lg:grid-cols-1 max-lg:gap-48 max-lg:pt-48">
         {/* ===== KOLOM KIRI ===== */}
-        <aside>
+        <aside className="lg:sticky lg:top-90 lg:self-start">
           <p className="mono fs-10.5/9 font-normal text-gray">Tech</p>
           <ul className="mx-0 mt-11 mb-23.5 flex max-w-346 flex-wrap gap-x-8 gap-y-7 mono fs-10/9">
             {detail.tech.map((name) => (
@@ -128,20 +130,12 @@ export default function CaseStudy({ project, detail, next, total }) {
           <p className="mx-0 mt-7 mb-26.5 fs-14/11 leading-[1.5]">{detail.hardware}</p>
 
           <p className="mono fs-10.5/9 font-normal text-gray">Contents</p>
-          <ol className="mt-6.5 font-mono fs-[11.7]/9 leading-22">
-            {contents.map((item, i) => (
-              <li key={item.id}>
-                <a href={`#${item.id}`} className="hover:text-red">
-                  ({'ABCDEF'[i]}) {item.label}
-                </a>
-              </li>
-            ))}
-          </ol>
+          <CaseContents items={contents} />
         </aside>
 
         {/* ===== KOLOM KANAN ===== */}
         <div>
-          <section id="overview">
+          <section id="overview" className="scroll-mt-94">
             <h2 className="mono fs-10.5/9 font-normal text-gray">(A) Overview</h2>
             <p className="mt-15 font-serif fs-[30.9] leading-40.75 tracking-[-0.011em] first-letter:float-left first-letter:w-79 first-letter:pr-16 first-letter:pb-28 first-letter:fs-95 first-letter:leading-94 max-lg:fs-25 max-lg:leading-32 max-lg:first-letter:w-66 max-lg:first-letter:pr-10 max-lg:first-letter:pb-20 max-lg:first-letter:fs-76 max-lg:first-letter:leading-75">
               {detail.overview}
@@ -152,14 +146,14 @@ export default function CaseStudy({ project, detail, next, total }) {
           </section>
 
           <div className="mt-72 grid grid-cols-2 gap-40 border-t border-black pt-28 max-lg:mt-48 max-sm:grid-cols-1">
-            <section id="background">
+            <section id="background" className="scroll-mt-94">
               <h2 className="mono fs-10.5/9 font-normal text-gray">(B) Background</h2>
               <h3 className="mt-20 font-serif fs-[32.9] leading-[1.2] font-normal tracking-[-0.011em]">
                 {detail.background.title}
               </h3>
               <p className="mt-17 fs-15/11 leading-26 text-body">{detail.background.text}</p>
             </section>
-            <section id="my-role">
+            <section id="my-role" className="scroll-mt-94">
               <h2 className="mono fs-10.5/9 font-normal text-gray">(C) My role</h2>
               <h3 className="mt-20 font-serif fs-[32.9] leading-[1.2] font-normal tracking-[-0.011em]">
                 {detail.myRole.title}
@@ -168,7 +162,7 @@ export default function CaseStudy({ project, detail, next, total }) {
             </section>
           </div>
 
-          <section id="decisions" className="mt-69 border-t border-black pt-28 max-lg:mt-48">
+          <section id="decisions" className="scroll-mt-94 mt-69 border-t border-black pt-28 max-lg:mt-48">
             <h2 className="mono fs-10.5/9 font-normal text-gray">(D) Technical decisions</h2>
             <p className="mt-14 font-serif fs-26.5 leading-36.25 tracking-[-0.011em] max-lg:fs-25 max-lg:leading-32">
               {rich(detail.decisions)}
@@ -178,7 +172,7 @@ export default function CaseStudy({ project, detail, next, total }) {
       </div>
 
       {/* ===== FITUR ===== */}
-      <section id="features" className="mt-119 max-lg:mt-64">
+      <section id="features" className="scroll-mt-94 mt-119 max-lg:mt-64">
         <div className="flex justify-between border-b border-black pb-13.5 mono fs-10.5/9 font-normal text-gray">
           <h2 className="font-normal">(E) Key features</h2>
           <span>{twoDigits(detail.features.length)}</span>
@@ -187,9 +181,9 @@ export default function CaseStudy({ project, detail, next, total }) {
           {detail.features.map((feature, i) => (
             <li
               key={feature.title}
-              className="relative pt-22 pb-30 not-first:before:absolute not-first:before:inset-y-0 not-first:before:-left-25 not-first:before:w-px not-first:before:bg-rule not-first:before:content-[''] max-lg:nth-3:before:hidden max-sm:py-20 max-sm:not-first:border-t max-sm:not-first:border-rule max-sm:not-first:before:hidden"
+              className="group relative pt-22 pb-30 not-first:before:absolute not-first:before:inset-y-0 not-first:before:-left-25 not-first:before:w-px not-first:before:bg-rule not-first:before:content-[''] max-lg:nth-3:before:hidden max-sm:py-20 max-sm:not-first:border-t max-sm:not-first:border-rule max-sm:not-first:before:hidden"
             >
-              <span className="block font-serif fs-48 leading-[1.2]">{twoDigits(i + 1)}</span>
+              <SensorNumber value={i + 1} delay={i * 0.12} />
               <h3 className="mt-15.5 fs-18/12 leading-[1.4] font-medium uppercase">
                 {feature.title}
               </h3>
@@ -230,7 +224,7 @@ export default function CaseStudy({ project, detail, next, total }) {
       {/* ===== HASIL ===== */}
       <section
         id="result"
-        className="mt-119 grid grid-cols-[--spacing(387)_--spacing(909)] justify-between border-t border-black pt-28 pb-108 max-lg:mt-64 max-lg:grid-cols-1 max-lg:gap-20 max-lg:pt-24 max-lg:pb-64"
+        className="scroll-mt-94 mt-119 grid grid-cols-[--spacing(387)_--spacing(909)] justify-between border-t border-black pt-28 pb-108 max-lg:mt-64 max-lg:grid-cols-1 max-lg:gap-20 max-lg:pt-24 max-lg:pb-64"
       >
         <h2 className="mono fs-10.5/9 font-normal text-gray">(F) Result</h2>
         <p className="max-w-904 font-serif fs-[36.8] leading-47 tracking-[-0.011em] max-lg:fs-30 max-lg:leading-38 max-sm:fs-26 max-sm:leading-33">
