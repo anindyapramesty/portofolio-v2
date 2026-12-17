@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { motion, useReducedMotion, useSpring, useTransform } from 'motion/react'
-import { ease } from '../animation/ease'
+import { ease } from '../../utils/ease'
 
 const soft = { stiffness: 60, damping: 18 }
 

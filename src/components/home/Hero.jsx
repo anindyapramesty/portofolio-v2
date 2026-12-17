@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
-import Marquee from '../Marquee'
-import { ease } from '../animation/ease'
+import Marquee from '../shared/Marquee'
+import { ease } from '../../utils/ease'
 
 const TITLE = 'Portfolio'.split('')
 

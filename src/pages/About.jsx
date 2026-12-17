@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
-import RevealLines from '../components/animation/RevealLines'
-import { ease } from '../components/animation/ease'
+import RevealLines from '../components/shared/RevealLines'
+import { ease } from '../utils/ease'
 import DeskItem from '../components/about/DeskItem'
 import DrawSection from '../components/about/DrawSection'
 import PencilTitle from '../components/about/PencilTitle'
 import PhotoStack from '../components/about/PhotoStack'
 import StepCard from '../components/about/StepCard'
 import YearCounter from '../components/about/YearCounter'
-import useIsStacked from '../components/about/useIsStacked'
+import useIsStacked from '../hooks/useIsStacked'
 
 // Ketiga foto di halaman ini memakai file yang sama, hanya posisi potongannya berbeda
-const photo = '/image/foto1.webp'
-const polaroidPhoto = '/image/foto2.webp'
+const photo = '/image/about/foto1.webp'
+const polaroidPhoto = '/image/about/foto2.webp'
 
 // Daftar di kiri bawah. bold = huruf tebal, sisanya huruf serif
 const tools = [

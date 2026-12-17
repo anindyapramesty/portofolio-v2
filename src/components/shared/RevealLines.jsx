@@ -1,6 +1,6 @@
 import { Children } from 'react'
 import { motion } from 'motion/react'
-import { ease } from './ease'
+import { ease } from '../../utils/ease'
 
 const tags = { div: motion.div, h1: motion.h1, h2: motion.h2, p: motion.p }
 

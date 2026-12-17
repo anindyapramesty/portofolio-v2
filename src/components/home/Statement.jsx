@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
-import RevealLines from '../animation/RevealLines'
-import { ease } from '../animation/ease'
+import RevealLines from '../shared/RevealLines'
+import { ease } from '../../utils/ease'
 
 // Kurung "terbuka": mulai rapat di tengah, lalu bergeser ke posisi aslinya
 const parenOpen = (fromX) => ({

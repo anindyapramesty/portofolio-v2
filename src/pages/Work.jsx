@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { projects } from '../data/projects'
-import { ease } from '../components/animation/ease'
-import RevealLines from '../components/animation/RevealLines'
+import { ease } from '../utils/ease'
+import RevealLines from '../components/shared/RevealLines'
 import DrawLine from '../components/work/DrawLine'
 import LaptopPhoto from '../components/work/LaptopPhoto'
-import ScrambleText from '../components/work/ScrambleText'
+import ScrambleText from '../components/shared/ScrambleText'
 import WorkTitle from '../components/work/WorkTitle'
 
 // Posisi 4 sudut layar laptop di tiap foto, dalam persen [x, y]:

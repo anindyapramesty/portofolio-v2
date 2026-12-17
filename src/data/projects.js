@@ -14,9 +14,9 @@ export const projects = [
     stack: 'HTML · CSS · JS · Chart.js · MQTT',
     year: '2025',
     tagline: 'Monitoring, right from the browser.',
-    image: '/image/IoT_Dashboard.webp',
+    image: '/image/projects/iot-dashboard.webp',
     thumbPosition: '62% center',
-    mobileImage: '/image/mobile-screnshoot.png',
+    mobileImage: '/image/projects/iot-dashboard-mobile.png',
     // Teks khusus halaman Work
     work: {
       label: 'Website Dashboard',
@@ -37,8 +37,8 @@ export const projects = [
     stack: 'React · Vite · React Router · CSS',
     year: '2025',
     tagline: 'History, culture & beauty of Prambanan.',
-    image: '/image/desa-wisata.webp',
-    mobileImage: '/image/mobil desa-wisata.png',
+    image: '/image/projects/desa-wisata.webp',
+    mobileImage: '/image/projects/desa-wisata-mobile.png',
     // Teks khusus halaman Work
     work: {
       label: 'Prambanan, Yogyakarta',

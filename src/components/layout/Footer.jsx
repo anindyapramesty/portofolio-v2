@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import Marquee from './Marquee'
-import RevealLines from './animation/RevealLines'
+import Marquee from '../shared/Marquee'
+import RevealLines from '../shared/RevealLines'
 
 const strip = [{ text: 'Open to learn' }, { text: 'Say hello' }, { text: 'Klaten, Central Java' }]
 

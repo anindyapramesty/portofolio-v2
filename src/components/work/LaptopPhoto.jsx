@@ -10,7 +10,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react'
-import { ease } from '../animation/ease'
+import { ease } from '../../utils/ease'
 
 const soft = { stiffness: 150, damping: 20 }
 const flicker = [0, 0.08, 0.2, 0.38, 0.55, 1]

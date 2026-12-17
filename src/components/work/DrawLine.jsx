@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { ease } from '../animation/ease'
+import { ease } from '../../utils/ease'
 
 // Garis pemisah yang ditarik dari kiri ke kanan
 export default function DrawLine({ delay = 0 }) {

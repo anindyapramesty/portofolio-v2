@@ -147,7 +147,7 @@
   position: absolute;
   inset: 0;
   display: block;
-  background-image: url('/image/IoT_Dashboard.webp'), url('/image/desa-wisata.webp');
+  background-image: url('/image/projects/iot-dashboard.webp'), url('/image/projects/desa-wisata.webp');
   background-position: left center, right center;
   background-size: 60% 100%, 60% 100%;
   background-repeat: no-repeat;

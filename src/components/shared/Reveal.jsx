@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { ease } from './ease'
+import { ease } from '../../utils/ease'
 
 // Elemen muncul dari bawah sambil fade-in saat masuk layar
 export default function Reveal({ children, className, delay = 0, y = 40 }) {

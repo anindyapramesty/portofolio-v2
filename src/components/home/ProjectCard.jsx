@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { ease } from './animation/ease'
+import { ease } from '../../utils/ease'
 
 const pad = (n) => String(n).padStart(2, '0')
 

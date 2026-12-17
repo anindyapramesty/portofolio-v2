@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { ease } from './animation/ease'
+import { ease } from '../../utils/ease'
 
 const links = [
   { to: '/', label: 'Home' },

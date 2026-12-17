@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
-import { ease } from '../animation/ease'
+import { ease } from '../../utils/ease'
 
 const IMPACT = 0.8 // detik saat kedua bagian kata bersentuhan
 const LIFT = 0.13 // tinggi lompatan huruf, dalam em

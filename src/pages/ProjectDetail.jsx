@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { details } from '../data/details'
 import { projects } from '../data/projects'
-import CaseStudy from './CaseStudy'
+import CaseStudy from '../components/project/CaseStudy'
 
 export default function ProjectDetail() {
   const { slug } = useParams()

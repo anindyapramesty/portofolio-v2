@@ -3,15 +3,15 @@ import { motion } from 'motion/react'
 import Hero from '../components/home/Hero'
 import CoverSheet from '../components/home/CoverSheet'
 import Statement from '../components/home/Statement'
-import ProjectCard from '../components/ProjectCard'
-import Reveal from '../components/animation/Reveal'
-import { ease } from '../components/animation/ease'
-import RevealLines from '../components/animation/RevealLines'
+import ProjectCard from '../components/home/ProjectCard'
+import Reveal from '../components/shared/Reveal'
+import { ease } from '../utils/ease'
+import RevealLines from '../components/shared/RevealLines'
 import { projects } from '../data/projects'
 
 // Gambar diambil dari folder public/images/
-const heroImg = '/image/hero.webp'
-const statementImg = '/image/section-2.png'
+const heroImg = '/image/home/hero.webp'
+const statementImg = '/image/home/section-2.png'
 
 const skills = [
   { text: 'HTML' },

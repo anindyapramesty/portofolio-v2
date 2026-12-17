@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, useMotionTemplate, useReducedMotion, useSpring } from 'motion/react'
-import { ease } from '../animation/ease'
+import { ease } from '../../utils/ease'
 
 const SLATS = 8 // jumlah bilah tirai
 const CENTER = 44.5 // posisi orang di foto hero yang lebar, dalam persen

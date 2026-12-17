@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { ease } from '../animation/ease'
+import { ease } from '../../utils/ease'
 
 // Garis melebar dari titik sentuh huruf "n" dan "t", lalu percikan merah
 // berjalan di atasnya sampai ke tulisan "Say hello".

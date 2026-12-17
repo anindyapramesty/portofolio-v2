@@ -7,7 +7,7 @@ import {
   useReducedMotion,
   useTransform,
 } from 'motion/react'
-import { ease } from '../animation/ease'
+import { ease } from '../../utils/ease'
 
 // Angka tahun berputar dari 2000 sampai tahun yang dituju.
 // current = tahun sekarang: merah dan miring

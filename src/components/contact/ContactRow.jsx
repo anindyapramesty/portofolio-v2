@@ -1,6 +1,6 @@
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
-import { ease } from '../animation/ease'
-import ScrambleText from '../work/ScrambleText'
+import { ease } from '../../utils/ease'
+import ScrambleText from '../shared/ScrambleText'
 
 const line = {
   hidden: { scaleX: 0 },

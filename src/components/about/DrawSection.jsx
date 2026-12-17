@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { ease } from '../animation/ease'
+import { ease } from '../../utils/ease'
 
 const line = {
   hidden: { scaleX: 0 },

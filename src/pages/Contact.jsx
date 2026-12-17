@@ -1,12 +1,12 @@
 import { Fragment } from 'react'
 import { motion } from 'motion/react'
-import { ease } from '../components/animation/ease'
+import { ease } from '../utils/ease'
 import BlindsPhoto from '../components/contact/BlindsPhoto'
 import ContactLine from '../components/contact/ContactLine'
 import ContactRow from '../components/contact/ContactRow'
 import ContactTitle from '../components/contact/ContactTitle'
 import Handwriting from '../components/contact/Handwriting'
-import ScrambleText from '../components/work/ScrambleText'
+import ScrambleText from '../components/shared/ScrambleText'
 
 const lead =
   'Have a project idea, collaboration opportunity, or just want to say hello? Feel free to reach out. I’d love to hear from you!'
@@ -89,7 +89,7 @@ export default function Contact() {
             </li>
           </motion.ul>
 
-          <BlindsPhoto src="/image/foto-contact.webp" alt="Anindya Pramesty" />
+          <BlindsPhoto src="/image/contact/foto-contact.webp" alt="Anindya Pramesty" />
         </section>
 
         {/* ===== KANAN: DAFTAR KONTAK ===== */}
