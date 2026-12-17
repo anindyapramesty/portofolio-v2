@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom'
+import { motion } from 'motion/react'
+import { ease } from '../../utils/ease'
 import SensorNumber from './SensorNumber'
 import CaseContents from './CaseContents'
 import ScanPhoto from './ScanPhoto'
 import ReadText from './ReadText'
 import SignalTitle from './SignalTitle'
+import ShadowTitle from './ShadowTitle'
 import PhoneSignal from './PhoneSignal'
 import SignalLine from './SignalLine'
 import RevealLines from '../shared/RevealLines'
-import ShadowTitle from './ShadowTitle'
+import ScrambleText from '../shared/ScrambleText'
 
 const contents = [
   { id: 'overview', label: 'Overview' },
@@ -18,6 +21,56 @@ const contents = [
   { id: 'result', label: 'Result' },
 ]
 
+// Gaya label kecil, dipakai berulang
+const label = 'mono fs-10.5/9 font-normal text-gray'
+
+/* ===== GERAKAN ===== */
+// Anak-anaknya muncul bergantian
+const group = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1 } },
+}
+
+const introGroup = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.15, delayChildren: 1 } },
+}
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } },
+}
+
+const pop = {
+  hidden: { opacity: 0, scale: 0.5 },
+  show: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 320, damping: 16 } },
+}
+
+// Sapuan merah melewati kata miring, lalu hilang
+const sweep = {
+  hidden: {},
+  show: (i) => ({
+    backgroundSize: ['0% 100%', '100% 100%', '100% 100%', '0% 100%'],
+    backgroundPosition: ['0% 0%', '0% 0%', '100% 0%', '100% 0%'],
+    color: ['#111111', '#111111', '#ffffff', '#ffffff', '#111111', '#111111'],
+    transition: {
+      duration: 1.5,
+      delay: 0.5 + i * 0.25,
+      times: [0, 0.35, 0.65, 1],
+      ease: 'easeInOut',
+      // Teks putih hanya saat kata tertutup merah sepenuhnya
+      color: { duration: 1.5, delay: 0.5 + i * 0.25, times: [0, 0.35, 0.4, 0.6, 0.65, 1] },
+    },
+  }),
+}
+
+// Animasi berjalan sekali, saat bagiannya terlihat di layar
+const onView = {
+  initial: 'hidden',
+  whileInView: 'show',
+  viewport: { once: true, amount: 0.3 },
+}
+
 // Mengubah *teks* menjadi huruf miring
 const rich = (text, className) =>
   text.split('*').map((part, i) =>
@@ -25,6 +78,23 @@ const rich = (text, className) =>
       <em key={i} className={className}>
         {part}
       </em>
+    ) : (
+      part
+    ),
+  )
+
+// Sama seperti rich, ditambah sapuan merah
+const richSweep = (text) =>
+  text.split('*').map((part, i) =>
+    i % 2 ? (
+      <motion.em
+        key={i}
+        className="bg-[linear-gradient(var(--color-red),var(--color-red))] bg-size-[0%_100%] bg-no-repeat"
+        variants={sweep}
+        custom={i}
+      >
+        {part}
+      </motion.em>
     ) : (
       part
     ),
@@ -51,10 +121,10 @@ export default function CaseStudy({ project, detail, next, total }) {
       <header className="relative border-b border-transparent pt-17">
         <div className="flex justify-between mono fs-[10.4]/9">
           <Link to="/work">← All work</Link>
-          <span>
-            No. {project.number} / {twoDigits(total)}
+          <ScrambleText text={`No. ${project.number} / ${twoDigits(total)}`} delay={0.2} />
+          <span className="max-sm:hidden">
+            <ScrambleText text={detail.label} delay={0.2} />
           </span>
-          <span className="max-sm:hidden">{detail.label}</span>
         </div>
 
         <RevealLines
@@ -68,12 +138,17 @@ export default function CaseStudy({ project, detail, next, total }) {
           {hasSensor ? (
             <SignalTitle lines={detail.title} />
           ) : (
-         <ShadowTitle lines={detail.title} />
+            <ShadowTitle lines={detail.title} />
           )}
 
-          <div className="mb-10 w-443 fs-16/11 leading-25 max-lg:w-full max-lg:max-w-443">
-            <p>{detail.intro}</p>
-            <div className="mt-22 flex gap-8">
+          <motion.div
+            className="mb-10 w-443 fs-16/11 leading-25 max-lg:w-full max-lg:max-w-443"
+            variants={introGroup}
+            initial="hidden"
+            animate="show"
+          >
+            <motion.p variants={fadeUp}>{detail.intro}</motion.p>
+            <motion.div className="mt-22 flex gap-8" variants={fadeUp}>
               <ExternalLink
                 href={detail.liveUrl}
                 className="grid h-47 place-items-center rounded-full border border-black bg-black px-24 fs-[12.2]/9 font-normal tracking-[0.06em] text-white uppercase transition-colors duration-300 hover:bg-white hover:text-black"
@@ -86,8 +161,8 @@ export default function CaseStudy({ project, detail, next, total }) {
               >
                 View code ↗
               </ExternalLink>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
         <SignalLine position="bottom" delay={0.6} />
       </header>
@@ -100,23 +175,25 @@ export default function CaseStudy({ project, detail, next, total }) {
       />
 
       {/* ===== INFO SINGKAT ===== */}
-      <dl
+      <motion.dl
         className={`grid grid-cols-4 gap-x-24 border-b border-transparent pt-19 fs-15/11 leading-18 max-lg:grid-cols-2 max-lg:gap-20 max-lg:pb-24 ${hasSensor ? 'min-h-117' : 'pb-20'}`}
+        variants={group}
+        {...onView}
       >
-        <div>
-          <dt className="mono fs-10.5/9 font-normal text-gray">Category</dt>
+        <motion.div variants={fadeUp}>
+          <dt className={label}>Category</dt>
           <dd className="mt-5">{detail.category ?? project.category}</dd>
-        </div>
-        <div>
-          <dt className="mono fs-10.5/9 font-normal text-gray">Role</dt>
+        </motion.div>
+        <motion.div variants={fadeUp}>
+          <dt className={label}>Role</dt>
           <dd className="mt-5 lg:whitespace-pre-line">{detail.role}</dd>
-        </div>
-        <div>
-          <dt className="mono fs-10.5/9 font-normal text-gray">Year</dt>
+        </motion.div>
+        <motion.div variants={fadeUp}>
+          <dt className={label}>Year</dt>
           <dd className="mt-5">{project.year}</dd>
-        </div>
-        <div>
-          <dt className="mono fs-10.5/9 font-normal text-gray">Links</dt>
+        </motion.div>
+        <motion.div variants={fadeUp}>
+          <dt className={label}>Links</dt>
           <dd className="mt-5">
             <ExternalLink href={detail.liveUrl} className="border-b border-current">
               Live site
@@ -126,8 +203,8 @@ export default function CaseStudy({ project, detail, next, total }) {
               GitHub
             </ExternalLink>
           </dd>
-        </div>
-      </dl>
+        </motion.div>
+      </motion.dl>
       <div className="relative">
         <SignalLine />
       </div>
@@ -137,91 +214,142 @@ export default function CaseStudy({ project, detail, next, total }) {
       >
         {/* ===== KOLOM KIRI ===== */}
         <aside className="lg:sticky lg:top-90 lg:self-start">
-          <p className="mono fs-10.5/9 font-normal text-gray">Tech</p>
-          <ul className="mx-0 mt-11 mb-25.5 flex max-w-346 flex-wrap gap-x-8 gap-y-5 mono fs-10/9">
+          <p className={label}>
+            <ScrambleText text="Tech" />
+          </p>
+          <motion.ul
+            className="mx-0 mt-11 mb-25.5 flex max-w-346 flex-wrap gap-x-8 gap-y-5 mono fs-10/9"
+            variants={group}
+            {...onView}
+          >
             {detail.tech.map((name) => (
-              <li key={name} className="rounded-full border border-black px-13 py-8">
+              <motion.li
+                key={name}
+                className="rounded-full border border-black px-13 py-8 transition-colors duration-300 hover:bg-black hover:text-white"
+                variants={pop}
+              >
                 {name}
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
 
-          <p className="mono fs-10.5/9 font-normal text-gray">
-            {hasSensor ? 'Hardware' : 'Deployment'}
+          <p className={label}>
+            <ScrambleText text={hasSensor ? 'Hardware' : 'Deployment'} />
           </p>
           <p className="mx-0 mt-8 mb-26.5 max-w-300 fs-14/11 leading-[1.5]">
             {detail.hardware ?? detail.deployment}
           </p>
 
-          <p className="mono fs-10.5/9 font-normal text-gray">Contents</p>
+          <p className={label}>
+            <ScrambleText text="Contents" />
+          </p>
           <CaseContents items={contents} />
         </aside>
 
         {/* ===== KOLOM KANAN ===== */}
         <div>
           <section id="overview" className="scroll-mt-94">
-            <h2 className="mono fs-10.5/9 font-normal text-gray">(A) Overview</h2>
+            <h2 className={label}>
+              <ScrambleText text="(A) Overview" />
+            </h2>
             <ReadText
               text={detail.overview}
               className="mt-13 font-serif fs-[30.8] leading-40.75 tracking-[-0.011em] first-letter:float-left first-letter:w-74 first-letter:pr-12 first-letter:pb-28 first-letter:fs-92 first-letter:leading-94 max-lg:fs-25 max-lg:leading-32 max-lg:first-letter:w-66 max-lg:first-letter:pr-10 max-lg:first-letter:pb-20 max-lg:first-letter:fs-76 max-lg:first-letter:leading-75"
             />
-            <p className="mt-19 fs-16/11 leading-26.5 text-body max-lg:leading-25">
+            <motion.p
+              className="mt-19 fs-16/11 leading-26.5 text-body max-lg:leading-25"
+              variants={fadeUp}
+              {...onView}
+            >
               {detail.overviewText}
-            </p>
+            </motion.p>
           </section>
 
           <div className="relative mt-73 grid grid-cols-2 gap-40 border-t border-transparent pt-28 max-lg:mt-48 max-sm:grid-cols-1">
             <SignalLine />
-            <section id="background" className="scroll-mt-94">
-              <h2 className="mono fs-10.5/9 font-normal text-gray">(B) Background</h2>
-              <h3 className="mt-20 font-serif fs-[32.9] leading-[1.2] font-normal tracking-[-0.011em]">
+            <motion.section id="background" className="scroll-mt-94" variants={group} {...onView}>
+              <h2 className={label}>
+                <ScrambleText text="(B) Background" />
+              </h2>
+              <motion.h3
+                className="mt-20 font-serif fs-[32.9] leading-[1.2] font-normal tracking-[-0.011em]"
+                variants={fadeUp}
+              >
                 {detail.background.title}
-              </h3>
-              <p className="mt-17 fs-15/11 leading-26 text-body">{detail.background.text}</p>
-            </section>
-            <section id="my-role" className="scroll-mt-94">
-              <h2 className="mono fs-10.5/9 font-normal text-gray">(C) My role</h2>
-              <h3 className="mt-20 font-serif fs-[32.9] leading-[1.2] font-normal tracking-[-0.011em]">
+              </motion.h3>
+              <motion.p className="mt-17 fs-15/11 leading-26 text-body" variants={fadeUp}>
+                {detail.background.text}
+              </motion.p>
+            </motion.section>
+            <motion.section id="my-role" className="scroll-mt-94" variants={group} {...onView}>
+              <h2 className={label}>
+                <ScrambleText text="(C) My role" />
+              </h2>
+              <motion.h3
+                className="mt-20 font-serif fs-[32.9] leading-[1.2] font-normal tracking-[-0.011em]"
+                variants={fadeUp}
+              >
                 {detail.myRole.title}
-              </h3>
-              <p className="mt-17 fs-15/11 leading-26 text-body">{detail.myRole.text}</p>
-            </section>
+              </motion.h3>
+              <motion.p className="mt-17 fs-15/11 leading-26 text-body" variants={fadeUp}>
+                {detail.myRole.text}
+              </motion.p>
+            </motion.section>
           </div>
 
-          <section
+          <motion.section
             id="decisions"
             className="relative mt-69 scroll-mt-94 border-t border-transparent pt-28 max-lg:mt-48"
+            variants={group}
+            {...onView}
           >
             <SignalLine />
-            <h2 className="mono fs-10.5/9 font-normal text-gray">(D) Technical decisions</h2>
-            <p className="mt-14 font-serif fs-[26.6] leading-36.25 tracking-[-0.011em] max-lg:fs-25 max-lg:leading-32">
-              {rich(detail.decisions)}
-            </p>
-          </section>
+            <h2 className={label}>
+              <ScrambleText text="(D) Technical decisions" />
+            </h2>
+            <motion.p
+              className="mt-14 font-serif fs-[26.6] leading-36.25 tracking-[-0.011em] max-lg:fs-25 max-lg:leading-32"
+              variants={fadeUp}
+            >
+              {richSweep(detail.decisions)}
+            </motion.p>
+          </motion.section>
         </div>
       </div>
 
       {/* ===== FITUR ===== */}
       <section id="features" className="scroll-mt-94 mt-119 max-lg:mt-64">
         <div className="relative flex justify-between border-b border-transparent pb-13.5 mono fs-10.5/9 font-normal text-gray">
-          <h2 className="font-normal">(E) Key features</h2>
+          <h2 className="font-normal">
+            <ScrambleText text="(E) Key features" />
+          </h2>
           <span>{twoDigits(detail.features.length)}</span>
           <SignalLine position="bottom" />
         </div>
-        <ol className="grid grid-cols-4 gap-x-50 max-lg:grid-cols-2 max-sm:grid-cols-1">
+        <motion.ol
+          className="grid grid-cols-4 gap-x-50 max-lg:grid-cols-2 max-sm:grid-cols-1"
+          variants={group}
+          {...onView}
+        >
           {detail.features.map((feature, i) => (
-            <li
+            <motion.li
               key={feature.title}
               className="group relative pt-23 pb-29 not-first:before:absolute not-first:before:inset-y-0 not-first:before:-left-25 not-first:before:w-px not-first:before:bg-rule not-first:before:content-[''] max-lg:nth-3:before:hidden max-sm:py-20 max-sm:not-first:border-t max-sm:not-first:border-rule max-sm:not-first:before:hidden"
+              variants={group}
             >
               <SensorNumber value={i + 1} delay={i * 0.12} />
-              <h3 className="mt-16.5 fs-18/12 leading-[1.4] font-medium uppercase">
+              <motion.h3
+                className="mt-16.5 fs-18/12 leading-[1.4] font-medium uppercase"
+                variants={fadeUp}
+              >
                 {feature.title}
-              </h3>
-              <p className="mt-6 max-w-300 fs-13/11 leading-20 text-gray">{feature.text}</p>
-            </li>
+              </motion.h3>
+              <motion.p className="mt-6 max-w-300 fs-13/11 leading-20 text-gray" variants={fadeUp}>
+                {feature.text}
+              </motion.p>
+            </motion.li>
           ))}
-        </ol>
+        </motion.ol>
       </section>
 
       {/* ===== GAMBAR ===== */}
@@ -233,7 +361,7 @@ export default function CaseStudy({ project, detail, next, total }) {
             className="aspect-4/3"
           />
           <figcaption className="mt-8 flex justify-between mono fs-[8.8]/8">
-            <span>(A) {detail.desktopCaption}</span>
+            <ScrambleText text={`(A) ${detail.desktopCaption}`} />
             <span>01</span>
           </figcaption>
         </figure>
@@ -243,7 +371,7 @@ export default function CaseStudy({ project, detail, next, total }) {
             alt={`${project.title}, ${mobileCaption}`}
           />
           <figcaption className="mt-8 flex justify-between mono fs-[8.8]/8">
-            <span>(B) {mobileCaption}</span>
+            <ScrambleText text={`(B) ${mobileCaption}`} />
             <span>02</span>
           </figcaption>
         </figure>
@@ -255,7 +383,9 @@ export default function CaseStudy({ project, detail, next, total }) {
         className="relative mt-119 grid scroll-mt-94 grid-cols-[--spacing(387)_--spacing(909)] justify-between border-t border-transparent pt-28 pb-108 max-lg:mt-64 max-lg:grid-cols-1 max-lg:gap-20 max-lg:pt-24 max-lg:pb-64"
       >
         <SignalLine />
-        <h2 className="mono fs-10.5/9 font-normal text-gray">(F) Result</h2>
+        <h2 className={label}>
+          <ScrambleText text="(F) Result" />
+        </h2>
         <ReadText
           text={detail.result}
           className="max-w-904 font-serif fs-[36.8] leading-47 tracking-[-0.011em] max-lg:fs-30 max-lg:leading-38 max-sm:fs-26 max-sm:leading-33"
@@ -268,14 +398,17 @@ export default function CaseStudy({ project, detail, next, total }) {
         to={`/work/${next.slug}`}
         className="group mx-[calc(var(--pad)_*_-1)] block bg-sand px-(--pad) pt-47 pb-54"
       >
-        <div className="flex justify-between mono fs-10.5/9 font-normal text-gray">
-          <span>Next project — No. {next.number}</span>
-          <span>{next.work.label}</span>
+        <div className={`flex justify-between ${label}`}>
+          <ScrambleText text={`Next project — No. ${next.number}`} />
+          <ScrambleText text={next.work.label} />
         </div>
         <div className="mt-26 flex items-center justify-between gap-24 max-sm:flex-col max-sm:items-start">
-          <p className="max-w-900 font-serif fs-92 leading-87.75 tracking-[-0.02em] max-lg:text-[length:min(11vw,80px)] max-lg:leading-none">
-            {rich(detail.nextTitle)}
-          </p>
+          <RevealLines
+            as="p"
+            className="max-w-900 font-serif fs-92 leading-87.75 tracking-[-0.02em] max-lg:text-[length:min(11vw,80px)] max-lg:leading-none"
+          >
+            <>{rich(detail.nextTitle, 'transition-colors duration-400 group-hover:text-red')}</>
+          </RevealLines>
           <ScanPhoto
             src={next.image}
             alt=""

@@ -25,7 +25,7 @@ export default function ProjectDetail() {
   const detail = details[slug]
 
   if (detail) {
-    return <CaseStudy project={project} detail={detail} next={next} total={projects.length} />
+       return <CaseStudy key={slug} project={project} detail={detail} next={next} total={projects.length} />
   }
 
   // Tampilan sementara untuk project yang desain detailnya belum dibuat
