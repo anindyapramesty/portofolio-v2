@@ -12,7 +12,7 @@ import './Home.css'
 
 // Gambar diambil dari folder public/images/
 const heroImg = '/image/hero.webp'
-const statementImg = '/image/foto-anindya.jpeg'
+const statementImg = '/image/section-2.png'
 
 const skills = [
   { text: 'HTML' },
