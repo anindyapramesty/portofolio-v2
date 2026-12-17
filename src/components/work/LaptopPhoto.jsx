@@ -124,6 +124,7 @@ export default function LaptopPhoto({ to, src, alt, screen, command, delay = 0 }
       data-laptop
       className="relative block"
       onPointerEnter={enter}
+        data-cursor="hide"
       onPointerMove={follow}
       onPointerLeave={leave}
     >

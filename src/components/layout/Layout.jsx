@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import SmoothScroll from './SmoothScroll'
+import CursorFollower from './CursorFollower'
 
 export default function Layout() {
   return (
@@ -14,6 +15,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <CursorFollower />
     </MotionConfig>
   )
 }
