@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { ease } from './animation/ease'
-import './Navbar.css'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -26,18 +25,24 @@ export default function Navbar() {
 
   return (
     <motion.header
-      className={`navbar container ${scrolled ? 'is-scrolled' : ''}`}
+      className={`sticky top-0 z-50 grid h-(--nav-h) grid-cols-[1fr_auto_1fr] items-center px-(--pad) pb-5 transition-[background-color,box-shadow] duration-400 max-md:grid-cols-[1fr_auto] ${
+        scrolled ? 'bg-white shadow-[0_1px_0_var(--color-line)]' : 'bg-transparent max-md:bg-white'
+      }`}
       initial={{ y: '-100%' }}
       animate={{ y: hidden ? '-100%' : '0%' }}
       transition={{ duration: 0.6, ease }}
     >
-      <nav className={`navbar__links ${open ? 'is-open' : ''}`}>
+      <nav
+        className={`flex gap-29 max-lg:gap-16 max-md:absolute max-md:inset-x-0 max-md:top-full max-md:flex-col max-md:gap-16 max-md:border-b max-md:border-line max-md:bg-white max-md:px-(--pad) max-md:py-24 ${open ? 'max-md:flex' : 'max-md:hidden'}`}
+      >
         {links.map((l) => (
           <NavLink
             key={l.to}
             to={l.to}
             end={l.to === '/'}
-            className="mono"
+            className={({ isActive }) =>
+              `border-b pb-2 mono font-sans fs-11/9 font-semibold tracking-[0.05em] ${isActive ? 'border-current' : 'border-transparent'}`
+            }
             onClick={() => setOpen(false)}
           >
             {l.label}
@@ -45,22 +50,30 @@ export default function Navbar() {
         ))}
       </nav>
 
-      <Link to="/" className="navbar__brand">
+      <Link
+        to="/"
+        className="font-serif fs-19 tracking-[0.22em] uppercase max-lg:fs-15 max-md:[grid-row:1] max-md:fs-14"
+      >
         Anindya Pramesty
       </Link>
 
-      <div className="navbar__right">
-        <a href="/resume.pdf" target="_blank" rel="noreferrer" className="mono">
+      <div className="flex items-center gap-24 justify-self-end">
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noreferrer"
+          className="mono font-sans fs-11/9 font-semibold tracking-[0.05em]"
+        >
           Resume
         </a>
         <button
-          className="navbar__burger"
+          className="flex w-23 flex-col gap-6"
           aria-label="Buka menu"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          <span />
-          <span />
+          <span className="h-px bg-current" />
+          <span className="h-px bg-current" />
         </button>
       </div>
     </motion.header>

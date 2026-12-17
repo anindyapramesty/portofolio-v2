@@ -64,9 +64,12 @@ export default function LaptopPhoto({ to, src, alt, screen, command, delay = 0 }
       }),
     ]
     // Cahaya kebiruan hilang setelah ruangan terang
-    const glowOff = setTimeout(() => {
-      runs.push(animate(glow, 0, { duration: 1.1 }))
-    }, (on + 1.3) * 1000)
+    const glowOff = setTimeout(
+      () => {
+        runs.push(animate(glow, 0, { duration: 1.1 }))
+      },
+      (on + 1.3) * 1000,
+    )
 
     return () => {
       clearTimeout(glowOff)
@@ -118,30 +121,34 @@ export default function LaptopPhoto({ to, src, alt, screen, command, delay = 0 }
     <Link
       ref={ref}
       to={to}
-      className="work-card__photo laptop"
+      data-laptop
+      className="relative block"
       onPointerEnter={enter}
       onPointerMove={follow}
       onPointerLeave={leave}
     >
-      <motion.div className="laptop__frame" style={{ rotateX, rotateY, transformPerspective: 1100 }}>
-        <motion.div className="laptop__scene" style={{ scale: zoom }}>
-          <img src={src} alt={alt} />
+      <motion.div
+        className="relative overflow-hidden bg-[#05070f]"
+        style={{ rotateX, rotateY, transformPerspective: 1100 }}
+      >
+        <motion.div className="relative" style={{ scale: zoom }}>
+          <img src={src} alt={alt} className="aspect-671/447 w-full object-cover" />
           <motion.div
-            className="laptop__night"
+            className="absolute inset-0 bg-[rgb(4_6_14_/_0.93)]"
             style={{ opacity: night, maskImage: nightMask, WebkitMaskImage: nightMask }}
           />
           <motion.div
-            className="laptop__glow"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_52%_62%_at_var(--x)_var(--y),rgb(112_160_255_/_0.5),rgb(90_130_255_/_0.16)_55%,transparent)] mix-blend-screen"
             style={{ opacity: glow, '--x': `${centerX}%`, '--y': `${centerY}%` }}
           />
           <motion.img
-            className="laptop__screen"
+            className="absolute inset-0 aspect-671/447 w-full bg-transparent object-cover"
             src={src}
             alt=""
             style={{ opacity: screenOn, clipPath }}
           />
           <motion.p
-            className="laptop__command"
+            className="absolute -rotate-2 font-mono fs-12/9 whitespace-pre text-[#b7f141] after:ml-[0.2em] after:inline-block after:h-[1.1em] after:w-[0.6em] after:animate-blink after:bg-current after:[vertical-align:-0.2em] after:content-['']"
             aria-hidden="true"
             style={{
               opacity: commandOpacity,
@@ -155,7 +162,7 @@ export default function LaptopPhoto({ to, src, alt, screen, command, delay = 0 }
       </motion.div>
 
       <motion.span
-        className="laptop__badge"
+        className="pointer-events-none absolute -top-52 -left-52 z-2 grid size-104 place-items-center rounded-full bg-red fs-14/11 font-medium text-white [@media(hover:none)]:hidden"
         aria-hidden="true"
         style={{ x: badgeX, y: badgeY, scale: badgeScale }}
       >
@@ -164,4 +171,3 @@ export default function LaptopPhoto({ to, src, alt, screen, command, delay = 0 }
     </Link>
   )
 }
-5

@@ -3,7 +3,7 @@ import { motion, useMotionTemplate, useSpring } from 'motion/react'
 const soft = { stiffness: 220, damping: 26 }
 
 // Judul "Work": huruf muncul sebagai jendela berisi foto project,
-// lalu terisi tinta hitam dari bawah (gelombangnya ada di work-motion.css).
+// lalu terisi tinta hitam dari bawah (gelombangnya ada di index.css).
 // Saat kursor di atas judul, foto project terlihat lagi di dalam huruf seperti disenter.
 export default function WorkTitle() {
   const x = useSpring(0, soft)
@@ -29,19 +29,19 @@ export default function WorkTitle() {
 
   return (
     <h1
-      className="work-hero__title work-title"
+      className="relative -mb-31 pr-[0.05em] font-serif fs-246 leading-none font-normal tracking-[-0.035em] max-lg:mb-0 max-lg:text-[length:clamp(120px,36vw,246px)] max-lg:leading-[0.95]"
       aria-label="Work"
       onPointerEnter={follow}
       onPointerMove={follow}
       onPointerLeave={() => radius.set(0)}
     >
-      <span className="work-title__photo work-title__photo--intro" aria-hidden="true">
+      <span className="photo-text animate-title-intro motion-reduce:hidden" aria-hidden="true">
         Work
       </span>
-      <span className="work-title__ink" aria-hidden="true">
+      <span className="ink-wave" aria-hidden="true">
         Work
       </span>
-      <motion.span className="work-title__photo" style={{ clipPath }} aria-hidden="true">
+      <motion.span className="photo-text" style={{ clipPath }} aria-hidden="true">
         Work
       </motion.span>
     </h1>

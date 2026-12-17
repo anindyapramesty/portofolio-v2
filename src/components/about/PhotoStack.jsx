@@ -30,18 +30,22 @@ export default function PhotoStack({ photo, saved }) {
   const badgeY = useTransform(py, (v) => v * 20)
 
   return (
-    <div className="about-photos">
+    <div className="absolute top-183 left-587 h-580 w-560 max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:[--u:min(1px,calc((100vw_-_2_*_var(--pad))_/_560))]">
       <motion.div
-        className="about-photo about-photo--main"
+        className="absolute top-0 right-31 h-431 w-397 overflow-hidden"
         style={{ x: mainX, y: mainY }}
         initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
         animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
         transition={{ duration: 1.4, delay: 0.4, ease }}
       >
-        <img src={photo} alt="Anindya Pramesty" />
+        <img
+          src={photo}
+          alt="Anindya Pramesty"
+          className="absolute top-[-236%] left-[-114%] w-[315%] max-w-none grayscale"
+        />
         {/* Foto berwarna di atas foto hitam putih, terbuka berbentuk lingkaran */}
         <motion.img
-          className="about-photo__color"
+          className="absolute top-[-236%] left-[-114%] w-[315%] max-w-none filter-none [clip-path:circle(calc(var(--open)_*_1%)_at_52%_52%)]"
           src={photo}
           alt=""
           initial={false}
@@ -51,25 +55,27 @@ export default function PhotoStack({ photo, saved }) {
       </motion.div>
 
       <motion.div
-        className="about-photo about-photo--small"
+        className="absolute top-311 left-0 h-269 w-254 overflow-hidden shadow-[0_--spacing(16)_--spacing(30)_--spacing(-12)_rgba(0,0,0,0.35)]"
         style={{ x: smallX, y: smallY }}
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, delay: 0.9, ease }}
       >
-        <img src={photo} alt="" />
+        <img src={photo} alt="" className="absolute top-[-435%] left-[-235%] w-[547%] max-w-none" />
       </motion.div>
 
       {/* Badge jatuh seperti stempel */}
       <motion.p
-        className="about-badge"
+        className="absolute top-443 left-401 w-151 rotate-7 rounded-[--spacing(8)] bg-[#ce2c20] px-0 pt-8 pb-9 text-center font-mono fs-17 leading-[1.3] text-white shadow-[0_--spacing(10)_--spacing(18)_--spacing(-8)_rgba(0,0,0,0.4)] max-lg:fs-17/12"
         style={{ x: badgeX, y: badgeY }}
         initial={{ opacity: 0, scale: 1.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 1.4 }}
       >
         {saved ? 'saved ✓' : 'npm run dev'}
-        <span>{saved ? 'just now' : 'localhost:5173'}</span>
+        <span className="block font-sans fs-10 font-semibold tracking-[0.08em] uppercase max-lg:text-[8px]">
+          {saved ? 'just now' : 'localhost:5173'}
+        </span>
       </motion.p>
     </div>
   )

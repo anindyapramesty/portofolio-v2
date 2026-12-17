@@ -39,20 +39,25 @@ export default function BlindsPhoto({ src, alt }) {
 
   return (
     <motion.div
-      className="contact-photo"
+      className="relative mt-29 h-332 overflow-hidden max-lg:aspect-443/332 max-lg:h-auto"
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.35 }}
       onPointerMove={follow}
       onPointerLeave={() => pan.set(CENTER)}
     >
-      <motion.img src={src} alt={alt} style={{ objectPosition, opacity: finished ? 1 : 0 }} />
+      <motion.img
+        src={src}
+        alt={alt}
+        className="absolute top-[-2.4%] h-[105%] w-full bg-transparent object-cover"
+        style={{ objectPosition, opacity: finished ? 1 : 0 }}
+      />
 
       {!finished &&
         Array.from({ length: SLATS }, (_, i) => (
           <motion.span
             key={i}
-            className="contact-photo__slat"
+            className="absolute top-0 h-full overflow-hidden"
             style={{
               left: `${(i * 100) / SLATS}%`,
               width: `${100 / SLATS}%`,
@@ -66,6 +71,7 @@ export default function BlindsPhoto({ src, alt }) {
             <img
               src={src}
               alt=""
+              className="absolute top-[-2.4%] h-[105%] w-full max-w-none bg-transparent object-cover"
               style={{
                 left: `${i * -100}%`,
                 width: `${SLATS * 100}%`,
@@ -75,7 +81,13 @@ export default function BlindsPhoto({ src, alt }) {
           </motion.span>
         ))}
 
-      {!reduce && <motion.span className="contact-photo__beam" variants={beam} aria-hidden="true" />}
+      {!reduce && (
+        <motion.span
+          className="pointer-events-none absolute inset-[-10%] bg-[linear-gradient(105deg,transparent_30%,rgb(255_244_220_/_0.55)_46%,transparent_52%,rgb(255_244_220_/_0.4)_60%,transparent_72%)] mix-blend-soft-light"
+          variants={beam}
+          aria-hidden="true"
+        />
+      )}
     </motion.div>
   )
 }

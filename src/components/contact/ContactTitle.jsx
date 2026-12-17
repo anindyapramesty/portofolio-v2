@@ -34,7 +34,7 @@ function Letter({ char, distance, pointer, reduce }) {
   }, [lift, pointer, reduce])
 
   return (
-    <motion.span ref={ref} className="contact-title__letter" style={{ y, color }}>
+    <motion.span ref={ref} className="inline-block" style={{ y, color }}>
       {char}
     </motion.span>
   )
@@ -58,17 +58,17 @@ export default function ContactTitle() {
 
   return (
     <h1
-      className="contact-hero__title"
+      className="w-[fit-content] cursor-default font-serif fs-245 leading-none font-normal tracking-[-0.04em] whitespace-nowrap max-lg:text-[length:min(27.5vw,240px)]"
       aria-label="Contact"
       onPointerMove={(e) => e.pointerType === 'mouse' && pointer.set(e.clientX)}
       onPointerLeave={() => pointer.set(null)}
     >
-      <motion.span className="contact-title__half" aria-hidden="true" {...slide(-1)}>
+      <motion.span className="inline-block" aria-hidden="true" {...slide(-1)}>
         {['C', 'o', 'n'].map((char, i) => (
           <Letter key={i} char={char} distance={2 - i} pointer={pointer} reduce={reduce} />
         ))}
       </motion.span>
-      <motion.span className="contact-title__half" aria-hidden="true" {...slide(1)}>
+      <motion.span className="inline-block" aria-hidden="true" {...slide(1)}>
         {['t', 'a', 'c', 't'].map((char, i) => (
           <Letter key={i} char={char} distance={i} pointer={pointer} reduce={reduce} />
         ))}

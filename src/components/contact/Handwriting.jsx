@@ -37,7 +37,7 @@ export default function Handwriting({ delay = 0 }) {
 
   return (
     <svg
-      className="contact-hero__script"
+      className="absolute bottom-1 left-959 z-1 w-384 -rotate-[5.5deg] overflow-visible max-lg:relative max-lg:bottom-auto max-lg:left-auto max-lg:mt-0 max-lg:mr-0 max-lg:-mb-14 max-lg:ml-auto max-lg:block max-lg:w-[min(62vw,392px)]"
       viewBox="0 0 960 390"
       role="img"
       aria-label="Say hello"
@@ -68,7 +68,7 @@ export default function Handwriting({ delay = 0 }) {
           })}
         </g>
       </mask>
-      <text x="30" y="250" mask={`url(#${id})`}>
+      <text className="fill-red font-script text-[300px]" x="30" y="250" mask={`url(#${id})`}>
         Say hello
       </text>
     </svg>

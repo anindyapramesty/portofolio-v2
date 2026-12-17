@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import Marquee from '../Marquee'
 import { ease } from '../animation/ease'
-import './Hero.css'
 
 const TITLE = 'Portfolio'.split('')
 
@@ -47,7 +46,7 @@ export default function Hero({ image, skills }) {
 
   // Huruf PORTFOLIO merenggang lalu menghilang
   const spacing = useTransform(p, [0, 0.4], ['-0.01em', '0.55em'])
-    // Penyeimbang di kiri supaya tetap di tengah
+  // Penyeimbang di kiri supaya tetap di tengah
   const spacingPad = useTransform(p, [0, 0.4], ['0em', '0.55em'])
   const titleOpacity = useTransform(p, [0.2, 0.45], [1, 0])
 
@@ -61,9 +60,15 @@ export default function Hero({ image, skills }) {
   const dim = useTransform(p, [0.67, 1], [0, 0.55])
 
   return (
-    <section ref={sectionRef} className="hero">
-      <motion.div className="hero__sticky" style={{ y: coverY }}>
-        <motion.div className="hero__top container mono" style={{ opacity: fadeOut }}>
+    <section ref={sectionRef} className="relative mt-[calc(var(--nav-h)_*_-1)] h-[400vh]">
+      <motion.div
+        className="sticky top-0 flex h-screen flex-col overflow-hidden bg-white"
+        style={{ y: coverY }}
+      >
+        <motion.div
+          className="flex items-end justify-between px-(--pad) pt-[calc(var(--nav-h)_+_19_*_var(--u))] mono"
+          style={{ opacity: fadeOut }}
+        >
           <motion.p {...fadeIn(0.9)}>
             XI / Currently interning
             <br />
@@ -76,10 +81,10 @@ export default function Hero({ image, skills }) {
           </motion.p>
         </motion.div>
 
-        <div className="hero__stage">
+        <div className="relative top-16 grid flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] place-items-center [--title-size:calc(185_*_var(--u))] *:[grid-area:1_/_1] max-lg:[--title-size:12.9vw]">
           {/* Garis atas & bawah: memanjang dari tengah */}
           <motion.div
-            className="hero__band"
+            className="absolute inset-x-0 top-[50%] mt-[calc(var(--title-size)_*_-0.707)] h-[calc(var(--title-size)_*_1.414)] border-y border-[#9a9a9a]"
             style={{ opacity: fadeOut }}
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
@@ -87,9 +92,14 @@ export default function Hero({ image, skills }) {
           />
 
           {/* Foto: terbuka dari bawah ke atas, lalu membesar saat di-scroll */}
-          <motion.div ref={photoRef} className="hero__photo" style={{ scale: photoScale }}>
+          <motion.div
+            ref={photoRef}
+            className="relative z-1 aspect-420/558 w-[min(calc(420_*_var(--u)),calc((100vh_-_300_*_var(--u))_*_0.753))] min-w-[180px] overflow-hidden will-change-transform max-lg:w-[min(58vw,calc((100vh_-_320px)_*_0.753))]"
+            style={{ scale: photoScale }}
+          >
             <motion.img
               src={image}
+              className="size-full object-cover object-[45%_center]"
               alt="Anindya Pramesty"
               initial={{ clipPath: 'inset(100% 0% 0% 0%)', scale: 1.2 }}
               animate={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }}
@@ -99,13 +109,18 @@ export default function Hero({ image, skills }) {
 
           {/* PORTFOLIO: tiap huruf naik bergantian */}
           <motion.h1
-            className="hero__title"
+            className="relative z-2 font-serif text-[length:var(--title-size)] leading-none font-normal whitespace-nowrap text-white uppercase mix-blend-difference"
             aria-label="Portfolio"
             style={{ letterSpacing: spacing, paddingLeft: spacingPad, opacity: titleOpacity }}
           >
             {TITLE.map((char, i) => (
-              <span key={i} className="hero__char" aria-hidden="true">
+              <span
+                key={i}
+                className="inline-block overflow-hidden py-[0.05em] align-top"
+                aria-hidden="true"
+              >
                 <motion.span
+                  className="inline-block"
                   initial={{ y: '110%' }}
                   animate={{ y: '0%' }}
                   transition={{ duration: 1.1, delay: 0.4 + i * 0.05, ease }}
@@ -117,8 +132,12 @@ export default function Hero({ image, skills }) {
           </motion.h1>
 
           {/* Tanda tangan: "ditulis" dari kiri ke kanan */}
-          <motion.div className="hero__script" style={{ opacity: scriptOpacity, y: scriptY }}>
+          <motion.div
+            className="relative z-3 translate-y-[calc(12%_+_10_*_var(--u))] -rotate-8 font-script text-[length:calc(var(--title-size)_*_0.7)] whitespace-nowrap text-red max-lg:text-[length:calc(var(--title-size)_*_0.95)]"
+            style={{ opacity: scriptOpacity, y: scriptY }}
+          >
             <motion.span
+              className="inline-block px-[0.15em]"
               initial={{ clipPath: 'inset(-30% 100% -30% -10%)' }}
               animate={{ clipPath: 'inset(-30% -10% -30% -10%)' }}
               transition={{ duration: 1.8, delay: 1.1, ease: 'easeInOut' }}
@@ -127,21 +146,30 @@ export default function Hero({ image, skills }) {
             </motion.span>
           </motion.div>
 
-          <motion.div className="hero__role" style={{ opacity: fadeOut }}>
+          <motion.div
+            className="relative z-3 translate-x-[calc(var(--title-size)_*_1.59)] translate-y-[calc(var(--title-size)_*_-0.543)] fs-17.5 whitespace-nowrap max-lg:hidden"
+            style={{ opacity: fadeOut }}
+          >
             <motion.span {...fadeIn(1.3)}>Web Developer</motion.span>
           </motion.div>
         </div>
 
-        <motion.div className="hero__bottom container mono" style={{ opacity: fadeOut }}>
-          <motion.a href="#statement" className="text-red" {...fadeIn(1.2)}>
-            Scroll <span className="hero__arrow">↓</span>
+        <motion.div
+          className="flex items-end justify-between px-(--pad) pb-31 mono"
+          style={{ opacity: fadeOut }}
+        >
+          <motion.a href="#statement" className="inline-flex items-end text-red" {...fadeIn(1.2)}>
+            Scroll{' '}
+            <span className="relative ml-30 inline-block h-30 w-px bg-current text-[0px] after:absolute after:bottom-[1px] after:left-1/2 after:size-14 after:-translate-x-1/2 after:rotate-45 after:border-r after:border-b after:border-current after:content-['']">
+              ↓
+            </span>
           </motion.a>
           <motion.p className="text-right" {...fadeIn(1.3)}>
             Building clean websites —
             <br />
             that are easy to use.
             <br />
-            <span className="hero__muted">Klaten, Central Java</span>
+            <span className="inline-block pt-7 text-gray">Klaten, Central Java</span>
           </motion.p>
         </motion.div>
 
@@ -152,7 +180,10 @@ export default function Hero({ image, skills }) {
         </motion.div>
 
         {/* Lapisan gelap yang muncul saat hero tertutup Statement */}
-        <motion.div className="hero__dim" style={{ opacity: dim }} />
+        <motion.div
+          className="pointer-events-none absolute inset-0 z-5 bg-black"
+          style={{ opacity: dim }}
+        />
       </motion.div>
     </section>
   )

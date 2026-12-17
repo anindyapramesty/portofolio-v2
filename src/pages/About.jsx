@@ -10,8 +10,6 @@ import PhotoStack from '../components/about/PhotoStack'
 import StepCard from '../components/about/StepCard'
 import YearCounter from '../components/about/YearCounter'
 import useIsStacked from '../components/about/useIsStacked'
-import './About.css'
-import '../components/about/about-motion.css'
 
 // Ketiga foto di halaman ini memakai file yang sama, hanya posisi potongannya berbeda
 const photo = '/image/foto1.webp'
@@ -40,6 +38,14 @@ const stickies = [
   { color: 'blue', lines: ['Networking'], center: [149, 425], range: [0.4, 0.84], spin: -35 },
   { color: 'green', lines: ['PHP &', 'MySQL'], center: [340, 452], range: [0.5, 0.92], spin: 45 },
 ]
+
+// Posisi, putaran, dan warna tiap sticky note
+const stickyStyle = {
+  yellow: 'top-105 left-220 -rotate-3 bg-[#f9e67d]',
+  pink: 'top-235 left-335 rotate-2 bg-[#f6b3c5]',
+  blue: 'top-350 left-74 w-150 rotate-1 bg-[#d0e3f6]',
+  green: 'top-377 left-265 w-150 -rotate-[3.5deg] bg-[#d9f1c2]',
+}
 
 // Titik tengah kertas catatan, dihitung dari pojok .about-pins
 const NOTE_CENTER = [-412, 351]
@@ -93,11 +99,11 @@ const arrow = {
 
 function WordList({ items }) {
   return (
-    <ul className="about-words">
+    <ul className="text-center font-serif fs-22 leading-24 uppercase">
       {items.map((item) => (
         <motion.li
           key={item.text}
-          className={item.bold ? 'is-bold' : undefined}
+          className={item.bold ? 'font-sans fs-22 font-semibold tracking-[-0.01em]' : undefined}
           variants={rise}
         >
           {item.text}
@@ -175,38 +181,43 @@ export default function About() {
   return (
     <>
       {/* ===== KOLASE: judul, foto, catatan, sticky note ===== */}
-      <section className="about-board">
+      <section className="relative h-1969 overflow-clip [--u:calc(100vw_/_1440)] max-lg:flex max-lg:h-auto max-lg:flex-col max-lg:items-center max-lg:gap-56 max-lg:px-(--pad) max-lg:pt-18 max-lg:pb-72 max-lg:[--u:1px]">
         <motion.div
-          className="about-board__lines"
+          className="absolute inset-x-[22%] inset-y-0 origin-top border-r border-[#f0efe9] bg-[linear-gradient(90deg,#f0efe9_1px,transparent_1px)] bg-size-[25%_100%] max-lg:absolute max-lg:inset-x-[22%] max-lg:inset-y-0"
           aria-hidden="true"
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
           transition={{ duration: 1.8, ease }}
         />
 
-        <div className="about-head">
-          <p className="mono about-head__label">02 / About</p>
-                    <PencilTitle />
+        <div className="absolute top-18 left-(--pad) max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:self-start">
+          <p className="-mb-9 mono">02 / About</p>
+          <PencilTitle />
         </div>
 
         <motion.button
           type="button"
-          className={pressed ? 'about-keys is-pressed' : 'about-keys'}
+          className="group/keys absolute top-427 left-441 flex items-center gap-9 font-mono fs-14 max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:-mt-24"
+          data-pressed={pressed || undefined}
           aria-label="Press Ctrl + S"
           onClick={save}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 1.2 }}
         >
-          <span className="about-key about-key--ctrl">CTRL</span>
+          <span className="grid h-46 w-72 translate-y-8 -rotate-8 animate-key-hint place-items-center rounded-[--spacing(7)] border border-black bg-white [box-shadow:--spacing(3)_--spacing(4)_0_var(--color-black)] transition-[box-shadow,translate] duration-120 group-hover/keys:animate-none group-data-pressed/keys:[transform:translate(--spacing(3),--spacing(4))] group-data-pressed/keys:animate-none group-data-pressed/keys:[box-shadow:0_0_0_var(--color-black)] motion-reduce:animate-none">
+            CTRL
+          </span>
           <span>+</span>
-          <span className="about-key about-key--s">S</span>
+          <span className="grid size-46 -translate-y-4 rotate-2 animate-key-hint place-items-center rounded-[--spacing(7)] border border-black bg-white [box-shadow:--spacing(3)_--spacing(4)_0_var(--color-black)] transition-[box-shadow,translate] duration-120 [animation-delay:4.12s] group-hover/keys:animate-none group-data-pressed/keys:[transform:translate(--spacing(3),--spacing(4))] group-data-pressed/keys:animate-none group-data-pressed/keys:[box-shadow:0_0_0_var(--color-black)] motion-reduce:animate-none">
+            S
+          </span>
         </motion.button>
 
         <PhotoStack photo={photo} saved={saved} />
 
         <motion.p
-          className="about-since"
+          className="absolute top-809 left-840 fs-20 leading-[1.06] font-medium uppercase max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:text-center"
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -215,63 +226,65 @@ export default function About() {
           Since 2023
           <br />
           Klaten
-          <small>2026</small>
+          <small className="mt-6 block font-mono fs-9">2026</small>
         </motion.p>
 
         <motion.div
-          className="about-intro"
+          className="absolute top-683 left-65 w-244 max-lg:relative max-lg:inset-x-auto max-lg:top-auto"
           variants={stagger(0.4)}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
         >
           <WordList items={tools} />
-          <motion.p className="about-intro__text" variants={rise}>
-            From Klaten, Central Java — building clean websites that are easy to
-            use.
+          <motion.p className="my-16 fs-10 leading-[1.5] text-gray uppercase" variants={rise}>
+            From Klaten, Central Java — building clean websites that are easy to use.
           </motion.p>
           <WordList items={values} />
         </motion.div>
 
         <motion.p
-          className="about-side"
+          className="absolute top-145 right-[calc(var(--pad)_-_4_*_var(--u))] flex items-center gap-16 fs-27 leading-none font-medium whitespace-nowrap uppercase [writing-mode:vertical-rl] max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:hidden"
           aria-hidden="true"
           initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
           animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
           transition={{ duration: 1.6, delay: 0.6, ease }}
         >
-          Anindya Pramesty <span>About — Web Developer</span>
+          Anindya Pramesty{' '}
+          <span className="font-mono fs-10 font-normal tracking-[0.3em]">
+            About — Web Developer
+          </span>
         </motion.p>
 
         {/* Catatan perkenalan */}
-        <article ref={noteRef} className="about-note">
-          <header className="about-note__head">
+        <article
+          ref={noteRef}
+          className="absolute top-1114 left-116 z-2 min-h-573 w-576 rotate-[0.6deg] bg-[#fbf9f5] px-48 py-44 fs-[14.8] leading-[1.7] shadow-[0_--spacing(26)_--spacing(44)_--spacing(-22)_rgba(0,0,0,0.28)] before:absolute before:inset-0 before:-z-1 before:-rotate-[1.2deg] before:bg-[#fbf9f5] before:shadow-[0_0_--spacing(24)_rgba(0,0,0,0.06)] before:content-[''] max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:min-h-0 max-lg:w-full max-lg:max-w-576 max-lg:px-[clamp(22px,6vw,48px)] max-lg:py-[clamp(24px,6vw,44px)]"
+        >
+          <header className="flex justify-between border-b border-black pb-10 font-mono fs-11 text-gray">
             <span>11 Dec 2026</span>
             <span>NOTE NO. 01</span>
           </header>
-          <h2 className="about-note__title">
+          <h2 className="mt-24 mb-16 font-serif fs-50 leading-[1.1] font-normal whitespace-nowrap max-lg:text-[length:clamp(32px,9vw,54px)] max-lg:whitespace-normal">
             Hello, I’m <em>Anindya</em>
           </h2>
-          <p className="about-note__first">
-            I am an Information Systems, Networking, and Applications student at
-            SMKN 2 Klaten, currently completing an internship at CV Futake
-            Indonesia.
+          <p className="pr-10 first-letter:float-left first-letter:pr-8 first-letter:font-serif first-letter:fs-62 first-letter:leading-[0.85]">
+            I am an Information Systems, Networking, and Applications student at SMKN 2 Klaten,
+            currently completing an internship at CV Futake Indonesia.
           </p>
-          <p>
-            I have an interest in web development and information technology.
-            Through academic projects and professional internship experience, I
-            continue to develop my technical skills, explore new technologies,
-            and gain practical knowledge.
+          <p className="mt-17 pr-4">
+            I have an interest in web development and information technology. Through academic
+            projects and professional internship experience, I continue to develop my technical
+            skills, explore new technologies, and gain practical knowledge.
           </p>
-          <p>
-            I am passionate about learning, building useful digital solutions,
-            and improving my abilities to prepare for a future career in the
-            technology industry.
+          <p className="mt-17 pr-4">
+            I am passionate about learning, building useful digital solutions, and improving my
+            abilities to prepare for a future career in the technology industry.
           </p>
-          <footer className="about-note__foot">
+          <footer className="mt-6 flex flex-wrap items-end justify-between">
             {/* Tanda tangan "ditulis" dari kiri ke kanan */}
             <motion.span
-              className="about-note__sign"
+              className="-ml-4 font-script fs-64 leading-[1.2] text-red max-md:fs-46"
               initial={{ clipPath: 'inset(-30% 100% -30% -10%)' }}
               whileInView={{ clipPath: 'inset(-30% -20% -30% -10%)' }}
               viewport={{ once: true, amount: 'some' }}
@@ -279,40 +292,57 @@ export default function About() {
             >
               Anindya
             </motion.span>
-            <span className="about-note__name">ANINDYA PRAMESTY — 2026</span>
+            <span className="pb-16 font-mono fs-10 whitespace-nowrap text-gray">
+              ANINDYA PRAMESTY — 2026
+            </span>
           </footer>
         </article>
 
         {/* Foto polaroid + sticky note */}
-        <div ref={pinsRef} className="about-pins">
+        <div
+          ref={pinsRef}
+          className="absolute top-1049 left-816 h-540 w-480 max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:[--u:min(1px,calc((100vw_-_2_*_var(--pad))_/_480))]"
+        >
           <DeskItem
-            className="desk-layer"
+            className="pointer-events-none absolute inset-0 active:z-3"
             progress={progress}
             from={from([125, 170], 25)}
             range={[0.08, 0.58]}
           >
-            <motion.figure className="about-polaroid is-draggable" {...draggable}>
-              <span className="about-polaroid__pin" aria-hidden="true">
+            <motion.figure
+              className="pointer-events-auto absolute top-25 left-3 w-244 rotate-3 cursor-grab bg-white p-10 shadow-[0_--spacing(14)_--spacing(30)_--spacing(-8)_rgba(0,0,0,0.28)] select-none active:cursor-grabbing"
+              {...draggable}
+            >
+              <span
+                className="absolute -top-24 left-71 z-1 grid size-56 place-items-center rounded-full bg-[#b7f141] font-sans fs-17"
+                aria-hidden="true"
+              >
                 &lt;|&gt;
               </span>
-              <div className="about-photo about-photo--polaroid">
-              <img src={polaroidPhoto} alt="Anindya Pramesty" draggable={false} />
-                
+              <div className="relative aspect-square overflow-hidden">
+                <img
+                  src={polaroidPhoto}
+                  alt="Anindya Pramesty"
+                  draggable={false}
+                  className="absolute top-0 left-0 size-full max-w-none object-cover object-[50%_30%]"
+                />
               </div>
-              <figcaption>Klaten, Central Java</figcaption>
+              <figcaption className="pt-13 pb-12 text-center font-serif fs-20 leading-[1.2] font-medium">
+                Klaten, Central Java
+              </figcaption>
             </motion.figure>
           </DeskItem>
 
           {stickies.map((s) => (
             <DeskItem
               key={s.color}
-              className="desk-layer"
+              className="pointer-events-none absolute inset-0 active:z-3"
               progress={progress}
               from={from(s.center, s.spin)}
               range={s.range}
             >
               <motion.p
-                className={`about-sticky about-sticky--${s.color} is-draggable`}
+                className={`pointer-events-auto absolute flex aspect-square w-142 cursor-grab flex-col items-center justify-center font-serif fs-25 leading-none font-medium shadow-[0_--spacing(12)_--spacing(20)_--spacing(-10)_rgba(0,0,0,0.3)] select-none active:cursor-grabbing ${stickyStyle[s.color]}`}
                 {...draggable}
               >
                 {s.lines.map((line) => (
@@ -325,32 +355,36 @@ export default function About() {
 
         {/* Pengalaman & pendidikan */}
         <DeskItem
-          className="about-cv"
+          className="absolute top-1583 left-887 w-375 rotate-[0.8deg] bg-white pt-20 pr-20 pb-25 pl-26 shadow-[0_--spacing(18)_--spacing(34)_--spacing(-14)_rgba(0,0,0,0.3)] max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:w-full max-lg:max-w-420"
           progress={progress}
           from={stacked ? { x: 0, y: 80, r: 5 } : { x: -670, y: -310, r: -18 }}
           range={[0.58, 1]}
         >
           <section>
-            <h3 className="about-cv__label">Experience</h3>
-            <div className="about-cv__row">
-              <p className="about-cv__date">2026 – Present</p>
+            <h3 className="font-mono fs-10 font-normal tracking-[0.08em] text-gray uppercase">
+              Experience
+            </h3>
+            <div className="mt-18 grid grid-cols-[--spacing(72)_1fr] gap-14">
+              <p className="pt-5 font-mono fs-11 leading-[1.25]">2026 – Present</p>
               <div>
-                <p className="about-cv__name">
-                  CV Futake Indonesia <em>Intern</em>
+                <p className="font-serif fs-19.5 leading-[1.2] font-medium">
+                  CV Futake Indonesia <em className="fs-14 font-normal text-gray">Intern</em>
                 </p>
                 {/* TODO: ganti dengan tugas/peranmu selama magang */}
-                <p className="about-cv__role">[Role &amp; responsibilities]</p>
+                <p className="mt-5 fs-11 text-muted">[Role &amp; responsibilities]</p>
               </div>
             </div>
           </section>
-          <section>
-            <h3 className="about-cv__label">Education</h3>
-            <div className="about-cv__row">
+          <section className="mt-12 border-t border-hairline pt-14">
+            <h3 className="font-mono fs-10 font-normal tracking-[0.08em] text-gray uppercase">
+              Education
+            </h3>
+            <div className="mt-18 grid grid-cols-[--spacing(72)_1fr] gap-14">
               {/* TODO: ganti [Year] dengan tahun masuk sekolah */}
-              <p className="about-cv__date">[Year] – Present</p>
+              <p className="pt-5 font-mono fs-11 leading-[1.25]">[Year] – Present</p>
               <div>
-                <p className="about-cv__name">SMKN 2 Klaten</p>
-                <p className="about-cv__major">
+                <p className="font-serif fs-19.5 leading-[1.2] font-medium">SMKN 2 Klaten</p>
+                <p className="mt-3 font-serif fs-15 leading-[1.35] text-[#555555] italic">
                   Information Systems, Networking &amp; Applications
                 </p>
               </div>
@@ -360,16 +394,20 @@ export default function About() {
       </section>
 
       {/* ===== TIMELINE ===== */}
-      <DrawSection className="about-timeline">
-        <div className="about-timeline__head mono">
+      <DrawSection className="mt-40 pt-28 pb-118 max-md:mt-0 max-md:pb-72">
+        <div className="flex justify-between mono text-gray">
           <span>Timeline</span>
           <span>2023 → 2026</span>
         </div>
-        <ol className="about-timeline__list">
+        <ol className="mt-48 grid grid-cols-4 gap-x-56 max-lg:gap-x-40 max-md:grid-cols-2 max-md:gap-x-0 max-md:gap-y-40">
           {timeline.map((t, i) => (
-            <li key={t.year} className={t.current ? 'is-current' : undefined}>
-              <YearCounter year={t.year} delay={i * 0.15} />
+            <li
+              key={t.year}
+              className="not-first:-ml-29 not-first:border-l not-first:border-hairline not-first:pl-28 max-lg:not-first:-ml-20 max-lg:not-first:pl-19 max-md:pr-16 max-md:not-first:ml-0 max-md:not-first:pl-16 max-md:odd:border-l-0 max-md:odd:pl-0"
+            >
+              <YearCounter year={t.year} delay={i * 0.15} current={t.current} />
               <motion.p
+                className="mt-20 fs-15/11 leading-[1.55] max-lg:fs-14"
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -383,17 +421,22 @@ export default function About() {
       </DrawSection>
 
       {/* ===== HOW I BUILD ===== */}
-      <DrawSection className="about-build">
+      <DrawSection className="pt-66 pb-110 max-md:pt-48 max-md:pb-72">
         <p className="mono">Web development</p>
-        <div className="about-build__head">
-          <RevealLines as="h2">
+        <div className="flex items-end justify-between gap-24">
+          <RevealLines
+            as="h2"
+            className="font-serif fs-[99.4] leading-[1.25] font-normal max-lg:fs-64 max-md:text-[length:clamp(40px,12.5vw,56px)] max-md:whitespace-nowrap"
+          >
             <>
-              How I <em>build</em>
+              How I <em className="text-red">build</em>
             </>
           </RevealLines>
-          <span className="mono">({String(steps.length).padStart(2, '0')} steps)</span>
+          <span className="pb-22 mono whitespace-nowrap max-md:pb-12">
+            ({String(steps.length).padStart(2, '0')} steps)
+          </span>
         </div>
-        <ol className="about-build__list">
+        <ol className="mx-auto mt-48 mb-0 flex w-[94.4%] flex-col gap-49 max-md:mt-28 max-md:w-full max-md:gap-28">
           {steps.map((s, i) => (
             <StepCard
               key={s.title.join(' ')}
@@ -406,18 +449,33 @@ export default function About() {
       </DrawSection>
 
       {/* ===== CTA ===== */}
-      <DrawSection className="about-cta">
-        <p>Have a project idea, collaboration opportunity, or just want to say hello?</p>
-        <Link to="/contact" aria-label="Say hello">
+      <DrawSection className="pt-112 pb-76 max-md:pt-64 max-md:pb-48">
+        <p className="fs-13/11 text-gray">
+          Have a project idea, collaboration opportunity, or just want to say hello?
+        </p>
+        <Link
+          to="/contact"
+          aria-label="Say hello"
+          className="group mt-8 inline-flex items-center font-serif fs-108 leading-[1.3] whitespace-pre max-lg:text-[length:clamp(64px,14vw,108px)]"
+        >
           <motion.span variants={rise}>Say </motion.span>
-          <motion.em variants={stagger(0.15, 0.05)}>
+          <motion.em className="text-red" variants={stagger(0.15, 0.05)}>
             {'hello.'.split('').map((char, i) => (
-              <motion.span key={i} className="hello-char" style={{ '--i': i }} variants={rise}>
+              <motion.span
+                key={i}
+                className="inline-block group-hover:animate-hello-wave motion-reduce:group-hover:animate-none"
+                style={{ '--i': i }}
+                variants={rise}
+              >
                 {char}
               </motion.span>
             ))}
           </motion.em>
-          <motion.span className="about-cta__arrow" variants={arrow} aria-hidden="true" />
+          <motion.span
+            className="relative ml-54 h-px w-108 origin-left bg-black transition-[width] duration-600 ease-smooth group-hover:w-[190px] after:absolute after:-top-7 after:right-0 after:size-14 after:rotate-45 after:border-t after:border-r after:border-black after:content-[''] max-md:hidden"
+            variants={arrow}
+            aria-hidden="true"
+          />
         </Link>
       </DrawSection>
     </>

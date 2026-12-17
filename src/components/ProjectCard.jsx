@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { ease } from './animation/ease'
-import './ProjectCard.css'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -40,23 +39,29 @@ export default function ProjectCard({ project, total }) {
 
   return (
     <motion.article
-      className="pcard"
+      className="group/card mx-auto w-1160 max-lg:w-full"
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.3 }}
     >
-      <motion.p className="mono pcard__count" variants={itemUp}>
+      <motion.p className="mb-15 text-right mono text-gray" variants={itemUp}>
         {p.number} / {pad(total)}
       </motion.p>
 
-      <div className="pcard__inner">
+      <div className="grid aspect-942/666 grid-cols-2 overflow-clip shadow-[0_--spacing(30)_--spacing(60)_--spacing(-30)_rgba(0,0,0,0.25)] group-first/card:aspect-942/633 group-first/card:grid-cols-[441fr_501fr] max-lg:aspect-auto max-lg:grid-cols-1 max-lg:group-first/card:aspect-auto max-lg:group-first/card:grid-cols-1">
         {/* Kiri: gambar besar */}
-        <motion.div className="pcard__media" variants={mediaWipe}>
-          <motion.div className="pcard__zoom" variants={mediaZoom}>
-            <img src={p.image} alt={p.title} />
+        <motion.div className="relative overflow-hidden max-lg:aspect-4/3" variants={mediaWipe}>
+          <motion.div className="absolute inset-0" variants={mediaZoom}>
+            <img
+              src={p.image}
+              alt={p.title}
+              className="size-full object-cover transition-transform duration-800 ease-smooth group-hover/card:scale-104"
+            />
           </motion.div>
-          <span className="pcard__num">{p.number}</span>
-          <span className="mono pcard__media-tag">
+          <span className="absolute bottom-16 left-28 font-serif fs-95 leading-none text-white max-lg:fs-72">
+            {p.number}
+          </span>
+          <span className="absolute right-28 bottom-28 text-right mono text-white">
             {p.tag}
             <br />
             {p.year}
@@ -64,9 +69,12 @@ export default function ProjectCard({ project, total }) {
         </motion.div>
 
         {/* Kanan: info */}
-        <motion.div className="pcard__body" variants={panelIn}>
-          <motion.div className="pcard__body-inner" variants={card}>
-            <motion.div className="pcard__head mono" variants={itemUp}>
+        <motion.div className="bg-cream px-36 py-35 max-lg:p-24" variants={panelIn}>
+          <motion.div className="flex h-full flex-col" variants={card}>
+            <motion.div
+              className="mb-16 flex justify-between border-b border-line pb-8 mono text-gray"
+              variants={itemUp}
+            >
               <span>
                 {p.number} — {pad(total)}
               </span>
@@ -74,53 +82,75 @@ export default function ProjectCard({ project, total }) {
             </motion.div>
 
             <motion.div variants={itemUp}>
-              {p.eyebrow && <p className="pcard__eyebrow">{p.eyebrow}</p>}
-              <h3 className="pcard__title">{p.title}</h3>
+              {p.eyebrow && <p className="mt-11 font-serif fs-24 italic">{p.eyebrow}</p>}
+              <h3 className="font-serif fs-[44.6] leading-[1.05] font-normal group-first/card:fs-[52.8] max-lg:text-[length:clamp(30px,6vw,44px)] max-lg:group-first/card:text-[length:clamp(30px,6vw,44px)]">
+                {p.title}
+              </h3>
             </motion.div>
 
-            <motion.p className="pcard__desc" variants={itemUp}>
+            <motion.p
+              className="mt-19 border-b border-line pr-24 pb-27 fs-14/11 leading-[1.535] text-body first-letter:float-left first-letter:pr-8 first-letter:font-serif first-letter:fs-50 first-letter:leading-[0.85] first-letter:text-black"
+              variants={itemUp}
+            >
               {p.description}
             </motion.p>
 
-            <motion.dl className="pcard__meta" variants={itemUp}>
+            <motion.dl className="mt-12 grid grid-cols-3 gap-12 fs-12/10" variants={itemUp}>
               <div>
-                <dt className="mono">Category</dt>
+                <dt className="mb-4 mono fs-9/8 text-gray">Category</dt>
                 <dd>{p.category}</dd>
               </div>
               <div>
-                <dt className="mono">Stack</dt>
+                <dt className="mb-4 mono fs-9/8 text-gray">Stack</dt>
                 <dd>{p.stack}</dd>
               </div>
               <div>
-                <dt className="mono">Year</dt>
+                <dt className="mb-4 mono fs-9/8 text-gray">Year</dt>
                 <dd>{p.year}</dd>
               </div>
             </motion.dl>
 
-            <motion.div className="pcard__thumbs" variants={itemUp}>
+            <motion.div className="mt-22 grid grid-cols-2 gap-12" variants={itemUp}>
               <figure>
-                <img src={p.image} alt="" style={{ objectPosition: p.thumbPosition }} />
-                <figcaption className="mono">
+                <img
+                  src={p.image}
+                  alt=""
+                  className="aspect-4/5 w-full object-cover"
+                  style={{ objectPosition: p.thumbPosition }}
+                />
+                <figcaption className="mt-5 flex justify-between mono fs-9/8">
                   <span>(A)</span>
                   <span>Desktop</span>
                 </figcaption>
               </figure>
               <figure>
                 {p.mobileImage ? (
-                  <img src={p.mobileImage} alt="" className="pcard__mobile" />
+                  <img
+                    src={p.mobileImage}
+                    alt=""
+                    className="aspect-4/5 w-full object-cover object-top"
+                  />
                 ) : (
-                  <div className="pcard__placeholder">Mobile screenshot</div>
+                  <div className="grid aspect-4/5 w-full place-items-center bg-placeholder object-cover fs-11 text-gray">
+                    Mobile screenshot
+                  </div>
                 )}
-                <figcaption className="mono">
+                <figcaption className="mt-5 flex justify-between mono fs-9/8">
                   <span>(B)</span>
                   <span>Mobile</span>
                 </figcaption>
               </figure>
             </motion.div>
 
-            <motion.div className="pcard__foot" variants={itemUp}>
-              <p className="pcard__tagline">{p.tagline}</p>
-              <Link to={`/work/${p.slug}`} className="mono link-underline">
+            <motion.div
+              className="mt-22 flex items-center justify-between gap-16 max-md:flex-col max-md:items-start"
+              variants={itemUp}
+            >
+              <p className="font-serif fs-17 italic">{p.tagline}</p>
+              <Link
+                to={`/work/${p.slug}`}
+                className="inline-block border-b border-current pb-[4px] mono"
+              >
                 View case study ↗
               </Link>
             </motion.div>

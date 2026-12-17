@@ -5,7 +5,7 @@ import { ease } from '../animation/ease'
 export default function DrawLine({ delay = 0 }) {
   return (
     <motion.div
-      className="work-line"
+      className="h-px origin-left bg-black"
       aria-hidden="true"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}

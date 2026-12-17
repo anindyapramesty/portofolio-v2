@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
-import './CoverSheet.css'
 
 // Lembaran putih berisi semua section setelah hero.
 // Lembaran ini naik menutupi hero yang sedang menempel (efek tirai).
@@ -22,7 +21,7 @@ export default function CoverSheet({ children }) {
   return (
     <motion.div
       ref={ref}
-      className="cover-sheet"
+      className="relative z-2 mt-[-100vh] bg-white"
       style={{ borderTopLeftRadius: radius, borderTopRightRadius: radius, boxShadow }}
     >
       {children}

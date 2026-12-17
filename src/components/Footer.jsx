@@ -1,13 +1,8 @@
 import { Link } from 'react-router-dom'
 import Marquee from './Marquee'
 import RevealLines from './animation/RevealLines'
-import './Footer.css'
 
-const strip = [
-  { text: 'Open to learn' },
-  { text: 'Say hello' },
-  { text: 'Klaten, Central Java' },
-]
+const strip = [{ text: 'Open to learn' }, { text: 'Say hello' }, { text: 'Klaten, Central Java' }]
 
 // Pakai Lenis kalau aktif, supaya scroll ke atasnya halus
 const scrollToTop = () => {
@@ -17,30 +12,34 @@ const scrollToTop = () => {
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className="overflow-hidden bg-black text-white">
       <Marquee items={strip} dark />
 
-      <div className="footer__grid container">
-        <p className="footer__tagline">
+      <div className="grid grid-cols-[2.65fr_1.5fr_1fr_1fr] gap-32 px-(--pad) pt-54 pb-60 fs-14/11 max-md:grid-cols-[1fr_1fr]">
+        <p className="font-serif fs-28 leading-[1.2] max-md:col-span-full">
           Building clean websites
           <br />
-          <em>that are easy to use.</em>
+          <em className="text-[#d98b82]">that are easy to use.</em>
         </p>
 
-        <div>
-          <p className="mono footer__label">Contact</p>
+        <div className="flex flex-col gap-9">
+          <p className="mb-6 mono text-muted">Contact</p>
           <a href="mailto:anindyapramesty3@gmail.com">anindyapramesty3@gmail.com</a>
-          <p className="footer__muted">Klaten, Central Java</p>
+          <p className="text-muted">Klaten, Central Java</p>
         </div>
 
-        <div>
-          <p className="mono footer__label">Elsewhere</p>
-          <a href="https://github.com/anindyapramesty" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href="https://www.instagram.com/anindytrys/" target="_blank" rel="noreferrer">Instagram ↗</a>
+        <div className="flex flex-col gap-9">
+          <p className="mb-6 mono text-muted">Elsewhere</p>
+          <a href="https://github.com/anindyapramesty" target="_blank" rel="noreferrer">
+            GitHub ↗
+          </a>
+          <a href="https://www.instagram.com/anindytrys/" target="_blank" rel="noreferrer">
+            Instagram ↗
+          </a>
         </div>
 
-        <div>
-          <p className="mono footer__label">Pages</p>
+        <div className="flex flex-col gap-9">
+          <p className="mb-6 mono text-muted">Pages</p>
           <Link to="/">Home</Link>
           <Link to="/work">Work</Link>
           <Link to="/about">About</Link>
@@ -49,14 +48,25 @@ export default function Footer() {
       </div>
 
       {/* Nama besar: tiap huruf naik bergantian saat terlihat */}
-      <RevealLines as="h2" className="footer__name container" inline stagger={0.04} amount={0.6}>
+      <RevealLines
+        as="h2"
+        className="px-(--pad) font-serif fs-[152.6] leading-none font-normal tracking-[-0.01em] whitespace-nowrap max-lg:text-[10.6vw]"
+        inline
+        stagger={0.04}
+        amount={0.6}
+      >
         {'Anindya Pramesty'.split('').map((char) => (char === ' ' ? '\u00A0' : char))}
       </RevealLines>
 
-      <div className="footer__bottom container mono">
+      <div className="mt-25 flex justify-between gap-16 border-t border-night px-(--pad) pt-18 pb-26 mono text-muted max-md:flex-col">
         <span>© {new Date().getFullYear()} Anindya Pramesty — Web Developer</span>
         <span>Portfolio — Anindya</span>
-        <button onClick={scrollToTop}>Back to top ↑</button>
+        <button
+          className="font-mono fs-10/9 tracking-[0.08em] text-white uppercase"
+          onClick={scrollToTop}
+        >
+          Back to top ↑
+        </button>
       </div>
     </footer>
   )

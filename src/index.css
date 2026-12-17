@@ -1,24 +1,64 @@
+@import 'tailwindcss';
+
+/* =====================================================
+   TEMA: warna, font, dan ukuran layar
+   ===================================================== */
+@theme {
+  /* Hanya warna di desain yang dipakai: bg-cream, text-red, border-line, ... */
+  --color-*: initial;
+  --color-black: #111111;
+  --color-white: #ffffff;
+  --color-cream: #f8f6f1;
+  --color-paper: #faf9f5;
+  --color-sand: #f4f2ee;
+  --color-placeholder: #e7e4dd;
+  --color-red: #ca281d;
+  --color-body: #444444;
+  --color-gray: #6b6b6b;
+  --color-muted: #8a8a8a;
+  --color-line: #d4d4d4;
+  --color-rule: #e2e2e2;
+  --color-hairline: #eeeeee;
+  --color-night: #2a2a2a;
+
+  --font-serif: 'Bodoni Moda', 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-script: 'Mrs Saint Delafield', 'Pinyon Script', cursive;
+
+  /* max-lg: = tablet & HP (sampai 900px), max-md: = sampai 768px, max-sm: = sampai 600px */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 601px;
+  --breakpoint-md: 769px;
+  --breakpoint-lg: 901px;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: ease;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-fast: marquee 22s linear infinite;
+  --animate-key-hint: key-hint 5s 4s infinite;
+  --animate-ping-red: ping-red 2s ease-out infinite;
+  --animate-blink: blink 0.5s steps(1) infinite;
+  --animate-hello-wave: hello-wave 0.6s calc(var(--i) * 0.05s) ease-in-out;
+  --animate-title-intro:
+    title-rise 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both, title-hide 0.2s linear 3.6s forwards;
+}
+
+/* Angka di Tailwind = px di desain 1440px. Contoh: p-32 = 32px di desain,
+   lalu ikut membesar dan mengecil sesuai lebar layar. */
+@theme inline {
+  --spacing: var(--u);
+}
+
 :root {
-  --black: #111111;
-  --white: #ffffff;
-  --cream: #f8f6f1;
-  --red: #ca281d;
-  --gray: #6b6b6b;
-  --line: #d4d4d4;
-
-  --serif: 'Bodoni Moda', 'Times New Roman', serif;
-  --sans: 'Inter', system-ui, sans-serif;
-  --mono: 'Space Mono', monospace;
-  --script: 'Pinyon Script', cursive;
-
-  /* --u = 1px di desain (lebar desain 1440px). Semua ukuran dikali --u,
-     jadi perbandingan teks dan layout sama dengan desain di semua layar. */
+  /* --u = 1px di desain (lebar desain 1440px) */
   --u: calc(100vw / 1440);
   --pad: calc(32 * var(--u));
   --nav-h: calc(70 * var(--u)); /* tinggi navbar, dipakai juga oleh hero */
 }
 
-/* Tablet & HP: ukuran tetap, layout diatur di masing-masing file */
+/* Tablet & HP: ukuran tetap, jadi p-32 = 32px */
 @media (max-width: 900px) {
   :root {
     --u: 1px;
@@ -26,75 +66,190 @@
   }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* =====================================================
+   GAYA DASAR
+   ===================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    line-height: normal;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-black);
+    background: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img {
+    /* Kotak abu-abu selama gambar belum ada */
+    background: var(--color-placeholder);
+    /* Sembunyikan teks alt saat gambar gagal dimuat */
+    color: transparent;
+  }
+
+  sup {
+    position: static;
+    line-height: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+/* =====================================================
+   UTILITAS BUATAN SENDIRI
+   ===================================================== */
+/* Ukuran huruf. fs-24 = 24px di desain, fs-14/11 = 14px di desain tapi minimal 11px */
+@utility fs-* {
+  font-size: calc(--value(number, [number]) * var(--u));
+  font-size: max(--modifier(number) * 1px, calc(--value(number, [number]) * var(--u)));
 }
 
-body {
-  font-family: var(--sans);
-  color: var(--black);
-  background: var(--white);
-  -webkit-font-smoothing: antialiased;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-  /* Kotak abu-abu selama gambar belum ada */
-  background: #e7e4dd;
-  /* Sembunyikan teks alt saat gambar gagal dimuat */
-  color: transparent;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-ul,
-ol {
-  list-style: none;
-}
-
-button {
-  font: inherit;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: inherit;
-}
-
-/* ===== Utilitas ===== */
-.container {
-  padding-inline: var(--pad);
-}
-
-.mono {
-  font-family: var(--mono);
+/* Teks label kecil: "(01) ABOUT" */
+@utility mono {
+  font-family: var(--font-mono);
   font-size: max(9px, calc(10 * var(--u)));
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.6;
 }
 
-.text-red {
-  color: var(--red);
+/* Judul About: garis luar huruf digambar, lalu terisi (lihat PencilTitle.jsx) */
+@utility pencil-char {
+  --step: 0.14s; /* jeda antarhuruf. Lebih besar = menggambar lebih lambat */
+  --length: 4em; /* panjang garis luar huruf */
+  fill-opacity: 0;
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--length);
+  stroke-dashoffset: var(--length);
 }
 
-.text-right {
-  text-align: right;
+@utility pencil-draw {
+  animation:
+    pencil-draw calc(var(--step) * 1.5) calc(0.3s + var(--i) * var(--step)) linear forwards,
+    pencil-fill var(--step) calc(0.3s + (var(--i) + 0.9) * var(--step)) linear forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    fill-opacity: 1 !important;
+    stroke-width: 0.6px !important;
+    stroke-dashoffset: 0 !important;
+  }
 }
 
-.link-underline {
-  display: inline-block;
-  padding-bottom: 4px;
-  border-bottom: 1px solid currentColor;
+/* Judul Work: foto kedua project di dalam huruf, IoT di "Wo", desa wisata di "rk" */
+@utility photo-text {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: url('/image/IoT_Dashboard.webp'), url('/image/desa-wisata.webp');
+  background-position: left center, right center;
+  background-size: 60% 100%, 60% 100%;
+  background-repeat: no-repeat;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Judul Work: tinta hitam dengan permukaan bergelombang, naik dari bawah huruf */
+@utility ink-wave {
+  display: block;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 400' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q50 -8 100 12 T200 12 V400 H0Z'/%3E%3C/svg%3E")
+    0% -66% / 50% 260% repeat-x;
+  animation: ink-rise 2s cubic-bezier(0.45, 0, 0.3, 1) 1.5s both;
+
+  @media (prefers-reduced-motion: reduce) {
+    mask: none;
+    animation: none;
+  }
+}
+
+/* =====================================================
+   GERAKAN (KEYFRAMES)
+   ===================================================== */
+/* Isi marquee diulang 3x, jadi geser 1/3 agar sambungannya mulus */
+@keyframes marquee {
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+
+@keyframes pencil-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pencil-fill {
+  to {
+    fill-opacity: 1;
+    stroke-width: 0.6px;
+  }
+}
+
+/* Tombol Ctrl + S sesekali tertekan sendiri, tanda bahwa tombolnya bisa dipakai */
+@keyframes key-hint {
+  0%,
+  6%,
+  100% {
+    transform: none;
+  }
+  3% {
+    transform: translate(calc(2 * var(--u)), calc(3 * var(--u)));
+    box-shadow: calc(1 * var(--u)) calc(1 * var(--u)) 0 var(--color-black);
+  }
+}
+
+/* Huruf "hello." melambai saat di-hover */
+@keyframes hello-wave {
+  40% {
+    translate: 0 -14%;
+  }
+}
+
+/* Titik merah berdenyut seperti sinyal */
+@keyframes ping-red {
+  from {
+    box-shadow: 0 0 0 0 rgb(202 40 29 / 0.5);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 calc(9 * var(--u)) rgb(202 40 29 / 0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes title-rise {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(55%);
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+    transform: none;
+  }
+}
+
+@keyframes title-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes ink-rise {
+  from {
+    mask-position: 0% -66%;
+  }
+  to {
+    mask-position: 250% 14%;
+  }
 }

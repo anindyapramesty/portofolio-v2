@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router-dom'
 import { details } from '../data/details'
 import { projects } from '../data/projects'
 import CaseStudy from './CaseStudy'
-import './Placeholder.css'
 
 export default function ProjectDetail() {
   const { slug } = useParams()
@@ -11,9 +10,11 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <section className="page container">
-        <h1 className="page__title">Project tidak ditemukan.</h1>
-        <Link to="/work" className="mono link-underline">
+      <section className="px-(--pad) pt-[80px] pb-[120px]">
+        <h1 className="mt-[24px] mb-[40px] font-serif text-[length:clamp(48px,7vw,96px)] leading-[1.05] font-normal">
+          Project tidak ditemukan.
+        </h1>
+        <Link to="/work" className="inline-block border-b border-current pb-[4px] mono">
           ← Kembali ke Work
         </Link>
       </section>
@@ -29,44 +30,57 @@ export default function ProjectDetail() {
 
   // Tampilan sementara untuk project yang desain detailnya belum dibuat
   return (
-    <article className="page container">
-      <Link to="/work" className="mono link-underline">
+    <article className="px-(--pad) pt-[80px] pb-[120px]">
+      <Link to="/work" className="inline-block border-b border-current pb-[4px] mono">
         ← All work
       </Link>
 
-      <div className="page__row mono" style={{ marginTop: 40 }}>
+      <div className="mt-[40px] flex justify-between mono text-gray">
         <span>
           {project.number} / {String(projects.length).padStart(2, '0')}
         </span>
         <span>{project.tag}</span>
       </div>
 
-      {project.eyebrow && <p className="detail__eyebrow">{project.eyebrow}</p>}
-      <h1 className="page__title">{project.title}</h1>
+      {project.eyebrow && (
+        <p className="mt-[32px] mb-[-16px] font-serif text-[22px] italic">{project.eyebrow}</p>
+      )}
+      <h1 className="mt-[24px] mb-[40px] font-serif text-[length:clamp(48px,7vw,96px)] leading-[1.05] font-normal">
+        {project.title}
+      </h1>
 
-      <img src={project.image} alt={project.title} className="detail__cover" />
+      <img
+        src={project.image}
+        alt={project.title}
+        className="mb-[40px] aspect-16/9 w-full object-cover"
+      />
 
-      <dl className="detail__meta">
+      <dl className="mb-[40px] grid grid-cols-3 gap-[24px] border-y border-line py-[24px] text-[14px] max-md:grid-cols-1">
         <div>
-          <dt className="mono">Category</dt>
+          <dt className="mb-[6px] mono text-gray">Category</dt>
           <dd>{project.category}</dd>
         </div>
         <div>
-          <dt className="mono">Stack</dt>
+          <dt className="mb-[6px] mono text-gray">Stack</dt>
           <dd>{project.stack}</dd>
         </div>
         <div>
-          <dt className="mono">Year</dt>
+          <dt className="mb-[6px] mono text-gray">Year</dt>
           <dd>{project.year}</dd>
         </div>
       </dl>
 
-      <p className="page__lead">{project.description}</p>
-      <p className="detail__tagline">{project.tagline}</p>
+      <p className="mb-[32px] max-w-[820px] font-serif text-[length:clamp(22px,2.6vw,34px)] leading-[1.2]">
+        {project.description}
+      </p>
+      <p className="font-serif text-[20px] text-red italic">{project.tagline}</p>
 
-      <Link to={`/work/${next.slug}`} className="detail__next">
+      <Link
+        to={`/work/${next.slug}`}
+        className="mt-[80px] flex flex-col gap-[8px] border-t border-line pt-[32px]"
+      >
         <span className="mono">Next project</span>
-        <span className="detail__next-title">{next.title} →</span>
+        <span className="font-serif text-[length:clamp(28px,4vw,48px)]">{next.title} →</span>
       </Link>
     </article>
   )
