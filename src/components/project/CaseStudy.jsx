@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import SensorNumber from './SensorNumber'
 import CaseContents from './CaseContents'
 import ScanPhoto from './ScanPhoto'
+import ReadText from './ReadText'
 
 const contents = [
   { id: 'overview', label: 'Overview' },
@@ -139,9 +140,10 @@ export default function CaseStudy({ project, detail, next, total }) {
         <div>
           <section id="overview" className="scroll-mt-94">
             <h2 className="mono fs-10.5/9 font-normal text-gray">(A) Overview</h2>
-            <p className="mt-15 font-serif fs-[30.9] leading-40.75 tracking-[-0.011em] first-letter:float-left first-letter:w-79 first-letter:pr-16 first-letter:pb-28 first-letter:fs-95 first-letter:leading-94 max-lg:fs-25 max-lg:leading-32 max-lg:first-letter:w-66 max-lg:first-letter:pr-10 max-lg:first-letter:pb-20 max-lg:first-letter:fs-76 max-lg:first-letter:leading-75">
-              {detail.overview}
-            </p>
+            <ReadText
+              text={detail.overview}
+              className="mt-15 font-serif fs-[30.9] leading-40.75 tracking-[-0.011em] first-letter:float-left first-letter:w-79 first-letter:pr-16 first-letter:pb-28 first-letter:fs-95 first-letter:leading-94 max-lg:fs-25 max-lg:leading-32 max-lg:first-letter:w-66 max-lg:first-letter:pr-10 max-lg:first-letter:pb-20 max-lg:first-letter:fs-76 max-lg:first-letter:leading-75"
+            />
             <p className="mt-18 fs-16/11 leading-26.5 text-body max-lg:leading-25">
               {detail.overviewText}
             </p>
@@ -229,9 +231,11 @@ export default function CaseStudy({ project, detail, next, total }) {
         className="scroll-mt-94 mt-119 grid grid-cols-[--spacing(387)_--spacing(909)] justify-between border-t border-black pt-28 pb-108 max-lg:mt-64 max-lg:grid-cols-1 max-lg:gap-20 max-lg:pt-24 max-lg:pb-64"
       >
         <h2 className="mono fs-10.5/9 font-normal text-gray">(F) Result</h2>
-        <p className="max-w-904 font-serif fs-[36.8] leading-47 tracking-[-0.011em] max-lg:fs-30 max-lg:leading-38 max-sm:fs-26 max-sm:leading-33">
-          {rich(detail.result, 'text-red')}
-        </p>
+        <ReadText
+          text={detail.result}
+          className="max-w-904 font-serif fs-[36.8] leading-47 tracking-[-0.011em] max-lg:fs-30 max-lg:leading-38 max-sm:fs-26 max-sm:leading-33"
+          italicClass="text-red"
+/>
       </section>
 
       {/* ===== PROJECT BERIKUTNYA ===== */}
