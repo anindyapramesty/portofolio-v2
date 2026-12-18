@@ -59,7 +59,7 @@ export default function Navbar() {
 
       <div className="flex items-center gap-24 justify-self-end">
         <a
-          href="/resume.pdf"
+          href="/cv-anindya.pdf"
           target="_blank"
           rel="noreferrer"
           className="mono font-sans fs-11/9 font-semibold tracking-[0.05em]"
