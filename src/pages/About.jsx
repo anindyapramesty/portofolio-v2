@@ -35,7 +35,7 @@ const values = [
 const stickies = [
   { color: 'yellow', lines: ['HTML', '& CSS'], center: [291, 176], range: [0.2, 0.68], spin: -40 },
   { color: 'pink', lines: ['JavaScript'], center: [406, 306], range: [0.3, 0.76], spin: 50 },
-  { color: 'blue', lines: ['Networking'], center: [149, 425], range: [0.4, 0.84], spin: -35 },
+  { color: 'blue', lines: ['React'], center: [149, 425], range: [0.4, 0.84], spin: -35 },
   { color: 'green', lines: ['PHP &', 'MySQL'], center: [340, 452], range: [0.5, 0.92], spin: 45 },
 ]
 
@@ -181,7 +181,7 @@ export default function About() {
   return (
     <>
       {/* ===== KOLASE: judul, foto, catatan, sticky note ===== */}
-      <section className="relative h-1969 overflow-clip [--u:calc(100vw_/_1440)] max-lg:flex max-lg:h-auto max-lg:flex-col max-lg:items-center max-lg:gap-56 max-lg:px-(--pad) max-lg:pt-18 max-lg:pb-72 max-lg:[--u:1px]">
+      <section className="relative h-1969 overflow-clip [--u:calc(100vw/1440)] max-lg:flex max-lg:h-auto max-lg:flex-col max-lg:items-center max-lg:gap-56 max-lg:px-(--pad) max-lg:pt-18 max-lg:pb-72 max-lg:[--u:1px]">
         <motion.div
           className="absolute inset-x-[22%] inset-y-0 origin-top border-r border-[#f0efe9] bg-[linear-gradient(90deg,#f0efe9_1px,transparent_1px)] bg-size-[25%_100%] max-lg:absolute max-lg:inset-x-[22%] max-lg:inset-y-0"
           aria-hidden="true"
@@ -205,11 +205,11 @@ export default function About() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 1.2 }}
         >
-          <span className="grid h-46 w-72 translate-y-8 -rotate-8 animate-key-hint place-items-center rounded-[--spacing(7)] border border-black bg-white [box-shadow:--spacing(3)_--spacing(4)_0_var(--color-black)] transition-[box-shadow,translate] duration-120 group-hover/keys:animate-none group-data-pressed/keys:[transform:translate(--spacing(3),--spacing(4))] group-data-pressed/keys:animate-none group-data-pressed/keys:[box-shadow:0_0_0_var(--color-black)] motion-reduce:animate-none">
+          <span className="grid h-46 w-72 translate-y-8 -rotate-8 animate-key-hint place-items-center rounded-[--spacing(7)] border border-black bg-white [box-shadow:--spacing(3)_--spacing(4)_0_var(--color-black)] transition-[box-shadow,translate] duration-120 group-hover/keys:animate-none group-data-pressed/keys:transform-[translate(--spacing(3),--spacing(4))] group-data-pressed/keys:animate-none group-data-pressed/keys:[box-shadow:0_0_0_var(--color-black)] motion-reduce:animate-none">
             CTRL
           </span>
           <span>+</span>
-          <span className="grid size-46 -translate-y-4 rotate-2 animate-key-hint place-items-center rounded-[--spacing(7)] border border-black bg-white [box-shadow:--spacing(3)_--spacing(4)_0_var(--color-black)] transition-[box-shadow,translate] duration-120 [animation-delay:4.12s] group-hover/keys:animate-none group-data-pressed/keys:[transform:translate(--spacing(3),--spacing(4))] group-data-pressed/keys:animate-none group-data-pressed/keys:[box-shadow:0_0_0_var(--color-black)] motion-reduce:animate-none">
+          <span className="grid size-46 -translate-y-4 rotate-2 animate-key-hint place-items-center rounded-[--spacing(7)] border border-black bg-white [box-shadow:--spacing(3)_--spacing(4)_0_var(--color-black)] transition-[box-shadow,translate] duration-120 [animation-delay:4.12s] group-hover/keys:animate-none group-data-pressed/keys:transform-[translate(--spacing(3),--spacing(4))] group-data-pressed/keys:animate-none group-data-pressed/keys:[box-shadow:0_0_0_var(--color-black)] motion-reduce:animate-none">
             S
           </span>
         </motion.button>
@@ -237,14 +237,14 @@ export default function About() {
           viewport={{ once: true, amount: 0.2 }}
         >
           <WordList items={tools} />
-          <motion.p className="my-16 fs-10 leading-[1.5] text-gray uppercase" variants={rise}>
+          <motion.p className="my-16 fs-10 leading-normal text-gray uppercase" variants={rise}>
             From Klaten, Central Java — building clean websites that are easy to use.
           </motion.p>
           <WordList items={values} />
         </motion.div>
 
         <motion.p
-          className="absolute top-145 right-[calc(var(--pad)_-_4_*_var(--u))] flex items-center gap-16 fs-27 leading-none font-medium whitespace-nowrap uppercase [writing-mode:vertical-rl] max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:hidden"
+          className="absolute top-145 right-[calc(var(--pad)-4*var(--u))] flex items-center gap-16 fs-27 leading-none font-medium whitespace-nowrap uppercase [writing-mode:vertical-rl] max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:hidden"
           aria-hidden="true"
           initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
           animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
@@ -259,13 +259,13 @@ export default function About() {
         {/* Catatan perkenalan */}
         <article
           ref={noteRef}
-          className="absolute top-1114 left-116 z-2 min-h-573 w-576 rotate-[0.6deg] bg-[#fbf9f5] px-48 py-44 fs-[14.8] leading-[1.7] shadow-[0_--spacing(26)_--spacing(44)_--spacing(-22)_rgba(0,0,0,0.28)] before:absolute before:inset-0 before:-z-1 before:-rotate-[1.2deg] before:bg-[#fbf9f5] before:shadow-[0_0_--spacing(24)_rgba(0,0,0,0.06)] before:content-[''] max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:min-h-0 max-lg:w-full max-lg:max-w-576 max-lg:px-[clamp(22px,6vw,48px)] max-lg:py-[clamp(24px,6vw,44px)]"
+          className="absolute top-1114 left-116 z-2 min-h-573 w-576 rotate-[0.6deg] bg-[#fbf9f5] px-48 py-44 fs-[14.8] leading-[1.7] shadow-[0_--spacing(26)_--spacing(44)_--spacing(-22)_rgba(0,0,0,0.28)] before:absolute before:inset-0 before:-z-1 before:rotate-[-1.2deg] before:bg-[#fbf9f5] before:shadow-[0_0_--spacing(24)_rgba(0,0,0,0.06)] before:content-[''] max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:min-h-0 max-lg:w-full max-lg:max-w-576 max-lg:px-[clamp(22px,6vw,48px)] max-lg:py-[clamp(24px,6vw,44px)]"
         >
           <header className="flex justify-between border-b border-black pb-10 font-mono fs-11 text-gray">
             <span>11 Dec 2026</span>
             <span>NOTE NO. 01</span>
           </header>
-          <h2 className="mt-24 mb-16 font-serif fs-50 leading-[1.1] font-normal whitespace-nowrap max-lg:text-[length:clamp(32px,9vw,54px)] max-lg:whitespace-normal">
+          <h2 className="mt-24 mb-16 font-serif fs-50 leading-[1.1] font-normal whitespace-nowrap max-lg:text-[clamp(32px,9vw,54px)] max-lg:whitespace-normal">
             Hello, I’m <em>Anindya</em>
           </h2>
           <p className="pr-10 first-letter:float-left first-letter:pr-8 first-letter:font-serif first-letter:fs-62 first-letter:leading-[0.85]">
@@ -301,7 +301,7 @@ export default function About() {
         {/* Foto polaroid + sticky note */}
         <div
           ref={pinsRef}
-          className="absolute top-1049 left-816 h-540 w-480 max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:[--u:min(1px,calc((100vw_-_2_*_var(--pad))_/_480))]"
+          className="absolute top-1049 left-816 h-540 w-480 max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:[--u:min(1px,calc((100vw-2*var(--pad))/480))]"
         >
           <DeskItem
             className="pointer-events-none absolute inset-0 active:z-3"
@@ -365,12 +365,12 @@ export default function About() {
               Experience
             </h3>
             <div className="mt-18 grid grid-cols-[--spacing(72)_1fr] gap-14">
-                <p className="pt-5 font-mono fs-11 leading-[1.25]">Jun 2026 – Present</p>
+                <p className="pt-5 font-mono fs-11 leading-tight">Jun 2026 – Present</p>
               <div>
                 <p className="font-serif fs-19.5 leading-[1.2] font-medium">
                   CV Futake Indonesia <em className="fs-14 font-normal text-gray">Intern</em>
                 </p>
-                 <ul className="mt-5 list-disc pl-14 fs-11 leading-[1.5] text-muted">
+                 <ul className="mt-5 list-disc pl-14 fs-11 leading-normal text-muted">
                   <li>Migrated company websites from an old server to a new one</li>
                   <li>Sliced the Precast Concrete product category pages for Futastone</li>
                 </ul>
@@ -382,7 +382,7 @@ export default function About() {
               Education
             </h3>
             <div className="mt-18 grid grid-cols-[--spacing(72)_1fr] gap-14">
-                <p className="pt-5 font-mono fs-11 leading-[1.25]">2023 – Present</p>
+                <p className="pt-5 font-mono fs-11 leading-tight">2023 – Present</p>
               <div>
                 <p className="font-serif fs-19.5 leading-[1.2] font-medium">SMKN 2 Klaten</p>
                 <p className="mt-3 font-serif fs-15 leading-[1.35] text-[#555555] italic">
@@ -427,7 +427,7 @@ export default function About() {
         <div className="flex items-end justify-between gap-24">
           <RevealLines
             as="h2"
-            className="font-serif fs-[99.4] leading-[1.25] font-normal max-lg:fs-64 max-md:text-[length:clamp(40px,12.5vw,56px)] max-md:whitespace-nowrap"
+            className="font-serif fs-[99.4] leading-tight font-normal max-lg:fs-64 max-md:text-[clamp(40px,12.5vw,56px)] max-md:whitespace-nowrap"
           >
             <>
               How I <em className="text-red">build</em>
@@ -457,7 +457,7 @@ export default function About() {
         <Link
           to="/contact"
           aria-label="Say hello"
-          className="group mt-8 inline-flex items-center font-serif fs-108 leading-[1.3] whitespace-pre max-lg:text-[length:clamp(64px,14vw,108px)]"
+          className="group mt-8 inline-flex items-center font-serif fs-108 leading-[1.3] whitespace-pre max-lg:text-[clamp(64px,14vw,108px)]"
         >
           <motion.span variants={rise}>Say </motion.span>
           <motion.em className="text-red" variants={stagger(0.15, 0.05)}>

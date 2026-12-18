@@ -41,7 +41,7 @@ export default function Navbar() {
             to={l.to}
             end={l.to === '/'}
             className={({ isActive }) =>
-              `border-b pb-2 mono font-sans fs-11/9 font-semibold tracking-[0.05em] ${isActive ? 'border-current' : 'border-transparent'}`
+              `border-b pb-2 mono font-sans fs-11/9 font-semibold tracking-wider ${isActive ? 'border-current' : 'border-transparent'}`
             }
             onClick={() => setOpen(false)}
           >
@@ -52,7 +52,7 @@ export default function Navbar() {
 
       <Link
         to="/"
-        className="font-serif fs-19 tracking-[0.22em] uppercase max-lg:fs-15 max-md:[grid-row:1] max-md:fs-14"
+        className="font-serif fs-19 tracking-[0.22em] uppercase max-lg:fs-15 max-md:row-1 max-md:fs-14"
       >
         Anindya Pramesty
       </Link>
@@ -62,7 +62,7 @@ export default function Navbar() {
           href="/cv-anindya.pdf"
           target="_blank"
           rel="noreferrer"
-          className="mono font-sans fs-11/9 font-semibold tracking-[0.05em]"
+          className="mono font-sans fs-11/9 font-semibold tracking-wider"
         >
           Resume
         </a>
