@@ -1,8 +1,8 @@
-import { StrictMode } from 'react'  //membantu mendeteksi masalah tertentu saat development
-import { createRoot } from 'react-dom/client' //membuat root react untuk menamoilkan aplikasi
-import { BrowserRouter } from 'react-router-dom' //mengaktifkan sistem routing 
-import App from './App.jsx' //mengambil komponen utama website
-import './index.css' //memuat css global
+import { StrictMode } from 'react'  
+import { createRoot } from 'react-dom/client' 
+import { BrowserRouter } from 'react-router-dom' 
+import App from './App.jsx' 
+import './index.css' 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
