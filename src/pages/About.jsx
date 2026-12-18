@@ -365,13 +365,15 @@ export default function About() {
               Experience
             </h3>
             <div className="mt-18 grid grid-cols-[--spacing(72)_1fr] gap-14">
-              <p className="pt-5 font-mono fs-11 leading-[1.25]">2026 – Present</p>
+                <p className="pt-5 font-mono fs-11 leading-[1.25]">Jun 2026 – Present</p>
               <div>
                 <p className="font-serif fs-19.5 leading-[1.2] font-medium">
                   CV Futake Indonesia <em className="fs-14 font-normal text-gray">Intern</em>
                 </p>
-                {/* TODO: ganti dengan tugas/peranmu selama magang */}
-                <p className="mt-5 fs-11 text-muted">[Role &amp; responsibilities]</p>
+                 <ul className="mt-5 list-disc pl-14 fs-11 leading-[1.5] text-muted">
+                  <li>Migrated company websites from an old server to a new one</li>
+                  <li>Sliced the Precast Concrete product category pages for Futastone</li>
+                </ul>
               </div>
             </div>
           </section>
@@ -380,8 +382,7 @@ export default function About() {
               Education
             </h3>
             <div className="mt-18 grid grid-cols-[--spacing(72)_1fr] gap-14">
-              {/* TODO: ganti [Year] dengan tahun masuk sekolah */}
-              <p className="pt-5 font-mono fs-11 leading-[1.25]">[Year] – Present</p>
+                <p className="pt-5 font-mono fs-11 leading-[1.25]">2023 – Present</p>
               <div>
                 <p className="font-serif fs-19.5 leading-[1.2] font-medium">SMKN 2 Klaten</p>
                 <p className="mt-3 font-serif fs-15 leading-[1.35] text-[#555555] italic">
