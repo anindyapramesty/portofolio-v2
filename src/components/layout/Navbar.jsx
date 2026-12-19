@@ -67,7 +67,7 @@ export default function Navbar() {
           Resume
         </a>
         <button
-          className="flex w-23 flex-col gap-6"
+          className="hidden w-23 flex-col gap-6 max-md:flex"
           aria-label="Buka menu"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
