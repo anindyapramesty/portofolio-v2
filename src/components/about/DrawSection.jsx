@@ -16,7 +16,7 @@ export default function DrawSection({ className, children }) {
       viewport={{ once: true, amount: 0.15 }}
     >
       <motion.span
-        className="absolute top-[-1px] left-0 h-px w-full origin-left bg-black"
+        className="absolute -top-px left-0 h-px w-full origin-left bg-black"
         variants={line}
         aria-hidden="true"
       />

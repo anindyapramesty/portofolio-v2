@@ -27,7 +27,7 @@ export default function PencilTitle() {
     LINES.slice(0, row).reduce((total, line) => total + line.text.length, 0)
 
   return (
-    <h1 className="relative flex flex-col pb-[0.2em] font-serif fs-126 leading-[0.952] font-normal text-transparent max-lg:text-[length:clamp(64px,17vw,142px)]">
+    <h1 className="relative flex flex-col pb-[0.2em] font-serif fs-126 leading-[0.952] font-normal text-transparent max-lg:text-[clamp(64px,17vw,142px)]">
       {/* Teks asli: tidak terlihat, tetapi tetap menentukan ukuran dan dibaca Google */}
       {LINES.map((line) => (
         <span key={line.text} className={line.italic ? 'italic' : undefined}>
