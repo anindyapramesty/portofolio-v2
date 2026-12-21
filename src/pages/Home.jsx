@@ -11,7 +11,7 @@ import { projects } from '../data/projects'
 
 // Gambar diambil dari folder public/images/
 const heroImg = '/image/home/hero.webp'
-const statementImg = '/image/home/section-2.png'
+const statementImg = '/image/home/section-2.webp'
 
 const skills = [
   { text: 'HTML' },

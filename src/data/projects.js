@@ -38,7 +38,7 @@ export const projects = [
     year: '2025',
     tagline: 'History, culture & beauty of Prambanan.',
     image: '/image/projects/desa-wisata.webp',
-    mobileImage: '/image/projects/desa-wisata-mobile.png',
+    mobileImage: '/image/projects/desa-wisata-mobile.webp',
     // Teks khusus halaman Work
     work: {
       label: 'Prambanan, Yogyakarta',
