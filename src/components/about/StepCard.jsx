@@ -16,7 +16,7 @@ export default function StepCard({ number, title, desc }) {
   return (
     <li ref={ref}>
       <motion.div
-        className="group relative grid min-h-151 grid-cols-[14.6%_26.8%_1fr] items-center bg-paper px-[5%] py-40 shadow-[0_--spacing(26)_--spacing(30)_--spacing(-24)_rgba(0,0,0,0.18)] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-red after:transition-transform after:duration-600 after:ease-smooth after:content-[''] hover:after:scale-x-100 max-md:min-h-0 max-md:grid-cols-[88px_1fr] max-md:gap-x-0 max-md:gap-y-16 max-md:px-24 max-md:py-28"
+        className="group relative grid min-h-151 grid-cols-[14.6%_26.8%_1fr] items-center bg-paper px-[5%] py-40 shadow-[0_--spacing(16)_--spacing(24)_--spacing(-18)_rgba(0,0,0,0.1)] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-red after:transition-transform after:duration-600 after:ease-smooth after:content-[''] hover:after:scale-x-100 max-md:min-h-0 max-md:grid-cols-[88px_1fr] max-md:gap-x-0 max-md:gap-y-16 max-md:px-24 max-md:py-28"
         style={{ rotateX, opacity, transformPerspective: 1400, transformOrigin: '50% 0%' }}
       >
         <span className="font-serif fs-[70.6] leading-none text-red transition-transform duration-600 ease-smooth group-hover:translate-x-[10px] max-lg:fs-56">

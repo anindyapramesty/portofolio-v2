@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
 import Hero from '../components/home/Hero'
 import CoverSheet from '../components/home/CoverSheet'
 import Statement from '../components/home/Statement'
 import ProjectCard from '../components/home/ProjectCard'
 import Reveal from '../components/shared/Reveal'
-import { ease } from '../utils/ease'
+import DrawSection from '../components/about/DrawSection'
+import StepCard from '../components/about/StepCard'
 import RevealLines from '../components/shared/RevealLines'
 import { projects } from '../data/projects'
 
@@ -148,47 +148,34 @@ export default function Home() {
           </Reveal>
         </section>
 
-        {/* ===== FOCUS ===== */}
-        <section className="mx-(--pad) border-t border-black px-0 pt-71 pb-112 max-lg:pt-48 max-lg:pb-72">
-          <div className="mb-46 flex items-end justify-between gap-32 max-md:flex-col max-md:items-start">
-            <RevealLines as="h2" className="font-serif fs-72 leading-none font-normal max-lg:fs-56">
-              <span>
-                <sup className="mr-14 align-top mono fs-11/9">(03)</sup>Focus
-              </span>
+                {/* ===== FOCUS ===== (kartunya sama dengan "How I build" di About) */}
+        <DrawSection className="pt-66 pb-110 max-md:pt-48 max-md:pb-72">
+          <p className="mono">(03) Web development</p>
+          <div className="flex items-end justify-between gap-32 max-md:flex-col max-md:items-start max-md:gap-16">
+            <RevealLines
+              as="h2"
+              className="font-serif fs-[99.4] leading-tight font-normal max-lg:fs-64 max-md:text-[clamp(40px,12.5vw,56px)]"
+            >
+              <em className="text-red">Focus</em>
             </RevealLines>
             <Reveal>
-              <p className="w-526 fs-15/11 leading-[1.6] text-gray max-lg:w-auto max-lg:max-w-380 max-lg:fs-14">
+              <p className="w-526 pb-22 fs-15/11 leading-[1.6] text-gray max-lg:w-auto max-lg:max-w-380 max-lg:fs-14 max-md:pb-0">
                 Every website starts with clear structure. Here is what I focus on, from the first
                 layout to the final line of code.
               </p>
             </Reveal>
           </div>
-
-          <ol className="mx-auto flex w-1297 flex-col gap-46 max-lg:w-full max-lg:gap-28">
+          <ol className="mx-auto mt-48 mb-0 flex w-[94.4%] flex-col gap-49 max-md:mt-28 max-md:w-full max-md:gap-28">
             {focus.map((f, i) => (
-              <motion.li
-                key={i}
-                className="group/focus grid min-h-153 grid-cols-[--spacing(188)_--spacing(349)_1fr] items-center bg-paper px-64 py-42 shadow-[0_--spacing(26)_--spacing(30)_--spacing(-24)_rgba(0,0,0,0.18)] transition-shadow duration-400 hover:shadow-[0_30px_50px_-25px_rgba(0,0,0,0.3)] max-lg:min-h-0 max-lg:grid-cols-[88px_1fr] max-lg:gap-x-0 max-lg:gap-y-16 max-lg:px-24 max-lg:py-28"
-                initial={{ opacity: 0, y: 60 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.9, ease }}
-              >
-                <span className="font-serif fs-70 leading-none text-red transition-transform duration-500 ease-smooth group-hover/focus:translate-x-[10px] max-lg:fs-56">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="flex flex-col fs-[39.4] leading-[1.23] font-medium tracking-[-0.01em] uppercase max-lg:fs-28">
-                  {f.title.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </h3>
-                <p className="max-w-610 fs-15/11 leading-[1.55] text-gray max-lg:col-span-full max-lg:fs-14">
-                  {f.desc}
-                </p>
-              </motion.li>
+              <StepCard
+                key={f.title.join(' ')}
+                number={String(i + 1).padStart(2, '0')}
+                title={f.title}
+                desc={f.desc}
+              />
             ))}
           </ol>
-        </section>
+        </DrawSection>
 
         {/* ===== CTA ===== */}
         <section className="mx-(--pad) border-t border-black px-0 pt-108 pb-76 max-lg:pt-64 max-lg:pb-48">
