@@ -65,7 +65,7 @@ export default function Home() {
           </Reveal>
           <div>
             <Reveal>
-              <p className="max-w-940 font-serif fs-48 leading-[1.15] max-lg:text-[length:clamp(26px,5.4vw,44px)]">
+              <p className="max-w-940 font-serif fs-48 leading-[1.15] max-lg:text-[clamp(26px,5.4vw,44px)]">
                 An Information Systems, Networking, and Applications student at SMKN 2 Klaten,
                 currently completing an internship at{' '}
                 <em className="text-red">CV Futake Indonesia.</em>
@@ -97,7 +97,7 @@ export default function Home() {
               className="group/stat min-h-200 pt-31 not-first:border-l not-first:border-hairline not-first:pl-26 max-lg:min-h-0 max-lg:pt-24 max-lg:pb-40 max-md:not-first:border-t max-md:not-first:border-l-0 max-md:not-first:border-hairline max-md:not-first:pl-0"
               delay={i * 0.12}
             >
-              <p className="font-serif fs-99 leading-none group-last/stat:italic max-lg:text-[length:clamp(60px,10vw,84px)]">
+              <p className="font-serif fs-99 leading-none group-last/stat:italic max-lg:text-[clamp(60px,10vw,84px)]">
                 {s.value}
               </p>
               <p className="mt-19 mono text-gray">{s.label}</p>
@@ -114,7 +114,7 @@ export default function Home() {
 
           <RevealLines
             as="h2"
-            className="mt-70 text-center font-serif fs-63 leading-[1.05] font-normal max-lg:mt-48 max-lg:text-[length:clamp(34px,7vw,60px)]"
+            className="mt-70 text-center font-serif fs-63 leading-[1.05] font-normal max-lg:mt-48 max-lg:text-[clamp(34px,7vw,60px)]"
           >
             <span>
               Explore two <em>web</em>
@@ -180,14 +180,14 @@ export default function Home() {
         {/* ===== CTA ===== */}
         <section className="mx-(--pad) border-t border-black px-0 pt-108 pb-76 max-lg:pt-64 max-lg:pb-48">
           <Reveal>
-            <p className="max-w-470 fs-13/11 leading-[1.5] text-gray">
+            <p className="max-w-470 fs-13/11 leading-normal text-gray">
               Get in touch for web development opportunities, project collaborations, or
               professional inquiries.
             </p>
           </Reveal>
           <Link
             to="/contact"
-            className="group/cta mt-4 inline-flex items-center font-serif fs-110 leading-[1.3] max-lg:text-[length:clamp(64px,14vw,110px)]"
+            className="group/cta mt-4 inline-flex items-center font-serif fs-110 leading-[1.3] max-lg:text-[clamp(64px,14vw,110px)]"
           >
             <RevealLines>
               <span>

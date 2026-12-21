@@ -60,13 +60,13 @@ export default function Hero({ image, skills }) {
   const dim = useTransform(p, [0.67, 1], [0, 0.55])
 
   return (
-    <section ref={sectionRef} className="relative mt-[calc(var(--nav-h)_*_-1)] h-[400vh]">
+    <section ref={sectionRef} className="relative -mt-(--nav-h) h-[400vh]">
       <motion.div
         className="sticky top-0 flex h-screen flex-col overflow-hidden bg-white"
         style={{ y: coverY }}
       >
         <motion.div
-          className="flex items-end justify-between px-(--pad) pt-[calc(var(--nav-h)_+_19_*_var(--u))] mono"
+          className="flex items-end justify-between px-(--pad) pt-[calc(var(--nav-h)+19*var(--u))] mono"
           style={{ opacity: fadeOut }}
         >
           <motion.p {...fadeIn(0.9)}>
@@ -81,10 +81,10 @@ export default function Hero({ image, skills }) {
           </motion.p>
         </motion.div>
 
-        <div className="relative top-16 grid flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] place-items-center [--title-size:calc(185_*_var(--u))] *:[grid-area:1_/_1] max-lg:[--title-size:12.9vw]">
+        <div className="relative top-16 grid flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] place-items-center [--title-size:calc(185*var(--u))] *:[grid-area:1/1] max-lg:[--title-size:12.9vw]">
           {/* Garis atas & bawah: memanjang dari tengah */}
           <motion.div
-            className="absolute inset-x-0 top-[50%] mt-[calc(var(--title-size)_*_-0.707)] h-[calc(var(--title-size)_*_1.414)] border-y border-[#9a9a9a]"
+            className="absolute inset-x-0 top-[50%] mt-[calc(var(--title-size)*-0.707)] h-[calc(var(--title-size)*1.414)] border-y border-[#9a9a9a]"
             style={{ opacity: fadeOut }}
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
@@ -94,7 +94,7 @@ export default function Hero({ image, skills }) {
           {/* Foto: terbuka dari bawah ke atas, lalu membesar saat di-scroll */}
           <motion.div
             ref={photoRef}
-            className="relative z-1 aspect-420/558 w-[min(calc(420_*_var(--u)),calc((100vh_-_300_*_var(--u))_*_0.753))] min-w-[180px] overflow-hidden will-change-transform max-lg:w-[min(58vw,calc((100vh_-_320px)_*_0.753))]"
+            className="relative z-1 aspect-420/558 w-[min(calc(420*var(--u)),calc((100vh-300*var(--u))*0.753))] min-w-[180px] overflow-hidden will-change-transform max-lg:w-[min(58vw,calc((100vh-320px)*0.753))]"
             style={{ scale: photoScale }}
           >
             <motion.img
@@ -109,7 +109,7 @@ export default function Hero({ image, skills }) {
 
           {/* PORTFOLIO: tiap huruf naik bergantian */}
           <motion.h1
-            className="relative z-2 font-serif text-[length:var(--title-size)] leading-none font-normal whitespace-nowrap text-white uppercase mix-blend-difference"
+            className="relative z-2 font-serif text-(length:--title-size) leading-none font-normal whitespace-nowrap text-white uppercase mix-blend-difference"
             aria-label="Portfolio"
             style={{ letterSpacing: spacing, paddingLeft: spacingPad, opacity: titleOpacity }}
           >
@@ -133,7 +133,7 @@ export default function Hero({ image, skills }) {
 
           {/* Tanda tangan: "ditulis" dari kiri ke kanan */}
           <motion.div
-            className="relative z-3 translate-y-[calc(12%_+_10_*_var(--u))] -rotate-8 font-script text-[length:calc(var(--title-size)_*_0.7)] whitespace-nowrap text-red max-lg:text-[length:calc(var(--title-size)_*_0.95)]"
+            className="relative z-3 translate-y-[calc(12%+10*var(--u))] -rotate-8 font-script text-[calc(var(--title-size)*0.7)] whitespace-nowrap text-red max-lg:text-[calc(var(--title-size)*0.95)]"
             style={{ opacity: scriptOpacity, y: scriptY }}
           >
             <motion.span
@@ -147,7 +147,7 @@ export default function Hero({ image, skills }) {
           </motion.div>
 
           <motion.div
-            className="relative z-3 translate-x-[calc(var(--title-size)_*_1.59)] translate-y-[calc(var(--title-size)_*_-0.543)] fs-17.5 whitespace-nowrap max-lg:hidden"
+            className="relative z-3 translate-x-[calc(var(--title-size)*1.59)] translate-y-[calc(var(--title-size)*-0.543)] fs-17.5 whitespace-nowrap max-lg:hidden"
             style={{ opacity: fadeOut }}
           >
             <motion.span {...fadeIn(1.3)}>Web Developer</motion.span>
@@ -160,7 +160,7 @@ export default function Hero({ image, skills }) {
         >
           <motion.a href="#statement" className="inline-flex items-end text-red" {...fadeIn(1.2)}>
             Scroll{' '}
-            <span className="relative ml-30 inline-block h-30 w-px bg-current text-[0px] after:absolute after:bottom-[1px] after:left-1/2 after:size-14 after:-translate-x-1/2 after:rotate-45 after:border-r after:border-b after:border-current after:content-['']">
+            <span className="relative ml-30 inline-block h-30 w-px bg-current text-[0px] after:absolute after:bottom-px after:left-1/2 after:size-14 after:-translate-x-1/2 after:rotate-45 after:border-r after:border-b after:border-current after:content-['']">
               ↓
             </span>
           </motion.a>
