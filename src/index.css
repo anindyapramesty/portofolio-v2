@@ -171,10 +171,10 @@
 /* =====================================================
    GERAKAN (KEYFRAMES)
    ===================================================== */
-/* Isi marquee diulang 3x, jadi geser 1/3 agar sambungannya mulus */
+/* Isi marquee diulang 6x, jadi geser 1/6 agar sambungannya mulus */
 @keyframes marquee {
   to {
-    transform: translateX(-33.333%);
+    transform: translateX(calc(-100% / 6));
   }
 }
 

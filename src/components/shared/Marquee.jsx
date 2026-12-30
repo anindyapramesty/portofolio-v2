@@ -6,16 +6,16 @@ const item = {
 // items: [{ text: 'HTML', italic: false }, ...]
 // dark = versi gelap di footer
 export default function Marquee({ items, dark = false }) {
-  const row = [...items, ...items, ...items] // diulang supaya penuh selebar layar
+  const row = Array(6).fill(items).flat() // diulang 6x supaya selalu penuh selebar layar
 
   return (
     <div
-      className={`group flex items-center overflow-hidden border-y whitespace-nowrap ${
+      className={`flex items-center overflow-hidden border-y whitespace-nowrap ${
         dark ? 'h-54 border-night bg-black text-white' : 'h-82 border-black max-lg:h-56'
       }`}
     >
       <div
-        className={`inline-flex group-hover:[animation-play-state:paused] motion-reduce:animate-none ${
+        className={`inline-flex motion-reduce:animate-none ${
           dark ? 'animate-marquee-fast' : 'animate-marquee'
         }`}
       >
