@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import Hero from '../components/home/Hero'
 import CoverSheet from '../components/home/CoverSheet'
-import Statement from '../components/home/Statement'
 import ProjectCard from '../components/home/ProjectCard'
 import Reveal from '../components/shared/Reveal'
 import DrawSection from '../components/about/DrawSection'
@@ -11,7 +10,6 @@ import { projects } from '../data/projects'
 
 // Gambar diambil dari folder public/images/
 const heroImg = '/image/home/hero.webp'
-const statementImg = '/image/home/section-2.webp'
 
 const skills = [
   { text: 'HTML' },
@@ -55,11 +53,9 @@ export default function Home() {
 
       {/* Semua section di bawah ini naik menutupi hero (efek tirai) */}
       <CoverSheet>
-        {/* ===== STATEMENT ===== */}
-        <Statement image={statementImg} />
 
         {/* ===== ABOUT INTRO ===== */}
-        <section className="grid grid-cols-[--spacing(352)_1fr] border-t border-hairline px-(--pad) pt-120 pb-108 max-lg:grid-cols-1 max-lg:gap-28 max-lg:py-64">
+        <section id="about-intro" className="grid grid-cols-[--spacing(352)_1fr] px-(--pad) pt-120 pb-108 max-lg:grid-cols-1 max-lg:gap-28 max-lg:py-64">
           <Reveal>
             <p className="mono">(01) About</p>
           </Reveal>

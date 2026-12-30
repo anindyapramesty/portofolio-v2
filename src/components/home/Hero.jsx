@@ -158,7 +158,7 @@ export default function Hero({ image, skills }) {
           className="flex items-end justify-between px-(--pad) pb-31 mono"
           style={{ opacity: fadeOut }}
         >
-          <motion.a href="#statement" className="inline-flex items-end text-red" {...fadeIn(1.2)}>
+            <motion.a href="#about-intro" className="inline-flex items-end text-red" {...fadeIn(1.2)}>
             Scroll{' '}
             <span className="relative ml-30 inline-block h-30 w-px bg-current text-[0px] after:absolute after:bottom-px after:left-1/2 after:size-14 after:-translate-x-1/2 after:rotate-45 after:border-r after:border-b after:border-current after:content-['']">
               ↓
