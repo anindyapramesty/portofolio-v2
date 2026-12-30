@@ -10,6 +10,7 @@ import PhotoStack from '../components/about/PhotoStack'
 import StepCard from '../components/about/StepCard'
 import YearCounter from '../components/about/YearCounter'
 import useIsStacked from '../hooks/useIsStacked'
+import useLang from '../hooks/useLang'
 
 // Ketiga foto di halaman ini memakai file yang sama, hanya posisi potongannya berbeda
 const photo = '/image/about/foto1.webp'
@@ -25,9 +26,9 @@ const tools = [
 ]
 
 const values = [
-  { text: 'Clean, responsive', bold: true },
-  { text: 'Simple code' },
-  { text: 'Easy to use', bold: true },
+  { text: ['Clean, responsive', 'Rapi, responsif'], bold: true },
+  { text: ['Simple code', 'Kode sederhana'] },
+  { text: ['Easy to use', 'Mudah digunakan'], bold: true },
 ]
 
 // center = titik tengah barang di dalam .about-pins (ukuran desain 1440px)
@@ -53,31 +54,61 @@ const NOTE_CENTER = [-412, 351]
 const PINS_CENTER = [240, 270]
 
 const timeline = [
-  { year: 2023, text: 'Started learning HTML and CSS at SMKN 2 Klaten.' },
+  { year: 2023, text: [
+      'Started learning HTML and CSS at SMKN 2 Klaten.',
+      'Mulai belajar HTML dan CSS di SMKN 2 Klaten.',
+    ] },
   {
     year: 2024,
-    text: 'Explored web development and strengthened my programming fundamentals.',
+    text: [
+      'Explored web development and strengthened my programming fundamentals.',
+      'Mendalami pengembangan web dan memperkuat dasar pemrograman.',
+    ],
   },
-  { year: 2025, text: 'Built an IoT dashboard and a village tourism profile site.' },
-  { year: 2026, text: 'Interning at CV Futake Indonesia.', current: true },
+  { year: 2025, text: [
+      'Built an IoT dashboard and a village tourism profile site.',
+      'Membuat dasbor IoT dan website profil desa wisata.',
+    ] },
+  { year: 2026, text: ['Interning at CV Futake Indonesia.', 'Magang di CV Futake Indonesia.'], current: true },
 ]
 
 const steps = [
   {
-    title: ['Clean', 'Layout'],
-    desc: 'A clean and organized website design with intuitive navigation, making it easy for visitors to find the information they need.',
+    title: [
+      ['Clean', 'Layout'],
+      ['Tata Letak', 'Rapi'],
+    ],
+    desc: [
+      'A clean and organized website design with intuitive navigation, making it easy for visitors to find the information they need.',
+      'Desain website yang rapi dan teratur dengan navigasi yang jelas, sehingga pengunjung mudah menemukan informasi yang dibutuhkan.',
+    ],
   },
   {
-    title: ['Responsive'],
-    desc: 'A flexible website design that adapts to phones, tablets, and desktops, ensuring a smooth and consistent user experience across all devices.',
+    title: [['Responsive'], ['Responsif']],
+    desc: [
+      'A flexible website design that adapts to phones, tablets, and desktops, ensuring a smooth and consistent user experience across all devices.',
+      'Desain website yang menyesuaikan layar HP, tablet, dan desktop, sehingga nyaman dan konsisten dipakai di semua perangkat.',
+    ],
   },
   {
-    title: ['Simple', 'Code'],
-    desc: 'Clean, readable, and well-organized code that makes future updates and website maintenance easier.',
+    title: [
+      ['Simple', 'Code'],
+      ['Kode', 'Sederhana'],
+    ],
+    desc: [
+      'Clean, readable, and well-organized code that makes future updates and website maintenance easier.',
+      'Kode yang rapi, mudah dibaca, dan tersusun baik, sehingga website lebih mudah diperbarui dan dirawat.',
+    ],
   },
   {
-    title: ['Easy to', 'Use'],
-    desc: 'Simple navigation, clear labels, and straightforward paths help visitors find what they need without confusion.',
+    title: [
+      ['Easy to', 'Use'],
+      ['Mudah', 'Digunakan'],
+    ],
+    desc: [
+      'Simple navigation, clear labels, and straightforward paths help visitors find what they need without confusion.',
+      'Navigasi sederhana, label yang jelas, dan alur yang langsung membantu pengunjung menemukan yang dicari tanpa bingung.',
+    ],
   },
 ]
 
@@ -114,6 +145,7 @@ function WordList({ items }) {
 }
 
 export default function About() {
+  const { t } = useLang()
   const reduce = useReducedMotion()
   const stacked = useIsStacked()
 
@@ -191,7 +223,7 @@ export default function About() {
         />
 
         <div className="absolute top-18 left-(--pad) max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:self-start">
-          <p className="-mb-9 mono">02 / About</p>
+          <p className="-mb-9 mono">{t('02 / About', '02 / Tentang')}</p>
           <PencilTitle />
         </div>
 
@@ -199,7 +231,7 @@ export default function About() {
           type="button"
           className="group/keys absolute top-427 left-441 flex items-center gap-9 font-mono fs-14 max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:-mt-24"
           data-pressed={pressed || undefined}
-          aria-label="Press Ctrl + S"
+          aria-label={t('Press Ctrl + S', 'Tekan Ctrl + S')}
           onClick={save}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -223,7 +255,7 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.9, delay: 0.5, ease }}
         >
-          Since 2023
+          {t('Since 2023', 'Sejak 2023')}
           <br />
           Klaten
           <small className="mt-6 block font-mono fs-9">2026</small>
@@ -238,9 +270,12 @@ export default function About() {
         >
           <WordList items={tools} />
           <motion.p className="my-16 fs-10 leading-normal text-gray uppercase" variants={rise}>
-            From Klaten, Central Java — building clean websites that are easy to use.
+            {t(
+              'From Klaten, Central Java — building clean websites that are easy to use.',
+              'Dari Klaten, Jawa Tengah — membangun website rapi yang mudah digunakan.',
+            )}
           </motion.p>
-          <WordList items={values} />
+          <WordList items={values.map((v) => ({ ...v, text: t(...v.text) }))} />
         </motion.div>
 
         <motion.p
@@ -252,7 +287,7 @@ export default function About() {
         >
           Anindya Pramesty{' '}
           <span className="font-mono fs-10 font-normal tracking-[0.3em]">
-            About — Web Developer
+            {t('About — Web Developer', 'Tentang — Web Developer')}
           </span>
         </motion.p>
 
@@ -262,24 +297,29 @@ export default function About() {
           className="absolute top-1114 left-116 z-2 min-h-573 w-576 rotate-[0.6deg] bg-[#fbf9f5] px-48 py-44 fs-[14.8] leading-[1.7] shadow-[0_--spacing(26)_--spacing(44)_--spacing(-22)_rgba(0,0,0,0.28)] before:absolute before:inset-0 before:-z-1 before:rotate-[-1.2deg] before:bg-[#fbf9f5] before:shadow-[0_0_--spacing(24)_rgba(0,0,0,0.06)] before:content-[''] max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:min-h-0 max-lg:w-full max-lg:max-w-576 max-lg:px-[clamp(22px,6vw,48px)] max-lg:py-[clamp(24px,6vw,44px)]"
         >
           <header className="flex justify-between border-b border-black pb-10 font-mono fs-11 text-gray">
-            <span>11 Dec 2026</span>
-            <span>NOTE NO. 01</span>
+            <span>{t('11 Dec 2026', '11 Des 2026')}</span>
+            <span>{t('NOTE NO. 01', 'CATATAN NO. 01')}</span>
           </header>
           <h2 className="mt-24 mb-16 font-serif fs-50 leading-[1.1] font-normal whitespace-nowrap max-lg:text-[clamp(32px,9vw,54px)] max-lg:whitespace-normal">
-            Hello, I’m <em>Anindya</em>
+            {t('Hello, I’m', 'Halo, saya')} <em>Anindya</em>
           </h2>
           <p className="pr-10 first-letter:float-left first-letter:pr-8 first-letter:font-serif first-letter:fs-62 first-letter:leading-[0.85]">
-            I am an Information Systems, Networking, and Applications student at SMKN 2 Klaten,
-            currently completing an internship at CV Futake Indonesia.
+            {t(
+              'I am an Information Systems, Networking, and Applications student at SMKN 2 Klaten, currently completing an internship at CV Futake Indonesia.',
+              'Saya siswa Sistem Informasi, Jaringan, dan Aplikasi di SMKN 2 Klaten yang sedang magang di CV Futake Indonesia.',
+            )}
           </p>
           <p className="mt-17 pr-4">
-            I have an interest in web development and information technology. Through academic
-            projects and professional internship experience, I continue to develop my technical
-            skills, explore new technologies, and gain practical knowledge.
+            {t(
+              'I have an interest in web development and information technology. Through academic projects and professional internship experience, I continue to develop my technical skills, explore new technologies, and gain practical knowledge.',
+              'Saya tertarik pada pengembangan web dan teknologi informasi. Lewat project sekolah dan pengalaman magang, saya terus mengembangkan kemampuan teknis, mencoba teknologi baru, dan menambah pengetahuan praktis.',
+            )}
           </p>
           <p className="mt-17 pr-4">
-            I am passionate about learning, building useful digital solutions, and improving my
-            abilities to prepare for a future career in the technology industry.
+            {t(
+              'I am passionate about learning, building useful digital solutions, and improving my abilities to prepare for a future career in the technology industry.',
+              'Saya senang belajar, membuat solusi digital yang bermanfaat, dan meningkatkan kemampuan sebagai bekal berkarier di industri teknologi.',
+            )}
           </p>
           <footer className="mt-6 flex flex-wrap items-end justify-between">
             {/* Tanda tangan "ditulis" dari kiri ke kanan */}
@@ -328,7 +368,7 @@ export default function About() {
                 />
               </div>
               <figcaption className="pt-13 pb-12 text-center font-serif fs-20 leading-[1.2] font-medium">
-                Klaten, Central Java
+                {t('Klaten, Central Java', 'Klaten, Jawa Tengah')}
               </figcaption>
             </motion.figure>
           </DeskItem>
@@ -362,31 +402,44 @@ export default function About() {
         >
           <section>
             <h3 className="font-mono fs-10 font-normal tracking-[0.08em] text-gray uppercase">
-              Experience
+              {t('Experience', 'Pengalaman')}
             </h3>
             <div className="mt-18 grid grid-cols-[--spacing(72)_1fr] gap-14">
-                <p className="pt-5 font-mono fs-11 leading-tight">Jun 2026 – Present</p>
+                <p className="pt-5 font-mono fs-11 leading-tight">{t('Jun 2026 – Present', 'Jun 2026 – Sekarang')}</p>
               <div>
                 <p className="font-serif fs-19.5 leading-[1.2] font-medium">
-                  CV Futake Indonesia <em className="fs-14 font-normal text-gray">Intern</em>
+                  CV Futake Indonesia <em className="fs-14 font-normal text-gray">{t('Intern', 'Magang')}</em>
                 </p>
                  <ul className="mt-5 list-disc pl-14 fs-11 leading-normal text-muted">
-                  <li>Migrated company websites from an old server to a new one</li>
-                  <li>Sliced the Precast Concrete product category pages for Futastone</li>
+                  <li>
+                    {t(
+                      'Migrated company websites from an old server to a new one',
+                      'Memindahkan website perusahaan dari server lama ke server baru',
+                    )}
+                  </li>
+                  <li>
+                    {t(
+                      'Sliced the Precast Concrete product category pages for Futastone',
+                      'Slicing halaman kategori produk beton precast untuk Futastone',
+                    )}
+                  </li>
                 </ul>
               </div>
             </div>
           </section>
           <section className="mt-12 border-t border-hairline pt-14">
             <h3 className="font-mono fs-10 font-normal tracking-[0.08em] text-gray uppercase">
-              Education
+              {t('Education', 'Pendidikan')}
             </h3>
             <div className="mt-18 grid grid-cols-[--spacing(72)_1fr] gap-14">
-                <p className="pt-5 font-mono fs-11 leading-tight">2023 – Present</p>
+                <p className="pt-5 font-mono fs-11 leading-tight">{t('2023 – Present', '2023 – Sekarang')}</p>
               <div>
                 <p className="font-serif fs-19.5 leading-[1.2] font-medium">SMKN 2 Klaten</p>
                 <p className="mt-3 font-serif fs-15 leading-[1.35] text-[#555555] italic">
-                  Information Systems, Networking &amp; Applications
+                  {t(
+                    'Information Systems, Networking & Applications',
+                    'Sistem Informasi, Jaringan & Aplikasi',
+                  )}
                 </p>
               </div>
             </div>
@@ -397,16 +450,16 @@ export default function About() {
       {/* ===== TIMELINE ===== */}
       <DrawSection className="mt-40 pt-28 pb-118 max-md:mt-0 max-md:pb-72">
         <div className="flex justify-between mono text-gray">
-          <span>Timeline</span>
+          <span>{t('Timeline', 'Perjalanan')}</span>
           <span>2023 → 2026</span>
         </div>
         <ol className="mt-48 grid grid-cols-4 gap-x-56 max-lg:gap-x-40 max-md:grid-cols-2 max-md:gap-x-0 max-md:gap-y-40">
-          {timeline.map((t, i) => (
+          {timeline.map((item, i) => (
             <li
-              key={t.year}
+              key={item.year}
               className="not-first:-ml-29 not-first:border-l not-first:border-hairline not-first:pl-28 max-lg:not-first:-ml-20 max-lg:not-first:pl-19 max-md:pr-16 max-md:not-first:ml-0 max-md:not-first:pl-16 max-md:odd:border-l-0 max-md:odd:pl-0"
             >
-              <YearCounter year={t.year} delay={i * 0.15} current={t.current} />
+              <YearCounter year={item.year} delay={i * 0.15} current={item.current} />
               <motion.p
                 className="mt-20 fs-15/11 leading-[1.55] max-lg:fs-14"
                 initial={{ opacity: 0, y: 18 }}
@@ -414,7 +467,7 @@ export default function About() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.4 + i * 0.15, ease }}
               >
-                {t.text}
+                {t(...item.text)}
               </motion.p>
             </li>
           ))}
@@ -423,27 +476,27 @@ export default function About() {
 
       {/* ===== HOW I BUILD ===== */}
       <DrawSection className="pt-66 pb-110 max-md:pt-48 max-md:pb-72">
-        <p className="mono">Web development</p>
+        <p className="mono">{t('Web development', 'Pengembangan web')}</p>
         <div className="flex items-end justify-between gap-24">
           <RevealLines
             as="h2"
             className="font-serif fs-[99.4] leading-tight font-normal max-lg:fs-64 max-md:text-[clamp(40px,12.5vw,56px)] max-md:whitespace-nowrap"
           >
             <>
-              How I <em className="text-red">build</em>
+              {t('How I', 'Cara')} <em className="text-red">{t('build', 'kerja')}</em>
             </>
           </RevealLines>
           <span className="pb-22 mono whitespace-nowrap max-md:pb-12">
-            ({String(steps.length).padStart(2, '0')} steps)
+            ({String(steps.length).padStart(2, '0')} {t('steps', 'langkah')})
           </span>
         </div>
         <ol className="mx-auto mt-48 mb-0 flex w-[94.4%] flex-col gap-49 max-md:mt-28 max-md:w-full max-md:gap-28">
           {steps.map((s, i) => (
             <StepCard
-              key={s.title.join(' ')}
+              key={i}
               number={String(i + 1).padStart(2, '0')}
-              title={s.title}
-              desc={s.desc}
+              title={t(...s.title)}
+              desc={t(...s.desc)}
             />
           ))}
         </ol>
@@ -452,7 +505,10 @@ export default function About() {
       {/* ===== CTA ===== */}
       <DrawSection className="pt-112 pb-76 max-md:pt-64 max-md:pb-48">
         <p className="fs-13/11 text-gray">
-          Have a project idea, collaboration opportunity, or just want to say hello?
+          {t(
+            'Have a project idea, collaboration opportunity, or just want to say hello?',
+            'Punya ide project, peluang kerja sama, atau sekadar ingin menyapa?',
+          )}
         </p>
         <Link
           to="/contact"

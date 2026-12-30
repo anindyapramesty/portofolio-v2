@@ -11,14 +11,15 @@ import PhoneSignal from './PhoneSignal'
 import SignalLine from './SignalLine'
 import RevealLines from '../shared/RevealLines'
 import ScrambleText from '../shared/ScrambleText'
+import useLang from '../../hooks/useLang'
 
 const contents = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'background', label: 'Background' },
-  { id: 'my-role', label: 'My role' },
-  { id: 'decisions', label: 'Technical decisions' },
-  { id: 'features', label: 'Key features' },
-  { id: 'result', label: 'Result' },
+  { id: 'overview', label: ['Overview', 'Ringkasan'] },
+  { id: 'background', label: ['Background', 'Latar belakang'] },
+  { id: 'my-role', label: ['My role', 'Peran saya'] },
+  { id: 'decisions', label: ['Technical decisions', 'Keputusan teknis'] },
+  { id: 'features', label: ['Key features', 'Fitur utama'] },
+  { id: 'result', label: ['Result', 'Hasil'] },
 ]
 
 // Gaya label kecil, dipakai berulang
@@ -112,15 +113,16 @@ function ExternalLink({ href, className, children }) {
 }
 
 export default function CaseStudy({ project, detail, next, total }) {
+  const { t } = useLang()
   const hasSensor = Boolean(detail.hardware) // true = project IoT
-  const mobileCaption = detail.mobileCaption ?? 'Mobile view'
+  const mobileCaption = detail.mobileCaption ?? t('Mobile view', 'Tampilan HP')
 
   return (
     <article className="px-(--pad)">
       {/* ===== JUDUL ===== */}
       <header className="relative border-b border-transparent pt-17">
         <div className="flex justify-between mono fs-[10.4]/9">
-          <Link to="/work">← All work</Link>
+          <Link to="/work">{t('← All work', '← Semua karya')}</Link>
           <ScrambleText text={`No. ${project.number} / ${twoDigits(total)}`} delay={0.2} />
           <span className="max-sm:hidden">
             <ScrambleText text={detail.label} delay={0.2} />
@@ -153,14 +155,16 @@ export default function CaseStudy({ project, detail, next, total }) {
                 href={detail.liveUrl}
                 className="grid h-47 place-items-center rounded-full border border-black bg-black px-24 fs-[12.2]/9 font-normal tracking-[0.06em] text-white uppercase transition-colors duration-300 hover:bg-white hover:text-black"
               >
-                Open website ↗
+                {t('Open website ↗', 'Buka website ↗')}
               </ExternalLink>
-              <ExternalLink
-                href={detail.codeUrl}
-                className="grid h-47 place-items-center rounded-full border border-black px-24 fs-[12.2]/9 font-normal tracking-[0.06em] uppercase transition-colors duration-300 hover:bg-black hover:text-white"
-              >
-                View code ↗
-              </ExternalLink>
+              {detail.codeUrl && (
+                <ExternalLink
+                  href={detail.codeUrl}
+                  className="grid h-47 place-items-center rounded-full border border-black px-24 fs-[12.2]/9 font-normal tracking-[0.06em] uppercase transition-colors duration-300 hover:bg-black hover:text-white"
+                >
+                  {t('View code ↗', 'Lihat kode ↗')}
+                </ExternalLink>
+              )}
             </motion.div>
           </motion.div>
         </div>
@@ -181,27 +185,32 @@ export default function CaseStudy({ project, detail, next, total }) {
         {...onView}
       >
         <motion.div variants={fadeUp}>
-          <dt className={label}>Category</dt>
+          <dt className={label}>{t('Category', 'Kategori')}</dt>
           <dd className="mt-5">{detail.category ?? project.category}</dd>
         </motion.div>
         <motion.div variants={fadeUp}>
-          <dt className={label}>Role</dt>
+          <dt className={label}>{t('Role', 'Peran')}</dt>
           <dd className="mt-5 lg:whitespace-pre-line">{detail.role}</dd>
         </motion.div>
         <motion.div variants={fadeUp}>
-          <dt className={label}>Year</dt>
+          <dt className={label}>{t('Year', 'Tahun')}</dt>
           <dd className="mt-5">{project.year}</dd>
         </motion.div>
         <motion.div variants={fadeUp}>
-          <dt className={label}>Links</dt>
+          <dt className={label}>{t('Links', 'Tautan')}</dt>
           <dd className="mt-5">
             <ExternalLink href={detail.liveUrl} className="border-b border-current">
-              Live site
-            </ExternalLink>{' '}
-            ·{' '}
-            <ExternalLink href={detail.codeUrl} className="border-b border-current">
-              GitHub
+              {t('Live site', 'Website')}
             </ExternalLink>
+            {detail.codeUrl && (
+              <>
+                {' '}
+                ·{' '}
+                <ExternalLink href={detail.codeUrl} className="border-b border-current">
+                  GitHub
+                </ExternalLink>
+              </>
+            )}
           </dd>
         </motion.div>
       </motion.dl>
@@ -215,7 +224,7 @@ export default function CaseStudy({ project, detail, next, total }) {
         {/* ===== KOLOM KIRI ===== */}
         <aside className="lg:sticky lg:top-90 lg:self-start">
           <p className={label}>
-            <ScrambleText text="Tech" />
+            <ScrambleText text={t('Tech', 'Teknologi')} />
           </p>
           <motion.ul
             className="mx-0 mt-11 mb-25.5 flex max-w-346 flex-wrap gap-x-8 gap-y-5 mono fs-10/9"
@@ -234,14 +243,14 @@ export default function CaseStudy({ project, detail, next, total }) {
           </motion.ul>
 
           <p className={label}>
-            <ScrambleText text={hasSensor ? 'Hardware' : 'Deployment'} />
+            <ScrambleText text={hasSensor ? t('Hardware', 'Perangkat') : t('Deployment', 'Publikasi')} />
           </p>
           <p className="mx-0 mt-8 mb-26.5 max-w-300 fs-14/11 leading-[1.5]">
             {detail.hardware ?? detail.deployment}
           </p>
 
           <p className={label}>
-            <ScrambleText text="Contents" />
+            <ScrambleText text={t('Contents', 'Daftar isi')} />
           </p>
           <CaseContents items={contents} />
         </aside>
@@ -250,7 +259,7 @@ export default function CaseStudy({ project, detail, next, total }) {
         <div>
           <section id="overview" className="scroll-mt-94">
             <h2 className={label}>
-              <ScrambleText text="(A) Overview" />
+              <ScrambleText text={t('(A) Overview', '(A) Ringkasan')} />
             </h2>
             <ReadText
               text={detail.overview}
@@ -269,7 +278,7 @@ export default function CaseStudy({ project, detail, next, total }) {
             <SignalLine />
             <motion.section id="background" className="scroll-mt-94" variants={group} {...onView}>
               <h2 className={label}>
-                <ScrambleText text="(B) Background" />
+                <ScrambleText text={t('(B) Background', '(B) Latar belakang')} />
               </h2>
               <motion.h3
                 className="mt-20 font-serif fs-[32.9] leading-[1.2] font-normal tracking-[-0.011em]"
@@ -283,7 +292,7 @@ export default function CaseStudy({ project, detail, next, total }) {
             </motion.section>
             <motion.section id="my-role" className="scroll-mt-94" variants={group} {...onView}>
               <h2 className={label}>
-                <ScrambleText text="(C) My role" />
+                <ScrambleText text={t('(C) My role', '(C) Peran saya')} />
               </h2>
               <motion.h3
                 className="mt-20 font-serif fs-[32.9] leading-[1.2] font-normal tracking-[-0.011em]"
@@ -305,7 +314,7 @@ export default function CaseStudy({ project, detail, next, total }) {
           >
             <SignalLine />
             <h2 className={label}>
-              <ScrambleText text="(D) Technical decisions" />
+              <ScrambleText text={t('(D) Technical decisions', '(D) Keputusan teknis')} />
             </h2>
             <motion.p
               className="mt-14 font-serif fs-[26.6] leading-36.25 tracking-[-0.011em] max-lg:fs-25 max-lg:leading-32"
@@ -321,7 +330,7 @@ export default function CaseStudy({ project, detail, next, total }) {
       <section id="features" className="scroll-mt-94 mt-119 max-lg:mt-64">
         <div className="relative flex justify-between border-b border-transparent pb-13.5 mono fs-10.5/9 font-normal text-gray">
           <h2 className="font-normal">
-            <ScrambleText text="(E) Key features" />
+            <ScrambleText text={t('(E) Key features', '(E) Fitur utama')} />
           </h2>
           <span>{twoDigits(detail.features.length)}</span>
           <SignalLine position="bottom" />
@@ -384,7 +393,7 @@ export default function CaseStudy({ project, detail, next, total }) {
       >
         <SignalLine />
         <h2 className={label}>
-          <ScrambleText text="(F) Result" />
+          <ScrambleText text={t('(F) Result', '(F) Hasil')} />
         </h2>
         <ReadText
           text={detail.result}
@@ -399,7 +408,7 @@ export default function CaseStudy({ project, detail, next, total }) {
         className="group mx-[calc(var(--pad)_*_-1)] block bg-sand px-(--pad) pt-47 pb-54"
       >
         <div className={`flex justify-between ${label}`}>
-          <ScrambleText text={`Next project — No. ${next.number}`} />
+          <ScrambleText text={`${t('Next project', 'Project berikutnya')} — No. ${next.number}`} />
           <ScrambleText text={next.work.label} />
         </div>
         <div className="mt-26 flex items-center justify-between gap-24 max-sm:flex-col max-sm:items-start">

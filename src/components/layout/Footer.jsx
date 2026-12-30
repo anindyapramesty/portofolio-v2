@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import Marquee from '../shared/Marquee'
 import RevealLines from '../shared/RevealLines'
+import useLang from '../../hooks/useLang'
 
-const strip = [{ text: 'Open to learn' }, { text: 'Say hello' }, { text: 'Klaten, Central Java' }]
+
 
 // Pakai Lenis kalau aktif, supaya scroll ke atasnya halus
 const scrollToTop = () => {
@@ -11,25 +12,32 @@ const scrollToTop = () => {
 }
 
 export default function Footer() {
+  const { t } = useLang()
+  const strip = [
+    { text: t('Open to learn', 'Siap belajar') },
+    { text: 'Say hello' },
+    { text: t('Klaten, Central Java', 'Klaten, Jawa Tengah') },
+  ]
+
   return (
     <footer className="overflow-hidden bg-black text-white">
       <Marquee items={strip} dark />
 
       <div className="grid grid-cols-[2.65fr_1.5fr_1fr_1fr] gap-32 px-(--pad) pt-54 pb-60 fs-14/11 max-md:grid-cols-[1fr_1fr]">
         <p className="font-serif fs-28 leading-[1.2] max-md:col-span-full">
-          Building clean websites
+          {t('Building clean websites', 'Membangun website rapi')}
           <br />
-          <em className="text-[#d98b82]">that are easy to use.</em>
+          <em className="text-[#d98b82]">{t('that are easy to use.', 'yang mudah digunakan.')}</em>
         </p>
 
         <div className="flex flex-col gap-9">
-          <p className="mb-6 mono text-muted">Contact</p>
+          <p className="mb-6 mono text-muted">{t('Contact', 'Kontak')}</p>
           <a href="mailto:anindyapramesty3@gmail.com">anindyapramesty3@gmail.com</a>
-          <p className="text-muted">Klaten, Central Java</p>
+          <p className="text-muted">{t('Klaten, Central Java', 'Klaten, Jawa Tengah')}</p>
         </div>
 
         <div className="flex flex-col gap-9">
-          <p className="mb-6 mono text-muted">Elsewhere</p>
+          <p className="mb-6 mono text-muted">{t('Elsewhere', 'Lainnya')}</p>
           <a href="https://github.com/anindyapramesty" target="_blank" rel="noreferrer">
             GitHub ↗
           </a>
@@ -39,11 +47,11 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-9">
-          <p className="mb-6 mono text-muted">Pages</p>
-          <Link to="/">Home</Link>
-          <Link to="/work">Work</Link>
-          <Link to="/about">About</Link>
-          <Link to="/contact">Contact</Link>
+          <p className="mb-6 mono text-muted">{t('Pages', 'Halaman')}</p>
+          <Link to="/">{t('Home', 'Beranda')}</Link>
+          <Link to="/work">{t('Work', 'Karya')}</Link>
+          <Link to="/about">{t('About', 'Tentang')}</Link>
+          <Link to="/contact">{t('Contact', 'Kontak')}</Link>
         </div>
       </div>
 
@@ -65,7 +73,7 @@ export default function Footer() {
           className="font-mono fs-10/9 tracking-[0.08em] text-white uppercase"
           onClick={scrollToTop}
         >
-          Back to top ↑
+          {t('Back to top ↑', 'Kembali ke atas ↑')}
         </button>
       </div>
     </footer>

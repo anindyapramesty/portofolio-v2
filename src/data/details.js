@@ -91,6 +91,53 @@ export const details = {
     result:
       'Successfully developed a tourism village profile website that presents information on the history, culture, and tourism potential of Prambanan. *The website features inter-page navigation, pop-up information on cultural cards, and a responsive design* accessible via both desktop and mobile devices.',
 
+    nextTitle: 'Slicing Beton Precast *Pages*',
+  },
+  
+  'futastone-beton-precast': {
+    eyebrow: 'internship project for Futastone',
+    title: ['Slicing Beton', 'Precast Pages'],
+    label: 'Internship Project / 2026',
+    intro:
+      'The precast concrete category and subcategory pages of the Futastone website, sliced from a design into WordPress with Elementor.',
+
+    // Tidak ada codeUrl, jadi tombol "View code" tidak ditampilkan
+    liveUrl: 'https://futastone.com/produk/beton-precast/',
+
+    category: 'Page Slicing',
+    role: 'Slicing the precast concrete category & subcategory pages',
+    tech: ['WordPress', 'Elementor'],
+    deployment: 'Live on futastone.com, as part of the company website',
+
+    overview:
+      'An internship project at CV Futake Indonesia. I worked on one part of the Futastone website: the precast concrete category page and its subcategory pages.',
+    overviewText:
+      'The category page introduces the precast concrete range and leads visitors to each subcategory, such as guiding block, paving block, and roster. Each subcategory page then presents its own products, specifications, and frequently asked questions.',
+
+    background: {
+      title: 'The task',
+      text: 'Futastone offers many kinds of precast concrete products. Each group needs its own page, so visitors can find the right product and read its details without searching through the whole catalogue.',
+    },
+    myRole: {
+      title: 'What I built',
+      text: 'Sliced the precast concrete category page and its subcategory pages from the design into WordPress using Elementor. The rest of the Futastone website is outside the scope of my work.',
+    },
+    decisions:
+      'The pages are built with *Elementor* because the Futastone website runs on *WordPress*. Every subcategory follows *the same page structure,* so visitors always know where to find the products, specifications, and answers.',
+
+    features: [
+      { title: 'Category page', text: 'One page that gathers all precast concrete subcategories.' },
+      { title: 'Subcategory pages', text: 'Products, specifications, and photos for each product group.' },
+      { title: 'Responsive layout', text: 'The layout adapts from desktop to mobile screens.' },
+      { title: 'WhatsApp contact', text: 'Visitors can ask about a product directly via WhatsApp.' },
+    ],
+
+    desktopCaption: 'Category page — Desktop',
+    mobileCaption: 'Subcategory page — Mobile',
+    mobileImage: '/image/projects/futastone-subkategori-mobile.webp',
+    result:
+      'The precast concrete category and subcategory pages are now live on the Futastone website. *Visitors can browse each product group, read its specifications, and contact the company* from both desktop and mobile devices.',
+
     nextTitle: 'IoT *Dashboard*',
   },
 }

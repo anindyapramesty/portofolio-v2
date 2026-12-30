@@ -6,9 +6,12 @@ import ContactRow from '../components/contact/ContactRow'
 import ContactTitle from '../components/contact/ContactTitle'
 import Handwriting from '../components/contact/Handwriting'
 import ScrambleText from '../components/shared/ScrambleText'
+import useLang from '../hooks/useLang'
 
-const lead =
-  'Have a project idea, collaboration opportunity, or just want to say hello? Feel free to reach out. I’d love to hear from you!'
+const lead = [
+  'Have a project idea, collaboration opportunity, or just want to say hello? Feel free to reach out. I’d love to hear from you!',
+  'Punya ide project, peluang kerja sama, atau sekadar ingin menyapa? Jangan ragu menghubungi saya. Saya senang mendengar kabar dari Anda!',
+]
 
 const words = {
   hidden: {},
@@ -33,13 +36,15 @@ const onView = {
 }
 
 export default function Contact() {
+  const { t } = useLang()
+
   return (
     <div className="overflow-x-clip px-(--pad)">
       {/* ===== JUDUL ===== */}
       <header className="pt-17">
         <div className="flex justify-between mono fs-[10.4]/9">
-          <ScrambleText text="03 / Contact" delay={0.2} />
-          <ScrambleText text="Klaten, Central Java" delay={0.2} />
+          <ScrambleText text={t('03 / Contact', '03 / Kontak')} delay={0.2} />
+          <ScrambleText text={t('Klaten, Central Java', 'Klaten, Jawa Tengah')} delay={0.2} />
         </div>
 
         <div className="relative pt-36 pb-1">
@@ -57,7 +62,7 @@ export default function Contact() {
             variants={words}
             {...onView}
           >
-            {lead.split(' ').map((word, i) => (
+            {t(...lead).split(' ').map((word, i) => (
               <Fragment key={i}>
                 <span className="mb-[-0.2em] ml-[-0.12em] inline-block overflow-hidden pb-[0.2em] pl-[0.12em] align-top">
                   <motion.span className="inline-block will-change-transform" variants={rise}>
@@ -74,17 +79,18 @@ export default function Contact() {
             custom={0.6}
             {...onView}
           >
-            Get in touch for web development opportunities, project collaborations, or professional
-            inquiries. Feel free to reach out with questions, ideas, or simply to say hello. I’d be
-            happy to connect and discuss new opportunities.
+            {t(
+              'Get in touch for web development opportunities, project collaborations, or professional inquiries. Feel free to reach out with questions, ideas, or simply to say hello. I’d be happy to connect and discuss new opportunities.',
+              'Hubungi saya untuk peluang pengembangan web, kerja sama project, atau keperluan profesional. Silakan sampaikan pertanyaan, ide, atau sekadar menyapa. Saya senang berkenalan dan membahas peluang baru.',
+            )}
           </motion.p>
 
           <motion.ul className="mt-25 mono fs-10.5/9" variants={fadeUp} custom={0.7} {...onView}>
             <li className="relative pl-18 leading-25 before:absolute before:top-[calc(50%_-_4_*_var(--u))] before:left-0 before:size-8 before:animate-ping-red before:rounded-full before:border-0 before:bg-red before:content-[''] motion-reduce:before:animate-none">
-              Currently interning
+              {t('Currently interning', 'Sedang magang')}
             </li>
             <li className="relative pl-18 leading-25 before:absolute before:top-[calc(50%_-_4_*_var(--u))] before:left-0 before:size-8 before:rounded-full before:border before:border-black before:content-['']">
-              Open to learn
+              {t('Open to learn', 'Siap belajar')}
             </li>
           </motion.ul>
 
@@ -101,8 +107,8 @@ export default function Contact() {
           <ContactRow index={2} label="Instagram" href="https://www.instagram.com/anindytrys/">
             @anindytrys
           </ContactRow>
-          <ContactRow index={3} label="Based in">
-            <em>Klaten,</em> Central Java
+          <ContactRow index={3} label={t('Based in', 'Lokasi')}>
+            <em>Klaten,</em> {t('Central Java', 'Jawa Tengah')}
           </ContactRow>
         </ul>
       </div>

@@ -1,9 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
-import { details } from '../data/details'
-import { projects } from '../data/projects'
+import useLang from '../hooks/useLang'
+import useProjects from '../hooks/useProjects'
 import CaseStudy from '../components/project/CaseStudy'
 
 export default function ProjectDetail() {
+  const { t } = useLang()
+  const { projects, details } = useProjects()
   const { slug } = useParams()
   const index = projects.findIndex((p) => p.slug === slug)
   const project = projects[index]
@@ -12,10 +14,10 @@ export default function ProjectDetail() {
     return (
       <section className="px-(--pad) pt-[80px] pb-[120px]">
         <h1 className="mt-[24px] mb-[40px] font-serif text-[length:clamp(48px,7vw,96px)] leading-[1.05] font-normal">
-          Project tidak ditemukan.
+          {t('Project not found.', 'Project tidak ditemukan.')}
         </h1>
         <Link to="/work" className="inline-block border-b border-current pb-[4px] mono">
-          ← Kembali ke Work
+          {t('← Back to Work', '← Kembali ke Karya')}
         </Link>
       </section>
     )

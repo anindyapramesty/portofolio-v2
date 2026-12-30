@@ -2,15 +2,17 @@ import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { ease } from '../../utils/ease'
+import useLang from '../../hooks/useLang'
 
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/work', label: 'Work' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/', label: ['Home', 'Beranda'] },
+  { to: '/about', label: ['About', 'Tentang'] },
+  { to: '/work', label: ['Work', 'Karya'] },
+  { to: '/contact', label: ['Contact', 'Kontak'] },
 ]
 
 export default function Navbar() {
+  const { lang, toggle, t } = useLang()
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -45,19 +47,30 @@ export default function Navbar() {
             }
             onClick={() => setOpen(false)}
           >
-            {l.label}
+            {t(...l.label)}
           </NavLink>
         ))}
       </nav>
 
       <Link
         to="/"
-        className="font-serif fs-19 tracking-[0.22em] uppercase max-lg:fs-15 max-md:row-1 max-md:fs-14"
+        className="font-serif fs-19 tracking-[0.22em] uppercase max-lg:fs-15 max-md:row-1 max-md:fs-14 max-sm:tracking-[0.14em]"
       >
         Anindya Pramesty
       </Link>
 
-      <div className="flex items-center gap-24 justify-self-end">
+      <div className="flex items-center gap-24 justify-self-end max-md:gap-14">
+        {/* Tombol bahasa. Di HP hanya bahasa tujuannya yang tampil */}
+        <button
+          type="button"
+          className="flex gap-6 mono font-sans fs-11/9 font-semibold tracking-wider"
+          aria-label={t('Ganti ke bahasa Indonesia', 'Switch to English')}
+          onClick={toggle}
+        >
+          <span className={lang === 'en' ? 'max-md:hidden' : 'text-muted max-md:text-black'}>EN</span>
+          <span className="text-muted max-md:hidden">/</span>
+          <span className={lang === 'id' ? 'max-md:hidden' : 'text-muted max-md:text-black'}>ID</span>
+        </button>
         <a
           href="/cv-anindya.pdf"
           target="_blank"
@@ -68,7 +81,7 @@ export default function Navbar() {
         </a>
         <button
           className="hidden w-23 flex-col gap-6 max-md:flex"
-          aria-label="Buka menu"
+          aria-label={t('Open menu', 'Buka menu')}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >

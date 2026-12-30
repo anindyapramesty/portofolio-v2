@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import Marquee from '../shared/Marquee'
 import { ease } from '../../utils/ease'
+import useLang from '../../hooks/useLang'
 
 const TITLE = 'Portfolio'.split('')
 
@@ -13,6 +14,7 @@ const fadeIn = (delay) => ({
 })
 
 export default function Hero({ image, skills }) {
+  const { t } = useLang()
   const sectionRef = useRef(null)
   const photoRef = useRef(null)
   const coverScale = useRef(3) // seberapa besar foto harus membesar agar memenuhi layar
@@ -70,9 +72,9 @@ export default function Hero({ image, skills }) {
           style={{ opacity: fadeOut }}
         >
           <motion.p {...fadeIn(0.9)}>
-            XI / Currently interning
+            {t('XI / Currently interning', 'XI / Sedang magang')}
             <br />
-            From Klaten, Central Java
+            {t('From Klaten, Central Java', 'Dari Klaten, Jawa Tengah')}
           </motion.p>
           <motion.p className="text-right" {...fadeIn(1)}>
             {new Date().getFullYear()}
@@ -159,17 +161,17 @@ export default function Hero({ image, skills }) {
           style={{ opacity: fadeOut }}
         >
             <motion.a href="#about-intro" className="inline-flex items-end text-red" {...fadeIn(1.2)}>
-            Scroll{' '}
+            {t('Scroll', 'Gulir')}{' '}
             <span className="relative ml-30 inline-block h-30 w-px bg-current text-[0px] after:absolute after:bottom-px after:left-1/2 after:size-14 after:-translate-x-1/2 after:rotate-45 after:border-r after:border-b after:border-current after:content-['']">
               ↓
             </span>
           </motion.a>
           <motion.p className="text-right" {...fadeIn(1.3)}>
-            Building clean websites —
+            {t('Building clean websites —', 'Membangun website rapi —')}
             <br />
-            that are easy to use.
+            {t('that are easy to use.', 'yang mudah digunakan.')}
             <br />
-            <span className="inline-block pt-7 text-gray">Klaten, Central Java</span>
+            <span className="inline-block pt-7 text-gray">{t('Klaten, Central Java', 'Klaten, Jawa Tengah')}</span>
           </motion.p>
         </motion.div>
 

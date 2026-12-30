@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { ease } from '../../utils/ease'
+import useLang from '../../hooks/useLang'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -35,6 +36,7 @@ const itemUp = {
 }
 
 export default function ProjectCard({ project, total }) {
+  const { t } = useLang()
   const p = project
 
   return (
@@ -97,7 +99,7 @@ export default function ProjectCard({ project, total }) {
 
             <motion.dl className="mt-12 grid grid-cols-3 gap-12 fs-12/10" variants={itemUp}>
               <div>
-                <dt className="mb-4 mono fs-9/8 text-gray">Category</dt>
+                <dt className="mb-4 mono fs-9/8 text-gray">{t('Category', 'Kategori')}</dt>
                 <dd>{p.category}</dd>
               </div>
               <div>
@@ -105,7 +107,7 @@ export default function ProjectCard({ project, total }) {
                 <dd>{p.stack}</dd>
               </div>
               <div>
-                <dt className="mb-4 mono fs-9/8 text-gray">Year</dt>
+                <dt className="mb-4 mono fs-9/8 text-gray">{t('Year', 'Tahun')}</dt>
                 <dd>{p.year}</dd>
               </div>
             </motion.dl>
@@ -132,12 +134,12 @@ export default function ProjectCard({ project, total }) {
                   />
                 ) : (
                   <div className="grid aspect-4/5 w-full place-items-center bg-placeholder object-cover fs-11 text-gray">
-                    Mobile screenshot
+                    {t('Mobile screenshot', 'Tampilan HP')}
                   </div>
                 )}
                 <figcaption className="mt-5 flex justify-between mono fs-9/8">
                   <span>(B)</span>
-                  <span>Mobile</span>
+                  <span>{t('Mobile', 'HP')}</span>
                 </figcaption>
               </figure>
             </motion.div>
@@ -151,7 +153,7 @@ export default function ProjectCard({ project, total }) {
                 to={`/work/${p.slug}`}
                 className="inline-block border-b border-current pb-[4px] mono"
               >
-                View case study ↗
+                {t('View case study ↗', 'Lihat studi kasus ↗')}
               </Link>
             </motion.div>
           </motion.div>

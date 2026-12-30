@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import useLang from '../../hooks/useLang'
 
 // Daftar isi yang menandai bagian yang sedang dibaca.
 // Background dan My role berdampingan, jadi keduanya bisa menyala bersamaan.
 export default function CaseContents({ items }) {
+  const { t } = useLang()
   const [active, setActive] = useState([])
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function CaseContents({ items }) {
             href={`#${item.id}`}
             className={`inline-block transition-[color,translate] duration-500 ease-smooth hover:text-red ${active.includes(item.id) ? 'translate-x-8 text-red' : ''}`}
           >
-            ({'ABCDEF'[i]}) {item.label}
+            ({'ABCDEF'[i]}) {t(...item.label)}
           </a>
         </li>
       ))}
