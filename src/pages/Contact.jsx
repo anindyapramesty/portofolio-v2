@@ -1,7 +1,6 @@
 import { Fragment } from 'react'
 import { motion } from 'motion/react'
 import { ease } from '../utils/ease'
-import BlindsPhoto from '../components/contact/BlindsPhoto'
 import ContactLine from '../components/contact/ContactLine'
 import ContactRow from '../components/contact/ContactRow'
 import ContactTitle from '../components/contact/ContactTitle'
@@ -51,7 +50,7 @@ export default function Contact() {
       </header>
 
       <div className="grid grid-cols-[--spacing(443)_--spacing(813)] items-start justify-between pt-70 pb-120 max-lg:grid-cols-1 max-lg:gap-56 max-lg:pt-48 max-lg:pb-80">
-        {/* ===== KIRI: TEKS DAN FOTO ===== */}
+        {/* ===== KIRI: TEKS ===== */}
         <section>
           <motion.h2
             className="font-serif fs-[30.7] leading-38 font-normal tracking-[-0.011em] max-lg:fs-28 max-lg:leading-34"
@@ -89,7 +88,6 @@ export default function Contact() {
             </li>
           </motion.ul>
 
-          <BlindsPhoto src="/image/contact/foto-contact.webp" alt="Anindya Pramesty" />
         </section>
 
         {/* ===== KANAN: DAFTAR KONTAK ===== */}
