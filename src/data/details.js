@@ -3,6 +3,7 @@
 
 export const details = {
   'iot-dashboard': {
+    motion: 'signal',
     eyebrow: 'real-time',
     title: ['IoT', 'Dashboard'], // satu isi = satu baris
     label: 'Website Dashboard / 2025',
@@ -48,6 +49,7 @@ export const details = {
   },
 
   'desa-wisata-prambanan': {
+    motion: 'shadow',
     eyebrow: 'a profile for Prambanan',
     title: ['Tourist Village', 'Profile Website'],
     label: 'Prambanan, Yogyakarta / 2025',
@@ -95,6 +97,7 @@ export const details = {
   },
   
   'futastone-beton-precast': {
+    motion: 'precast',
     eyebrow: 'internship project for Futastone',
     title: ['Slicing Beton', 'Precast Pages'],
     label: 'Internship Project / 2026',

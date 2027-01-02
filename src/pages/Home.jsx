@@ -162,23 +162,14 @@ export default function Home() {
               )}
             </span>
           </RevealLines>
-          <Reveal>
-            <p className="mx-auto mt-23 mb-89 max-w-550 text-center fs-15/11 leading-[1.6] text-gray max-lg:mx-auto max-lg:mt-18 max-lg:mb-56 max-lg:fs-14">
-              {t(
-                'Built using HTML, CSS, JavaScript, React, and WordPress — featuring an interactive IoT dashboard, a village tourism website, and product category pages sliced during my internship.',
-                'Dibuat dengan HTML, CSS, JavaScript, React, dan WordPress: dasbor IoT interaktif, website desa wisata, dan halaman kategori produk yang saya slicing saat magang.',
-              )}
-            </p>
-          </Reveal>
 
-          {/* Card bertumpuk sesuai desain; animasinya ada di ProjectCard */}
-          <div className="flex flex-col gap-112 max-lg:gap-72">
+          <div className="mt-89 flex flex-col gap-120 max-lg:mt-48 max-lg:gap-64">
             {projects.map((p) => (
-              <ProjectCard key={p.slug} project={p} total={projects.length} />
+              <ProjectCard key={p.slug} project={p} />
             ))}
           </div>
 
-          <Reveal className="mt-62 text-center">
+          <Reveal className="mt-96 text-center max-lg:mt-64">
             <Link
               to="/work"
               className="inline-block rounded-full border border-black px-31 py-16 mono fs-12/10 transition-colors duration-300 hover:bg-black hover:text-white"

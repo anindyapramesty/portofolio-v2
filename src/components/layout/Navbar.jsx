@@ -43,7 +43,7 @@ export default function Navbar() {
             to={l.to}
             end={l.to === '/'}
             className={({ isActive }) =>
-              `border-b pb-2 mono font-sans fs-11/9 font-semibold tracking-wider ${isActive ? 'border-current' : 'border-transparent'}`
+              `border-b pb-2 mono font-sans fs-11/9 font-semibold tracking-wider ${isActive ? 'border-current' : 'border-transparent'} max-md:self-start max-md:fs-13`
             }
             onClick={() => setOpen(false)}
           >
@@ -63,7 +63,7 @@ export default function Navbar() {
         {/* Tombol bahasa. Di HP hanya bahasa tujuannya yang tampil */}
         <button
           type="button"
-          className="flex gap-6 mono font-sans fs-11/9 font-semibold tracking-wider"
+          className="flex gap-6 mono font-sans fs-11/9 font-semibold tracking-wider max-md:relative max-md:after:absolute max-md:after:-inset-x-7 max-md:after:-inset-y-14 max-md:after:content-['']"
           aria-label={t('Ganti ke bahasa Indonesia', 'Switch to English')}
           onClick={toggle}
         >
@@ -75,12 +75,12 @@ export default function Navbar() {
           href="/cv-anindya.pdf"
           target="_blank"
           rel="noreferrer"
-          className="mono font-sans fs-11/9 font-semibold tracking-wider"
+          className="mono font-sans fs-11/9 font-semibold tracking-wider max-md:relative max-md:after:absolute max-md:after:-inset-x-7 max-md:after:-inset-y-14 max-md:after:content-['']"
         >
           Resume
         </a>
         <button
-          className="hidden w-23 flex-col gap-6 max-md:flex"
+          className="hidden w-23 flex-col gap-6 max-md:flex max-md:relative max-md:after:absolute max-md:after:-inset-x-7 max-md:after:-inset-y-18 max-md:after:content-['']"
           aria-label={t('Open menu', 'Buka menu')}
           aria-expanded={open}
           onClick={() => setOpen(!open)}

@@ -55,7 +55,7 @@ export default function ShadowTitle({ lines }) {
 
   return (
     <motion.h1
-      className="relative isolate mt-11 font-serif fs-118.5 leading-109 font-normal tracking-[-0.035em] max-lg:text-[length:min(12.6vw,104px)] max-lg:leading-[0.9]"
+      className="relative isolate mt-11 font-serif fs-118.5 leading-109 font-normal tracking-[-0.035em] max-lg:text-[length:min(12.6vw,104px)] max-lg:leading-[0.9] max-sm:leading-none"
       aria-label={lines.join(' ')}
       initial={reduce ? false : 'hidden'}
       animate="show"

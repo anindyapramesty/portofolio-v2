@@ -30,13 +30,13 @@ export default function Footer() {
           <em className="text-[#d98b82]">{t('that are easy to use.', 'yang mudah digunakan.')}</em>
         </p>
 
-        <div className="flex flex-col gap-9">
+        <div className="flex flex-col gap-9 max-md:gap-0 max-md:[&>a]:py-7">
           <p className="mb-6 mono text-muted">{t('Contact', 'Kontak')}</p>
           <a href="mailto:anindyapramesty3@gmail.com">anindyapramesty3@gmail.com</a>
           <p className="text-muted">{t('Klaten, Central Java', 'Klaten, Jawa Tengah')}</p>
         </div>
 
-        <div className="flex flex-col gap-9">
+        <div className="flex flex-col gap-9 max-md:gap-0 max-md:[&>a]:py-7">
           <p className="mb-6 mono text-muted">{t('Elsewhere', 'Lainnya')}</p>
           <a href="https://github.com/anindyapramesty" target="_blank" rel="noreferrer">
             GitHub ↗
@@ -46,7 +46,7 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="flex flex-col gap-9">
+        <div className="flex flex-col gap-9 max-md:gap-0 max-md:[&>a]:py-7">
           <p className="mb-6 mono text-muted">{t('Pages', 'Halaman')}</p>
           <Link to="/">{t('Home', 'Beranda')}</Link>
           <Link to="/work">{t('Work', 'Karya')}</Link>
@@ -70,7 +70,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} Anindya Pramesty — Web Developer</span>
         <span>Portfolio — Anindya</span>
         <button
-          className="font-mono fs-10/9 tracking-[0.08em] text-white uppercase"
+          className="font-mono fs-10/9 tracking-[0.08em] text-white uppercase max-md:self-start max-md:py-10"
           onClick={scrollToTop}
         >
           {t('Back to top ↑', 'Kembali ke atas ↑')}

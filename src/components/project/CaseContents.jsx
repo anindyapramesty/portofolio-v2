@@ -26,7 +26,7 @@ export default function CaseContents({ items }) {
   }, [items])
 
   return (
-    <ol className="mt-6.5 font-mono fs-[11.7]/9 leading-22">
+    <ol className="mt-6.5 font-mono fs-[11.7]/9 leading-22 max-lg:fs-12 max-lg:leading-34">
       {items.map((item, i) => (
         <li key={item.id}>
           <a

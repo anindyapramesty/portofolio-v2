@@ -223,7 +223,7 @@ export default function About() {
         />
 
         <div className="absolute top-18 left-(--pad) max-lg:relative max-lg:inset-x-auto max-lg:top-auto max-lg:self-start">
-          <p className="-mb-9 mono">{t('02 / About', '02 / Tentang')}</p>
+          <p className="-mb-9 mono max-lg:mb-10">{t('02 / About', '02 / Tentang')}</p>
           <PencilTitle />
         </div>
 
@@ -269,7 +269,7 @@ export default function About() {
           viewport={{ once: true, amount: 0.2 }}
         >
           <WordList items={tools} />
-          <motion.p className="my-16 fs-10 leading-normal text-gray uppercase" variants={rise}>
+          <motion.p className="my-16 fs-10 leading-normal text-gray uppercase max-lg:text-center max-lg:fs-11" variants={rise}>
             {t(
               'From Klaten, Central Java — building clean websites that are easy to use.',
               'Dari Klaten, Jawa Tengah — membangun website rapi yang mudah digunakan.',

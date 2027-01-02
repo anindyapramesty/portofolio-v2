@@ -9,6 +9,10 @@ import SignalTitle from './SignalTitle'
 import ShadowTitle from './ShadowTitle'
 import PhoneSignal from './PhoneSignal'
 import SignalLine from './SignalLine'
+import PrecastTitle from './PrecastTitle'
+import PavingPhoto from './PavingPhoto'
+import SlicedPhone from './SlicedPhone'
+import BlockLine from './BlockLine'
 import RevealLines from '../shared/RevealLines'
 import ScrambleText from '../shared/ScrambleText'
 import useLang from '../../hooks/useLang'
@@ -112,9 +116,17 @@ function ExternalLink({ href, className, children }) {
   )
 }
 
+// Setiap project punya gerakannya sendiri. Dipilih lewat "motion" di details.js
+const motions = {
+  signal: { Title: SignalTitle, Photo: ScanPhoto, Phone: PhoneSignal, Line: SignalLine },
+  shadow: { Title: ShadowTitle, Photo: ScanPhoto, Phone: PhoneSignal, Line: SignalLine },
+  precast: { Title: PrecastTitle, Photo: PavingPhoto, Phone: SlicedPhone, Line: BlockLine },
+}
+
 export default function CaseStudy({ project, detail, next, total }) {
   const { t } = useLang()
   const hasSensor = Boolean(detail.hardware) // true = project IoT
+  const { Title, Photo, Phone, Line } = motions[detail.motion]
   const mobileCaption = detail.mobileCaption ?? t('Mobile view', 'Tampilan HP')
 
   return (
@@ -122,7 +134,7 @@ export default function CaseStudy({ project, detail, next, total }) {
       {/* ===== JUDUL ===== */}
       <header className="relative border-b border-transparent pt-17">
         <div className="flex justify-between mono fs-[10.4]/9">
-          <Link to="/work">{t('← All work', '← Semua karya')}</Link>
+          <Link to="/work" className="max-lg:-my-12 max-lg:py-12">{t('← All work', '← Semua karya')}</Link>
           <ScrambleText text={`No. ${project.number} / ${twoDigits(total)}`} delay={0.2} />
           <span className="max-sm:hidden">
             <ScrambleText text={detail.label} delay={0.2} />
@@ -131,17 +143,13 @@ export default function CaseStudy({ project, detail, next, total }) {
 
         <RevealLines
           as="p"
-          className="mt-75 font-serif fs-34 leading-[1.2] italic max-lg:mt-48 max-lg:fs-28"
+          className="mt-75 font-serif fs-34 leading-[1.2] italic max-lg:mt-48 max-lg:fs-28 max-sm:mt-36 max-sm:fs-22"
         >
           {detail.eyebrow}
         </RevealLines>
 
         <div className="flex items-end justify-between pb-24.5 max-lg:flex-col max-lg:items-start max-lg:gap-28 max-lg:pb-28">
-          {hasSensor ? (
-            <SignalTitle lines={detail.title} />
-          ) : (
-            <ShadowTitle lines={detail.title} />
-          )}
+          <Title lines={detail.title} />
 
           <motion.div
             className="mb-10 w-443 fs-16/11 leading-25 max-lg:w-full max-lg:max-w-443"
@@ -168,10 +176,10 @@ export default function CaseStudy({ project, detail, next, total }) {
             </motion.div>
           </motion.div>
         </div>
-        <SignalLine position="bottom" delay={0.6} />
+        <Line position="bottom" delay={0.6} />
       </header>
 
-      <ScanPhoto
+      <Photo
         src={project.image}
         alt={project.title}
         className="mt-33 aspect-3/2 max-lg:mt-20"
@@ -215,7 +223,7 @@ export default function CaseStudy({ project, detail, next, total }) {
         </motion.div>
       </motion.dl>
       <div className="relative">
-        <SignalLine />
+        <Line />
       </div>
 
       <div
@@ -275,7 +283,7 @@ export default function CaseStudy({ project, detail, next, total }) {
           </section>
 
           <div className="relative mt-73 grid grid-cols-2 gap-40 border-t border-transparent pt-28 max-lg:mt-48 max-sm:grid-cols-1">
-            <SignalLine />
+            <Line />
             <motion.section id="background" className="scroll-mt-94" variants={group} {...onView}>
               <h2 className={label}>
                 <ScrambleText text={t('(B) Background', '(B) Latar belakang')} />
@@ -312,7 +320,7 @@ export default function CaseStudy({ project, detail, next, total }) {
             variants={group}
             {...onView}
           >
-            <SignalLine />
+            <Line />
             <h2 className={label}>
               <ScrambleText text={t('(D) Technical decisions', '(D) Keputusan teknis')} />
             </h2>
@@ -333,7 +341,7 @@ export default function CaseStudy({ project, detail, next, total }) {
             <ScrambleText text={t('(E) Key features', '(E) Fitur utama')} />
           </h2>
           <span>{twoDigits(detail.features.length)}</span>
-          <SignalLine position="bottom" />
+          <Line position="bottom" />
         </div>
         <motion.ol
           className="grid grid-cols-4 gap-x-50 max-lg:grid-cols-2 max-sm:grid-cols-1"
@@ -364,22 +372,22 @@ export default function CaseStudy({ project, detail, next, total }) {
       {/* ===== GAMBAR ===== */}
       <div className="mt-97 grid grid-cols-[--spacing(792)_--spacing(559)] items-start justify-between max-lg:mt-64 max-lg:grid-cols-[1.4fr_1fr] max-lg:gap-20 max-sm:grid-cols-1">
         <figure>
-          <ScanPhoto
+          <Photo
             src={project.image}
             alt={`${project.title}, desktop view`}
             className="aspect-4/3"
           />
-          <figcaption className="mt-8 flex justify-between mono fs-[8.8]/8">
+          <figcaption className="mt-8 flex justify-between mono fs-[8.8]/8 max-lg:fs-10">
             <ScrambleText text={`(A) ${detail.desktopCaption}`} />
             <span>01</span>
           </figcaption>
         </figure>
         <figure>
-          <PhoneSignal
+          <Phone
             src={detail.mobileImage ?? project.mobileImage}
             alt={`${project.title}, ${mobileCaption}`}
           />
-          <figcaption className="mt-8 flex justify-between mono fs-[8.8]/8">
+          <figcaption className="mt-8 flex justify-between mono fs-[8.8]/8 max-lg:fs-10">
             <ScrambleText text={`(B) ${mobileCaption}`} />
             <span>02</span>
           </figcaption>
@@ -391,7 +399,7 @@ export default function CaseStudy({ project, detail, next, total }) {
         id="result"
         className="relative mt-119 grid scroll-mt-94 grid-cols-[--spacing(387)_--spacing(909)] justify-between border-t border-transparent pt-28 pb-108 max-lg:mt-64 max-lg:grid-cols-1 max-lg:gap-20 max-lg:pt-24 max-lg:pb-64"
       >
-        <SignalLine />
+        <Line />
         <h2 className={label}>
           <ScrambleText text={t('(F) Result', '(F) Hasil')} />
         </h2>
